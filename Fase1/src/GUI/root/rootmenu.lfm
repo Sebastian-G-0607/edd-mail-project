@@ -1,0 +1,55 @@
+object rootForm: TrootForm
+  Left = 514
+  Height = 570
+  Top = 260
+  Width = 1100
+  Caption = 'Root'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object rootLabel: TLabel
+    Left = 504
+    Height = 59
+    Top = 40
+    Width = 95
+    Caption = 'Root'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+    OnClick = rootLabelClick
+  end
+  object uploadButton: TButton
+    Left = 368
+    Height = 73
+    Top = 144
+    Width = 368
+    Caption = 'Load File'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+  end
+  object usersReportButton: TButton
+    Left = 368
+    Height = 72
+    Top = 272
+    Width = 368
+    Caption = 'Users Report'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+  end
+  object relationsButton: TButton
+    Left = 368
+    Height = 65
+    Top = 392
+    Width = 368
+    Caption = 'Relations Report'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+  end
+end

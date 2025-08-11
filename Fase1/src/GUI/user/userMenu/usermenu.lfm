@@ -1,0 +1,107 @@
+object userMenuForm: TuserMenuForm
+  Left = 419
+  Height = 570
+  Top = 203
+  Width = 1100
+  Caption = 'Menu'
+  ClientHeight = 570
+  ClientWidth = 1100
+  LCLVersion = '3.8.0.0'
+  object helloLabel: TLabel
+    Left = 440
+    Height = 59
+    Top = 16
+    Width = 115
+    Caption = 'Hello '
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object usenameLabel: TLabel
+    Left = 560
+    Height = 1
+    Top = 16
+    Width = 1
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+    OnClick = usenameLabelClick
+  end
+  object inboxButton: TButton
+    Left = 384
+    Height = 48
+    Top = 96
+    Width = 344
+    Caption = 'Inbox'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+  end
+  object sendEmailButton: TButton
+    Left = 384
+    Height = 49
+    Top = 160
+    Width = 344
+    Caption = 'Send email'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+  end
+  object trashButton: TButton
+    Left = 384
+    Height = 49
+    Top = 224
+    Width = 344
+    Caption = 'Trash'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+  end
+  object programButton: TButton
+    Left = 384
+    Height = 49
+    Top = 288
+    Width = 344
+    Caption = 'Schedule an email'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 3
+  end
+  object programmedButton: TButton
+    Left = 384
+    Height = 49
+    Top = 352
+    Width = 344
+    Caption = 'Scheduled emails'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 4
+  end
+  object addContactButton: TButton
+    Left = 384
+    Height = 48
+    Top = 416
+    Width = 344
+    Caption = 'Add a Contact'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 5
+  end
+  object contactsButton: TButton
+    Left = 384
+    Height = 49
+    Top = 480
+    Width = 347
+    Caption = 'My Contacts'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 6
+  end
+end

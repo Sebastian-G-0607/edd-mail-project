@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General>
+      <SessionStorage Value="InProjectDir"/>
+      <Title Value="EDDMail"/>
+      <Scaled Value="True"/>
+      <ResourceType Value="res"/>
+      <UseXPManifest Value="True"/>
+      <XPManifest>
+        <DpiAware Value="True"/>
+      </XPManifest>
+      <Icon Value="0"/>
+    </General>
+    <BuildModes>
+      <Item Name="Default" Default="True"/>
+    </BuildModes>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+    <RunParams>
+      <FormatVersion Value="2"/>
+    </RunParams>
+    <RequiredPackages>
+      <Item>
+        <PackageName Value="LCL"/>
+      </Item>
+    </RequiredPackages>
+    <Units>
+      <Unit>
+        <Filename Value="EDDMail.lpr"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/login/login.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="loginForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="Login"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/root/rootmenu.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="rootForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="rootMenu"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="userMenuForm"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="userMenu"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/inbox/inboxform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="inboxMenuForm"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="inboxForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/sendEmail/sendemailform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="sendEmailMenu"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="sendEmailForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/trash/trashform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="trashMenuForm"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="trashForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="scheduleMenu"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="scheduleForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/scheduledEmails/scheduledform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="scheduledMenu"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="scheduledForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/addContact/addcontactform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="addContactsForm"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/contacts/contactsform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="contactsMenu"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="contactsForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/updateProfile/updateprofileform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="updateMenu"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="updateProfileForm"/>
+      </Unit>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <Target>
+      <Filename Value="EDDMail"/>
+    </Target>
+    <SearchPaths>
+      <IncludeFiles Value="$(ProjOutDir)"/>
+      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile"/>
+      <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
+    </SearchPaths>
+    <Linking>
+      <Debugging>
+        <DebugInfoType Value="dsDwarf3"/>
+      </Debugging>
+      <Options>
+        <Win32>
+          <GraphicApplication Value="True"/>
+        </Win32>
+      </Options>
+    </Linking>
+  </CompilerOptions>
+  <Debugging>
+    <Exceptions>
+      <Item>
+        <Name Value="EAbort"/>
+      </Item>
+      <Item>
+        <Name Value="ECodetoolError"/>
+      </Item>
+      <Item>
+        <Name Value="EFOpenError"/>
+      </Item>
+    </Exceptions>
+  </Debugging>
+</CONFIG>

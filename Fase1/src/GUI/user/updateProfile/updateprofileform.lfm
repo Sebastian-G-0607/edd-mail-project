@@ -1,0 +1,112 @@
+object updateMenu: TupdateMenu
+  Left = 428
+  Height = 570
+  Top = 296
+  Width = 1100
+  Caption = 'Update profile'
+  ClientHeight = 570
+  ClientWidth = 1100
+  LCLVersion = '3.8.0.0'
+  object updateLabel: TLabel
+    Left = 376
+    Height = 59
+    Top = 48
+    Width = 361
+    Caption = 'Update my profile'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object nameLabel: TLabel
+    Left = 166
+    Height = 45
+    Top = 152
+    Width = 107
+    Caption = 'Name :'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object usernameLabel: TLabel
+    Left = 166
+    Height = 45
+    Top = 224
+    Width = 172
+    Caption = 'Username :'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    OnClick = usernameLabelClick
+  end
+  object emailLabel: TLabel
+    Left = 166
+    Height = 45
+    Top = 296
+    Width = 99
+    Caption = 'Email :'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object phoneNumberLabel: TLabel
+    Left = 168
+    Height = 45
+    Top = 368
+    Width = 242
+    Caption = 'Phone number :'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object nameTextBox: TEdit
+    Left = 408
+    Height = 44
+    Top = 153
+    Width = 560
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+  end
+  object nameTextBox1: TEdit
+    Left = 408
+    Height = 44
+    Top = 225
+    Width = 560
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+  end
+  object nameTextBox2: TEdit
+    Left = 408
+    Height = 44
+    Top = 296
+    Width = 560
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+  end
+  object nameTextBox3: TEdit
+    Left = 448
+    Height = 44
+    Top = 369
+    Width = 520
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 3
+  end
+  object updateButton: TButton
+    Left = 448
+    Height = 49
+    Top = 472
+    Width = 197
+    Caption = 'Update'
+    Font.Height = -27
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 4
+  end
+end

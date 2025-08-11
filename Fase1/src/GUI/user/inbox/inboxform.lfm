@@ -1,0 +1,59 @@
+object inboxMenuForm: TinboxMenuForm
+  Left = 458
+  Height = 570
+  Top = 214
+  Width = 1100
+  Caption = 'Inbox'
+  ClientHeight = 570
+  ClientWidth = 1100
+  LCLVersion = '3.8.0.0'
+  object inboxLabel: TLabel
+    Left = 496
+    Height = 59
+    Top = 32
+    Width = 116
+    Caption = 'Inbox'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object orderInboxButton: TButton
+    Left = 64
+    Height = 52
+    Top = 112
+    Width = 99
+    Caption = 'A-Z'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+  end
+  object unreadEmails: TButton
+    Left = 856
+    Height = 52
+    Top = 112
+    Width = 184
+    Caption = 'Unread emails'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+  end
+  object emailsGrid: TDrawGrid
+    Left = 48
+    Height = 328
+    Top = 192
+    Width = 1008
+    AutoFillColumns = True
+    ColCount = 3
+    ExtendedSelect = False
+    FixedCols = 0
+    RowCount = 2
+    TabOrder = 2
+    ColWidths = (
+      336
+      335
+      335
+    )
+  end
+end
