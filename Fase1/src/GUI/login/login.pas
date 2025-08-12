@@ -5,7 +5,7 @@ unit Login;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Globals, User;
 
 type
 
@@ -20,6 +20,7 @@ type
     userTextBox: TEdit;
     usernameLabel: TLabel;
     passwordLabel: TLabel;
+    emailLabel: TLabel; // Nuevo label para mostrar el email
     procedure createAccountButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure loginButtonClick(Sender: TObject);
@@ -33,6 +34,7 @@ type
 
 var
   loginForm: TloginForm;
+  Myuser: PUser;
 
 implementation
 
@@ -43,7 +45,8 @@ implementation
 
 procedure TloginForm.loginButtonClick(Sender: TObject);
 begin
-
+  Myuser := usersList^.Print();
+  Writeln('El email del user es:', Myuser^.Email);
 end;
 
 procedure TloginForm.usernameLabelClick(Sender: TObject);

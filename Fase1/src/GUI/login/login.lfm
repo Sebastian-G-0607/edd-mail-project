@@ -1,7 +1,7 @@
 object loginForm: TloginForm
-  Left = 440
+  Left = 478
   Height = 570
-  Top = 236
+  Top = 145
   Width = 1100
   Caption = 'loginForm'
   ClientHeight = 570
@@ -12,8 +12,8 @@ object loginForm: TloginForm
     Left = 120
     Height = 51
     Top = 200
-    Width = 191
-    Caption = 'Username:'
+    Width = 107
+    Caption = 'Email:'
     Font.Height = -37
     Font.Name = 'Sans'
     ParentFont = False
