@@ -5,7 +5,7 @@ unit Login;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Globals, User;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Globals, User, rootMenu;
 
 type
 
@@ -34,7 +34,6 @@ type
 
 var
   loginForm: TloginForm;
-  Myuser: PUser;
 
 implementation
 
@@ -44,9 +43,40 @@ implementation
 
 
 procedure TloginForm.loginButtonClick(Sender: TObject);
+var
+  enteredEmail: string;
+  password: string;
 begin
-  Myuser := usersList^.Print();
-  Writeln('El email del user es:', Myuser^.Email);
+  //get the email and password
+  enteredEmail := userTextBox.Text;
+  password := passwordTextBox.Text;
+
+  if usersList^.includes(enteredEmail) then
+  begin
+    if enteredEmail = 'root@edd.com' then
+    begin
+      if password = 'root123' then
+      begin
+        //clear inputs
+        userTextBox.Text := '';
+        passwordTextBox.Text := '';
+        // create an instance of root form
+        if not Assigned(rootForm) then
+          rootForm := TrootForm.Create(Self);
+        rootForm.Show;
+        // Hide the login form
+        Self.Hide;
+      end;
+    end
+    else
+    begin
+      MessageDlg('Hello', 'Hello ' + enteredEmail, mtInformation, [mbOK], 0);
+    end;
+  end
+  else
+  begin
+    MessageDlg('Login Error', 'Email or password incorrect', mtError, [mbOK], 0);
+  end;
 end;
 
 procedure TloginForm.usernameLabelClick(Sender: TObject);

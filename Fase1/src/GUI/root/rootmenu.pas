@@ -5,7 +5,7 @@ unit rootMenu;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, fpjson, jsonparser, Globals, User; 
 
 type
 
@@ -17,7 +17,11 @@ type
     usersReportButton: TButton;
     rootLabel: TLabel;
     procedure FormCreate(Sender: TObject);
+    procedure relationsButtonClick(Sender: TObject);
     procedure rootLabelClick(Sender: TObject);
+    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure uploadButtonClick(Sender: TObject);
+    procedure usersReportButtonClick(Sender: TObject);
   private
 
   public
@@ -29,13 +33,124 @@ var
 
 implementation
 
+uses Login;
+
 {$R *.lfm}
 
 { TrootForm }
 
+procedure TrootForm.uploadButtonClick(Sender: TObject);
+var
+  OpenDialog: TOpenDialog;
+  JSONString: TStringList;
+  Data: String;
+  JSON: TJSONData;
+  UsuariosArray: TJSONArray;
+  UsuarioObj: TJSONObject;
+  i: Integer;
+  //pointer to create user
+  newUser: PUser;
+begin
+  OpenDialog := TOpenDialog.Create(nil);
+  try
+    OpenDialog.Filter := 'JSON files|*.json';
+    if OpenDialog.Execute then
+    begin
+      // verify extension
+      if ExtractFileExt(OpenDialog.FileName) <> '.json' then
+      begin
+        MessageDlg('Error', 'Please select a .json file.', mtError, [mbOK], 0);
+        Exit;
+      end;
+
+      // read file
+      JSONString := TStringList.Create;
+      try
+        JSONString.LoadFromFile(OpenDialog.FileName);
+        Data := JSONString.Text;
+        try
+          JSON := GetJSON(Data);
+        except
+          on E: Exception do
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            Exit;
+          end;
+        end;
+
+        // Verify that "usuarios" exists
+        if not (JSON.FindPath('usuarios') is TJSONArray) then
+        begin
+          MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+          Exit;
+        end;
+
+        UsuariosArray := TJSONArray(JSON.FindPath('usuarios'));
+        for i := 0 to UsuariosArray.Count - 1 do
+        begin
+          if not (UsuariosArray.Items[i] is TJSONObject) then
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            Exit;
+          end;
+          UsuarioObj := TJSONObject(UsuariosArray.Items[i]);
+          // Verifica que existan todas las propiedades requeridas
+          if not (UsuarioObj.Find('id') <> nil) or
+              not (UsuarioObj.Find('nombre') <> nil) or
+              not (UsuarioObj.Find('usuario') <> nil) or
+              not (UsuarioObj.Find('email') <> nil) or
+              not (UsuarioObj.Find('telefono') <> nil) or
+              not (UsuarioObj.Find('password') <> nil) then
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            Exit;
+          end;
+          if UsuarioObj.Find('id').Value < 1 then
+          begin
+            MessageDlg('Error', 'The user ID must be greater than 0', mtError, [mbOK], 0);
+            Continue;
+          end;
+          //create user
+          New(newUser);
+          newUser^ := TUser.Create(UsuarioObj.Find('id').Value, UsuarioObj.Find('nombre').Value, UsuarioObj.Find('usuario').Value, UsuarioObj.Find('email').Value, UsuarioObj.Find('password').Value, UsuarioObj.Find('telefono').Value);
+
+          usersList^.append(newUser); // <-- Add the new user to the list
+        end;
+
+      finally
+        JSONString.Free;
+        JSON.Free;
+      end;
+    end;
+  finally
+    OpenDialog.Free;
+  end;
+end;
+
+procedure TrootForm.usersReportButtonClick(Sender: TObject);
+begin
+usersList^.print; // Print the users list to the console
+end;
+
 procedure TrootForm.FormCreate(Sender: TObject);
 begin
+  // center the form on the screen
+  Self.Position := poScreenCenter;
+  //make the form non-resizable
+  Self.BorderStyle := bsSingle;
+  Self.OnClose := @FormClose; // assign OnClose event handler
+end;
 
+procedure TrootForm.relationsButtonClick(Sender: TObject);
+begin
+
+end;
+
+procedure TrootForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
+begin
+  // Show login form when closing rootForm
+  if Assigned(loginForm) then
+    loginForm.Show;
 end;
 
 procedure TrootForm.rootLabelClick(Sender: TObject);

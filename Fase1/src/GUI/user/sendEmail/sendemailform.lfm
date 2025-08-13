@@ -1,5 +1,5 @@
 object sendEmailMenu: TsendEmailMenu
-  Left = 467
+  Left = 461
   Height = 570
   Top = 211
   Width = 1100

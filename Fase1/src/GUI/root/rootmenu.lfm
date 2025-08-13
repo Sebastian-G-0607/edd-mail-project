@@ -29,6 +29,7 @@ object rootForm: TrootForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 0
+    OnClick = uploadButtonClick
   end
   object usersReportButton: TButton
     Left = 368
@@ -40,6 +41,7 @@ object rootForm: TrootForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 1
+    OnClick = usersReportButtonClick
   end
   object relationsButton: TButton
     Left = 368
@@ -51,5 +53,6 @@ object rootForm: TrootForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 2
+    OnClick = relationsButtonClick
   end
 end

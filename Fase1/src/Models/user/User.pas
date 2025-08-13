@@ -13,7 +13,8 @@ type
 	TUser = class
 	private
 		ID: Integer;
-		UName: String;
+		Name: String;
+		Email: String;
 		Username: String;
 		Password: String;
 		Number: String;
@@ -21,22 +22,106 @@ type
 		// ProgrammedEmails: TQueue;         // DTA como primitivo
 		// Trash: TStack;                    // DTA como primitivo
 	public
-		Email: String;
 
 		// user constructor
+        constructor Create(Name_, Username_, Email_, Password_, Number_: String);
         constructor Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
+		// getters and setters
+		function getID(): Integer;
+		function getName(): String;
+		function getEmail(): String;
+		function getUsername(): String;
+		function getPassword(): String;
+		function getNumber(): String;
+		procedure setId(ID_: Integer);
+		procedure setName(Name_: String);
+		procedure setEmail(Email_: String);
+		procedure setUsername(Username_: String);
+		procedure setPassword(Password_: String);
+		procedure setNumber(Number_: String);
 	end;
 
 implementation
 
 //Constructor implementation
-constructor TUser.Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
+constructor TUser.Create(Name_, Username_, Email_, Password_, Number_: String);
 begin
-    Self.ID := ID_;
-    Self.UName := Name_;
+	Self.ID := -1; // Assign default value
+    Self.Name := Name_;
     Self.Username := Username_;
     Self.Email := Email_;
     Self.Password := Password_;
+    Self.Number := Number_;
+end;
+
+constructor TUser.Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
+begin
+	Self.ID := ID_;
+    Self.Name := Name_;
+    Self.Username := Username_;
+    Self.Email := Email_;
+    Self.Password := Password_;
+    Self.Number := Number_;
+end;
+
+//getters and setters implementation
+function TUser.getID(): Integer;
+begin
+    Result := Self.ID;
+end;
+
+function TUser.getName(): String;
+begin
+    Result := Self.Name;
+end;
+
+function TUser.getEmail(): String;
+begin
+    Result := Self.Email;
+end;
+
+function TUser.getUsername(): String;
+begin
+    Result := Self.Username;
+end;
+
+function TUser.getPassword(): String;
+begin
+    Result := Self.Password;
+end;
+
+function TUser.getNumber(): String;
+begin
+    Result := Self.Number;
+end;
+
+procedure TUser.setId(ID_: Integer);
+begin
+    Self.ID := ID_;
+end;
+
+procedure TUser.setName(Name_: String);
+begin
+    Self.Name := Name_;
+end;
+
+procedure TUser.setEmail(Email_: String);
+begin
+    Self.Email := Email_;
+end;
+
+procedure TUser.setUsername(Username_: String);
+begin
+    Self.Username := Username_;
+end;
+
+procedure TUser.setPassword(Password_: String);
+begin
+    Self.Password := Password_;
+end;
+
+procedure TUser.setNumber(Number_: String);
+begin
     Self.Number := Number_;
 end;
 
