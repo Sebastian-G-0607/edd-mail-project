@@ -5,19 +5,22 @@ unit Globals;
 interface
 
 uses
-    LinkedList;
+    LinkedList, User;
 
 var
     usersList: PLinkedList;
+    currentUser: PUser;
 
 implementation
 
 initialization
     New(usersList);
     usersList^ := TLinkedList.Create;
+    New(currentUser);
 
 finalization
     usersList^.Free;
     Dispose(usersList);
-
+    Dispose(currentUser);
 end.
+

@@ -1,11 +1,11 @@
 unit addcontactform;
 
-{$mode ObjFPC}{$H+}
+{$mode objfpc}{$H+}
 
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Globals, User;
 
 type
 
@@ -16,6 +16,8 @@ type
     addButton: TButton;
     emailTextBox: TEdit;
     emailLabel: TLabel;
+    procedure addButtonClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
   private
 
   public
@@ -28,6 +30,41 @@ var
 implementation
 
 {$R *.lfm}
+
+{ TaddContactsForm }
+
+procedure TaddContactsForm.addButtonClick(Sender: TObject);
+var
+  email: string;
+  enteredUser: PUser;
+begin
+  email := emailTextBox.Text;
+  // check if usersList contains the email
+  enteredUser := usersList^.includes(email);
+  
+  if enteredUser <> nil then
+  begin
+    // User found, proceed with adding contact
+    currentUser^.addContact(enteredUser);
+    MessageDlg('Contact added successfully', mtInformation, [mbOK], 0);
+    // Clear the email input field
+    emailTextBox.Text := '';
+    currentUser^.printContacts();
+  end
+  else
+  begin
+    // User not found, show error message
+    MessageDlg('User not found', mtError, [mbOK], 0);
+  end;
+end;
+
+procedure TaddContactsForm.FormCreate(Sender: TObject);
+begin
+  // Centrar el formulario en la pantalla
+  Self.Position := poScreenCenter;
+  // Hacer que el tamaño del formulario no se pueda modificar
+  Self.BorderStyle := bsSingle;
+end;
 
 end.
 

@@ -6,6 +6,7 @@ object userMenuForm: TuserMenuForm
   Caption = 'Menu'
   ClientHeight = 570
   ClientWidth = 1100
+  OnCreate = FormCreate
   LCLVersion = '3.8.0.0'
   object helloLabel: TLabel
     Left = 440
@@ -37,6 +38,7 @@ object userMenuForm: TuserMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 0
+    OnClick = inboxButtonClick
   end
   object sendEmailButton: TButton
     Left = 384
@@ -48,6 +50,7 @@ object userMenuForm: TuserMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 1
+    OnClick = sendEmailButtonClick
   end
   object trashButton: TButton
     Left = 384
@@ -59,6 +62,7 @@ object userMenuForm: TuserMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 2
+    OnClick = trashButtonClick
   end
   object programButton: TButton
     Left = 384
@@ -70,6 +74,7 @@ object userMenuForm: TuserMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 3
+    OnClick = programButtonClick
   end
   object programmedButton: TButton
     Left = 384
@@ -81,6 +86,7 @@ object userMenuForm: TuserMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 4
+    OnClick = programmedButtonClick
   end
   object addContactButton: TButton
     Left = 384
@@ -92,6 +98,7 @@ object userMenuForm: TuserMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 5
+    OnClick = addContactButtonClick
   end
   object contactsButton: TButton
     Left = 384
@@ -103,5 +110,6 @@ object userMenuForm: TuserMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 6
+    OnClick = contactsButtonClick
   end
 end

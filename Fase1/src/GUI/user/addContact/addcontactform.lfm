@@ -6,6 +6,7 @@ object addContactsForm: TaddContactsForm
   Caption = 'Add contacts'
   ClientHeight = 570
   ClientWidth = 1100
+  OnCreate = FormCreate
   LCLVersion = '3.8.0.0'
   object addContactMenu: TLabel
     Left = 416
@@ -47,5 +48,6 @@ object addContactsForm: TaddContactsForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 1
+    OnClick = addButtonClick
   end
 end

@@ -24,8 +24,9 @@ type
         count: Integer;
     public
         constructor Create;
-        function includes(email: String): Boolean;
+        function includes(email: String): PUser;
         function includesID(id: Integer): Boolean;
+        function checkPassword(pass: String): PUser;
         procedure append(user: PUser);
         procedure print;
     end;
@@ -77,7 +78,7 @@ begin
     end;
 end;
 
-function TLinkedList.includes(email: String): Boolean;
+function TLinkedList.includes(email: String): PUser;
 var
     actual: PNode;
 begin
@@ -86,13 +87,30 @@ begin
     begin
         if (actual^.user^.getEmail() = email) then
         begin
-            Result := True;
+            Result := actual^.user;
             Exit;
         end;
         actual := actual^.next;
     end;
-    Result := False;
+    Result := nil;
     Exit;
+end;
+
+function TLinkedList.checkPassword(pass: String): PUser;
+var 
+    actual: PNode;
+begin
+    Result := nil; // Default result if no user found
+    actual := Self.head;
+    while actual <> nil do
+    begin
+        if (actual^.user^.getPassword() = pass) then
+        begin
+            Result := actual^.user; // Return the user with the matching password
+            Exit;
+        end;
+        actual := actual^.next;
+    end;
 end;
 
 function TLinkedList.includesID(id: Integer): Boolean;
@@ -119,7 +137,7 @@ var
 
 begin
     //if email is already in use
-    if Self.includes(user^.getEmail()) then
+    if Self.includes(user^.getEmail()) <> nil then
     begin
         MessageDlg('Error: User already exists', 'The user with the email ' + user^.getEmail() + ' already exists in the system.', mtError, [mbOK], 0);
         Exit;

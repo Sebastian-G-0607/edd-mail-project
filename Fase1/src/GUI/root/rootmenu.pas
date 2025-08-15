@@ -129,7 +129,7 @@ end;
 
 procedure TrootForm.usersReportButtonClick(Sender: TObject);
 begin
-usersList^.print; // Print the users list to the console
+  usersList^.print; // Print the users list to the console
 end;
 
 procedure TrootForm.FormCreate(Sender: TObject);
@@ -148,9 +148,10 @@ end;
 
 procedure TrootForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin
+  currentUser := nil;
   // Show login form when closing rootForm
   if Assigned(loginForm) then
-    loginForm.Show;
+    loginForm.Show;  
 end;
 
 procedure TrootForm.rootLabelClick(Sender: TObject);

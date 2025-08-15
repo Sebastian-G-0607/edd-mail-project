@@ -4,11 +4,7 @@ unit User;
 
 interface
 
-// uses
-// 	circularLinkedList, queue, stack;
-
 type
-
     PUser = ^TUser;
 	TUser = class
 	private
@@ -18,14 +14,15 @@ type
 		Username: String;
 		Password: String;
 		Number: String;
-		// ContactList: TCircularLinkedList; // DTA como primitivo
-		// ProgrammedEmails: TQueue;         // DTA como primitivo
-		// Trash: TStack;                    // DTA como primitivo
+		ContactList: Pointer; // cast it: TCircularLinkedList(ContactList).Add(@SomeUser);
 	public
 
 		// user constructor
         constructor Create(Name_, Username_, Email_, Password_, Number_: String);
         constructor Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
+		procedure addContact(user: PUser);
+		procedure printContacts;
+
 		// getters and setters
 		function getID(): Integer;
 		function getName(): String;
@@ -43,6 +40,9 @@ type
 
 implementation
 
+uses
+	CircularLinkedList;
+
 //Constructor implementation
 constructor TUser.Create(Name_, Username_, Email_, Password_, Number_: String);
 begin
@@ -52,6 +52,7 @@ begin
     Self.Email := Email_;
     Self.Password := Password_;
     Self.Number := Number_;
+	Self.ContactList := TCircularLinkedList.Create; 
 end;
 
 constructor TUser.Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
@@ -62,6 +63,18 @@ begin
     Self.Email := Email_;
     Self.Password := Password_;
     Self.Number := Number_;
+	// Initialize the contact list
+	Self.ContactList := TCircularLinkedList.Create; 
+end;
+
+procedure TUser.addContact(user: PUser);
+begin
+	TCircularLinkedList(Self.ContactList).add(user);
+end;
+
+procedure TUser.printContacts;
+begin
+	TCircularLinkedList(Self.ContactList).print();
 end;
 
 //getters and setters implementation
