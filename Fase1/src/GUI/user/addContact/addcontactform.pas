@@ -18,6 +18,7 @@ type
     emailLabel: TLabel;
     procedure addButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
   private
 
   public
@@ -28,6 +29,9 @@ var
   addContactsForm: TaddContactsForm;
 
 implementation
+
+uses
+  userMenu;
 
 {$R *.lfm}
 
@@ -46,7 +50,6 @@ begin
   begin
     // User found, proceed with adding contact
     currentUser^.addContact(enteredUser);
-    MessageDlg('Contact added successfully', mtInformation, [mbOK], 0);
     // Clear the email input field
     emailTextBox.Text := '';
     currentUser^.printContacts();
@@ -64,7 +67,16 @@ begin
   Self.Position := poScreenCenter;
   // Hacer que el tamaño del formulario no se pueda modificar
   Self.BorderStyle := bsSingle;
+  Self.OnClose := @FormClose;
 end;
+
+procedure TaddContactsForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
+begin
+  CloseAction := caHide;
+  if Assigned(userMenuForm) then
+    userMenuForm.Show;
+end;
+
 
 end.
 

@@ -7,9 +7,9 @@
       <Unit>
         <Filename Value="EDDMail.lpr"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="5"/>
-        <CursorPos Y="23"/>
-        <UsageCount Value="71"/>
+        <EditorIndex Value="6"/>
+        <CursorPos Y="35"/>
+        <UsageCount Value="97"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -21,7 +21,7 @@
         <UnitName Value="Login"/>
         <TopLine Value="31"/>
         <CursorPos X="12" Y="59"/>
-        <UsageCount Value="71"/>
+        <UsageCount Value="97"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -34,7 +34,7 @@
         <UnitName Value="rootMenu"/>
         <EditorIndex Value="1"/>
         <CursorPos X="53" Y="20"/>
-        <UsageCount Value="71"/>
+        <UsageCount Value="97"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -47,9 +47,10 @@
         <UnitName Value="userMenu"/>
         <EditorIndex Value="2"/>
         <TopLine Value="43"/>
-        <CursorPos Y="61"/>
-        <UsageCount Value="63"/>
+        <CursorPos Y="70"/>
+        <UsageCount Value="89"/>
         <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="GUI/user/inbox/inboxform.pas"/>
@@ -60,7 +61,7 @@
         <UnitName Value="inboxForm"/>
         <EditorIndex Value="3"/>
         <CursorPos X="24" Y="18"/>
-        <UsageCount Value="63"/>
+        <UsageCount Value="89"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -72,8 +73,9 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="sendEmailForm"/>
         <EditorIndex Value="4"/>
-        <CursorPos X="19"/>
-        <UsageCount Value="63"/>
+        <TopLine Value="43"/>
+        <CursorPos X="26" Y="61"/>
+        <UsageCount Value="89"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -84,8 +86,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="trashForm"/>
-        <EditorIndex Value="7"/>
-        <UsageCount Value="56"/>
+        <EditorIndex Value="8"/>
+        <UsageCount Value="82"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -96,8 +98,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="scheduleForm"/>
-        <EditorIndex Value="8"/>
-        <UsageCount Value="56"/>
+        <EditorIndex Value="9"/>
+        <UsageCount Value="82"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -108,8 +110,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="scheduledForm"/>
-        <EditorIndex Value="9"/>
-        <UsageCount Value="49"/>
+        <EditorIndex Value="10"/>
+        <UsageCount Value="75"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -119,11 +121,10 @@
         <ComponentName Value="addContactsForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <IsVisibleTab Value="True"/>
-        <EditorIndex Value="10"/>
-        <TopLine Value="18"/>
-        <CursorPos X="3" Y="40"/>
-        <UsageCount Value="48"/>
+        <EditorIndex Value="11"/>
+        <TopLine Value="44"/>
+        <CursorPos X="15" Y="73"/>
+        <UsageCount Value="74"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -134,8 +135,10 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="contactsForm"/>
-        <EditorIndex Value="11"/>
-        <UsageCount Value="48"/>
+        <EditorIndex Value="12"/>
+        <TopLine Value="68"/>
+        <CursorPos Y="97"/>
+        <UsageCount Value="74"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -146,172 +149,197 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="updateProfileForm"/>
-        <EditorIndex Value="12"/>
+        <EditorIndex Value="14"/>
         <TopLine Value="8"/>
         <CursorPos Y="43"/>
-        <UsageCount Value="48"/>
+        <UsageCount Value="74"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="Globals/Globals.pas"/>
-        <EditorIndex Value="13"/>
+        <EditorIndex Value="15"/>
         <CursorPos X="28" Y="11"/>
-        <UsageCount Value="25"/>
+        <UsageCount Value="38"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="DTA/linkedList/LinkedList.pas"/>
-        <EditorIndex Value="14"/>
+        <EditorIndex Value="16"/>
         <TopLine Value="22"/>
         <CursorPos Y="54"/>
-        <UsageCount Value="25"/>
+        <UsageCount Value="38"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="Models/user/User.pas"/>
-        <EditorIndex Value="15"/>
-        <TopLine Value="67"/>
-        <CursorPos Y="85"/>
-        <UsageCount Value="25"/>
+        <EditorIndex Value="17"/>
+        <TopLine Value="92"/>
+        <CursorPos Y="107"/>
+        <UsageCount Value="38"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="/usr/lib64/lazarus/lcl/include/control.inc"/>
-        <EditorIndex Value="16"/>
-        <TopLine Value="3600"/>
-        <CursorPos Y="3612"/>
-        <UsageCount Value="24"/>
+        <EditorIndex Value="19"/>
+        <TopLine Value="2957"/>
+        <CursorPos Y="2974"/>
+        <UsageCount Value="37"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="/usr/lib64/lazarus/lcl/include/application.inc"/>
-        <EditorIndex Value="6"/>
+        <EditorIndex Value="7"/>
         <TopLine Value="2214"/>
         <CursorPos Y="2232"/>
+        <UsageCount Value="24"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="18"/>
+        <TopLine Value="78"/>
+        <CursorPos X="27" Y="96"/>
+        <UsageCount Value="16"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="/usr/lib64/lazarus/lcl/include/customform.inc"/>
+        <EditorIndex Value="13"/>
+        <TopLine Value="904"/>
+        <CursorPos Y="922"/>
+        <UsageCount Value="12"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/userMenu/usermenu.lfm"/>
+        <EditorIndex Value="5"/>
         <UsageCount Value="11"/>
         <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="LFM"/>
       </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
       <Position>
-        <Filename Value="DTA/linkedList/LinkedList.pas"/>
-        <Caret Line="54" Column="28" TopLine="22"/>
+        <Filename Value="Models/user/User.pas"/>
+        <Caret Line="107" TopLine="92"/>
       </Position>
       <Position>
-        <Filename Value="GUI/root/rootmenu.pas"/>
-        <Caret Line="20" Column="60" TopLine="8"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/root/rootmenu.pas"/>
-        <Caret Line="16" Column="41" TopLine="4"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/root/rootmenu.pas"/>
-        <Caret Line="15" Column="17"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/root/rootmenu.pas"/>
-        <Caret Line="130" Column="3" TopLine="120"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="43" TopLine="7"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="49" Column="3" TopLine="16"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="55" Column="3" TopLine="23"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="66" Column="3" TopLine="31"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="57" Column="3" TopLine="32"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="68" Column="3" TopLine="33"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="59" Column="3" TopLine="34"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/addContact/addcontactform.pas"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="64" Column="3" TopLine="34"/>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="77" TopLine="57"/>
       </Position>
       <Position>
         <Filename Value="Models/user/User.pas"/>
-        <Caret Line="41" TopLine="8"/>
+        <Caret Line="107" TopLine="92"/>
       </Position>
       <Position>
-        <Filename Value="EDDMail.lpr"/>
-        <Caret Line="19"/>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="77" TopLine="57"/>
       </Position>
       <Position>
-        <Filename Value="EDDMail.lpr"/>
-        <Caret Line="20"/>
+        <Filename Value="Models/user/User.pas"/>
+        <Caret Line="107" TopLine="92"/>
       </Position>
       <Position>
-        <Filename Value="EDDMail.lpr"/>
-        <Caret Line="21"/>
+        <Filename Value="GUI/user/contacts/contactsform.pas"/>
+        <Caret Line="53" TopLine="44"/>
       </Position>
       <Position>
-        <Filename Value="EDDMail.lpr"/>
-        <Caret Line="22"/>
+        <Filename Value="/usr/lib64/lazarus/lcl/include/customform.inc"/>
+        <Caret Line="922" TopLine="904"/>
       </Position>
       <Position>
-        <Filename Value="EDDMail.lpr"/>
-        <Caret Line="23"/>
+        <Filename Value="GUI/user/contacts/contactsform.pas"/>
+        <Caret Line="53" TopLine="52"/>
       </Position>
       <Position>
-        <Filename Value="EDDMail.lpr"/>
-        <Caret Line="24"/>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="77" TopLine="57"/>
       </Position>
       <Position>
-        <Filename Value="EDDMail.lpr"/>
-        <Caret Line="25"/>
+        <Filename Value="/usr/lib64/lazarus/lcl/include/customform.inc"/>
+        <Caret Line="922" TopLine="904"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/contacts/contactsform.pas"/>
+        <Caret Line="53" TopLine="46"/>
+      </Position>
+      <Position>
+        <Filename Value="Models/user/User.pas"/>
+        <Caret Line="107" TopLine="92"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/contacts/contactsform.pas"/>
+        <Caret Line="53" TopLine="46"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/contacts/contactsform.pas"/>
+        <Caret Line="52" Column="3" TopLine="34"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/contacts/contactsform.pas"/>
+        <Caret Line="53" Column="3" TopLine="35"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/contacts/contactsform.pas"/>
+        <Caret Line="99" Column="3" TopLine="64"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/sendEmail/sendemailform.pas"/>
+        <Caret Column="19"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/contacts/contactsform.pas"/>
+        <Caret Line="94" Column="3" TopLine="64"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="96" Column="27" TopLine="78"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/sendEmail/sendemailform.pas"/>
+        <Caret Line="78" Column="16" TopLine="60"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/sendEmail/sendemailform.pas"/>
+        <Caret Line="94" Column="5" TopLine="66"/>
       </Position>
       <Position>
         <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="61" TopLine="43"/>
+        <Caret Line="69" Column="25" TopLine="45"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
+        <Caret Line="75" Column="19" TopLine="52"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
+        <Caret Line="70" TopLine="52"/>
       </Position>
       <Position>
         <Filename Value="EDDMail.lpr"/>
-        <Caret Line="19"/>
+        <Caret Line="35"/>
       </Position>
       <Position>
-        <Filename Value="EDDMail.lpr"/>
-        <Caret Line="20"/>
+        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
+        <Caret Line="70" Column="4" TopLine="52"/>
       </Position>
       <Position>
-        <Filename Value="EDDMail.lpr"/>
-        <Caret Line="21"/>
+        <Filename Value="GUI/user/sendEmail/sendemailform.pas"/>
+        <Caret Line="94" Column="5" TopLine="66"/>
       </Position>
       <Position>
-        <Filename Value="EDDMail.lpr"/>
-        <Caret Line="22"/>
+        <Filename Value="GUI/user/sendEmail/sendemailform.pas"/>
+        <Caret Line="61" Column="26" TopLine="43"/>
       </Position>
       <Position>
-        <Filename Value="EDDMail.lpr"/>
-        <Caret Line="23"/>
+        <Filename Value="GUI/user/contacts/contactsform.pas"/>
+        <Caret Line="97" TopLine="68"/>
       </Position>
       <Position>
-        <Filename Value="/usr/lib64/lazarus/lcl/include/application.inc"/>
-        <Caret Line="2232" TopLine="2214"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/addContact/addcontactform.pas"/>
-        <Caret Line="22" Column="9" TopLine="2"/>
+        <Filename Value="/usr/lib64/lazarus/lcl/include/control.inc"/>
+        <Caret Line="2974" TopLine="2957"/>
       </Position>
     </JumpHistory>
     <RunParams>

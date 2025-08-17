@@ -6,6 +6,7 @@ object sendEmailMenu: TsendEmailMenu
   Caption = 'Send email'
   ClientHeight = 570
   ClientWidth = 1100
+  OnCreate = FormCreate
   LCLVersion = '3.8.0.0'
   object Label1: TLabel
     Left = 408
@@ -89,5 +90,6 @@ object sendEmailMenu: TsendEmailMenu
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 3
+    OnClick = sendButtonClick
   end
 end

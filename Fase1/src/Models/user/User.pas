@@ -4,6 +4,9 @@ unit User;
 
 interface
 
+uses
+	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls;
+
 type
     PUser = ^TUser;
 	TUser = class
@@ -21,6 +24,9 @@ type
         constructor Create(Name_, Username_, Email_, Password_, Number_: String);
         constructor Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
 		procedure addContact(user: PUser);
+		function getFirstContact(): PUser;
+		function getNextContact(current: PUser): PUser;
+		function getPreviousContact(current: PUser): PUser;
 		procedure printContacts;
 
 		// getters and setters
@@ -68,8 +74,48 @@ begin
 end;
 
 procedure TUser.addContact(user: PUser);
+var
+	temporalEmail: String;
+	temporalUser: PUser;
 begin
-	TCircularLinkedList(Self.ContactList).add(user);
+	temporalEmail := user^.getEmail();
+	temporalUser := TCircularLinkedList(Self.ContactList).includes(temporalEmail);
+	// Check if the email is not the same as the user's email
+	if temporalEmail <> Self.Email then
+	begin
+		if temporalUser = nil then
+		begin
+			TCircularLinkedList(Self.ContactList).add(user);
+			MessageDlg('Contact added successfully', mtInformation, [mbOK], 0);
+			Exit;
+		end
+		else
+		begin
+			MessageDlg('Contact already exists', mtWarning, [mbOK], 0);
+			Exit;
+		end;
+	end
+	else
+	begin
+		MessageDlg('You cannot add yourself as a contact', mtWarning, [mbOK], 0);
+		Exit;		
+	end;
+	
+end;
+
+function TUser.getFirstContact(): PUser;
+begin
+	Result := TCircularLinkedList(Self.ContactList).getFirst();
+end;
+
+function TUser.getNextContact(current: PUser): PUser;
+begin
+	Result := TCircularLinkedList(Self.ContactList).getNext(current);
+end;
+
+function TUser.getPreviousContact(current: PUser): PUser;
+begin
+	Result := TCircularLinkedList(Self.ContactList).getPrevious(current);
 end;
 
 procedure TUser.printContacts;

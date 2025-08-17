@@ -43,7 +43,7 @@ var
 
 implementation
 
-uses Login, addcontactform;
+uses Login, addcontactform, contactsForm, sendEmailForm;
 
 {$R *.lfm}
 
@@ -68,7 +68,6 @@ end;
 
 procedure TuserMenuForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin
-  // Solo desasigna el puntero global, no liberes la memoria aquí
   currentUser := nil;
   CloseAction := caHide;
   if Assigned(loginForm) then
@@ -90,12 +89,16 @@ begin
   if not Assigned(addContactsForm) then
     addContactsForm := TaddContactsForm.Create(Self);
   addContactsForm.Show;
-  addContactsForm.BringToFront;
+  Self.Hide;
 end;
 
 procedure TuserMenuForm.contactsButtonClick(Sender: TObject);
 begin
-
+  if not Assigned(contactsMenu) then
+    contactsMenu := TcontactsMenu.Create(Self);
+  contactsMenu.Show;
+  contactsMenu.LoadContacts;
+  Self.Hide;
 end;
 
 procedure TuserMenuForm.programButtonClick(Sender: TObject);
@@ -110,7 +113,10 @@ end;
 
 procedure TuserMenuForm.sendEmailButtonClick(Sender: TObject);
 begin
-
+  if not Assigned(sendEmailMenu) then
+    sendEmailMenu := TsendEmailMenu.Create(Self);
+  sendEmailMenu.Show;
+  Self.Hide;
 end;
 
 procedure TuserMenuForm.trashButtonClick(Sender: TObject);
@@ -119,6 +125,3 @@ begin
 end;
 
 end.
-
-end.
-
