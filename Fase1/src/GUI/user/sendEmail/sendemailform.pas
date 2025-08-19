@@ -5,7 +5,7 @@ unit sendEmailForm;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Globals, User;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Globals, User, Email;
 
 type
 
@@ -70,19 +70,28 @@ var
   subject: string;
   messageText: string;
   enteredUser: PUser;
+  enteredEmail: PEmail;
 begin
-  // check if usersList contains the email
+  //get texts from inputs 
+  email := receiverTextBox.Text;
+  subject := subjectTextBox.Text;
+  messageText := messageMemo.Text;
+
+  //get the recipient pointer
   enteredUser := usersList^.includes(email);
+
   if enteredUser <> nil then
   begin
-    email := receiverTextBox.Text;
-    subject := subjectTextBox.Text;
-    messageText := messageMemo.Text;
+    //create email object
+    New(enteredEmail);
+    enteredEmail^ := TEmail.Create(currentUser^.getEmail(), email, subject, messageText);
+    //send email
+    currentUser^.sendEmail(enteredEmail, enteredUser);
+    enteredUser^.printEmails();
   end
   else
   begin
-    // User not found, show error message
-    MessageDlg('User not found', mtError, [mbOK], 0);
+    MessageDlg('Invalid email or recipient', mtError, [mbOK], 0);
   end;
 end;
 

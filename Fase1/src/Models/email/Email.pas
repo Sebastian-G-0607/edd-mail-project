@@ -4,8 +4,8 @@ unit Email;
 
 interface
 
-// uses
-//
+uses
+    SysUtils;
 
 type
 
@@ -22,9 +22,9 @@ type
         Body: String;
     public
         //constructor whithout date
-        procedure Create(Sender_, Recipient_, Subject_, Body_: String);
+        constructor Create(Sender_, Recipient_, Subject_, Body_: String);
         //constructor for scheduled emails
-        procedure Create(Sender_, Recipient_, Subject_, Body_: String; Date_: TDateTime);
+        constructor Create(Sender_, Recipient_, Subject_, Body_: String; Date_: TDateTime);
         //getters and setters
         function getID(): string;
         function getSender(): string;
@@ -42,17 +42,12 @@ type
         procedure setBody(Body_: String);
     end;
 
-procedure TEmail.Create(Sender_, Recipient_, Subject_, Body_: String);
-begin
-    Self.Sender := Sender_;
-    Self.Recipient := Recipient_;
-    Self.Subject := Subject_;
-    Self.Body := Body_;
-    Self.Date := Now;
-    Self.State := False;
-end;
+implementation
 
-procedure TEmail.Create(Sender_, Recipient_, Subject_, Body_: String; Date_: TDateTime);
+var
+    IDCounter: Integer = 0;
+
+constructor TEmail.Create(Sender_, Recipient_, Subject_, Body_: String; Date_: TDateTime);
 begin
     Self.Sender := Sender_;
     Self.Recipient := Recipient_;
@@ -60,4 +55,90 @@ begin
     Self.Body := Body_;
     Self.Date := Date_;
     Self.State := False;
+    Inc(IDCounter);
+    Self.ID := IntToStr(IDCounter);
 end;
+
+constructor TEmail.Create(Sender_, Recipient_, Subject_, Body_: String);
+begin
+    Self.Sender := Sender_;
+    Self.Recipient := Recipient_;
+    Self.Subject := Subject_;
+    Self.Body := Body_;
+    Self.Date := Now;
+    Self.State := False;
+    Inc(IDCounter);
+    Self.ID := IntToStr(IDCounter);
+end;
+
+function TEmail.getID(): string;
+begin
+    Result := Self.ID;
+end;
+
+function TEmail.getSender(): string;
+begin
+    Result := Self.Sender;
+end;
+
+function TEmail.getRecipient(): string;
+begin
+    Result := Self.Recipient;
+end;
+
+function TEmail.getState(): Boolean;
+begin
+    Result := Self.State;
+end;
+
+function TEmail.getSubject(): String;
+begin
+    Result := Self.Subject;
+end;
+
+function TEmail.getDate(): TDateTime;
+begin
+    Result := Self.Date;
+end;
+
+function TEmail.getBody(): String;
+begin
+    Result := Self.Body;
+end;
+
+procedure TEmail.setID(ID_: string);
+begin
+    Self.ID := ID_;
+end;
+
+procedure TEmail.setSender(Sender_: string);
+begin
+    Self.Sender := Sender_;
+end;
+
+procedure TEmail.setRecipient(Recipient_: string);
+begin
+    Self.Recipient := Recipient_;
+end;
+
+procedure TEmail.setState(State_: Boolean);
+begin
+    Self.State := State_;
+end;
+
+procedure TEmail.setSubject(Subject_: String);
+begin
+    Self.Subject := Subject_;
+end;
+
+procedure TEmail.setDate(Date_: TDateTime);
+begin
+    Self.Date := Date_;
+end;
+
+procedure TEmail.setBody(Body_: String);
+begin
+    Self.Body := Body_;
+end;
+
+end.

@@ -52,7 +52,6 @@ begin
     currentUser^.addContact(enteredUser);
     // Clear the email input field
     emailTextBox.Text := '';
-    currentUser^.printContacts();
   end
   else
   begin

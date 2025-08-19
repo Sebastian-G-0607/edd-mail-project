@@ -5,7 +5,7 @@ unit User;
 interface
 
 uses
-	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls;
+	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Email;
 
 type
     PUser = ^TUser;
@@ -18,6 +18,7 @@ type
 		Password: String;
 		Number: String;
 		ContactList: Pointer; // cast it: TCircularLinkedList(ContactList).Add(@SomeUser);
+		EmailList: Pointer; // cast it: TDoublyLinkedList(EmailList).Add(@SomeEmail);
 	public
 
 		// user constructor
@@ -28,6 +29,10 @@ type
 		function getNextContact(current: PUser): PUser;
 		function getPreviousContact(current: PUser): PUser;
 		procedure printContacts;
+		procedure printEmails;
+		procedure addEmailToList(mail: PEmail);
+		procedure sendEmail(mail: PEmail; recipient: PUser);
+		function isContact(mail: String): Boolean;
 
 		// getters and setters
 		function getID(): Integer;
@@ -42,12 +47,12 @@ type
 		procedure setUsername(Username_: String);
 		procedure setPassword(Password_: String);
 		procedure setNumber(Number_: String);
-	end;
+	end;	
 
 implementation
 
 uses
-	CircularLinkedList;
+	CircularLinkedList, DoublyLinkedList;
 
 //Constructor implementation
 constructor TUser.Create(Name_, Username_, Email_, Password_, Number_: String);
@@ -58,7 +63,8 @@ begin
     Self.Email := Email_;
     Self.Password := Password_;
     Self.Number := Number_;
-	Self.ContactList := TCircularLinkedList.Create; 
+	Self.ContactList := TCircularLinkedList.Create;
+	Self.EmailList := TDoublyLinkedList.Create; // Initialize the email list
 end;
 
 constructor TUser.Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
@@ -71,6 +77,7 @@ begin
     Self.Number := Number_;
 	// Initialize the contact list
 	Self.ContactList := TCircularLinkedList.Create; 
+	Self.EmailList := TDoublyLinkedList.Create; // Initialize the email list
 end;
 
 procedure TUser.addContact(user: PUser);
@@ -118,9 +125,55 @@ begin
 	Result := TCircularLinkedList(Self.ContactList).getPrevious(current);
 end;
 
+procedure TUser.addEmailToList(mail: PEmail);
+begin
+	if mail <> nil then
+		TDoublyLinkedList(Self.EmailList).add(mail);
+end;
+
+procedure TUser.sendEmail(mail: PEmail; recipient: PUser);
+begin
+	//check if any of the pointers are nil:
+	if (mail = nil) or (recipient = nil) then
+	begin
+		MessageDlg('Invalid email or recipient', mtError, [mbOK], 0);
+		Exit;
+	end;
+	// check if users is in contacts
+	if isContact(recipient^.getEmail()) then
+	begin
+		//check if subject or body are empty
+		if (mail^.getSubject() = '') or (mail^.getBody() = '') then
+		begin
+			MessageDlg('Subject and body cannot be empty', mtError, [mbOK], 0);
+			Exit;
+		end;
+		//add email to the recipient's email list
+		recipient^.addEmailToList(mail);
+		MessageDlg('Email sent successfully', mtInformation, [mbOK], 0);
+		Exit;
+	end;
+	MessageDlg('Recipient is not in your contact list', mtWarning, [mbOK], 0);
+end;
+
+function TUser.isContact(mail: String): Boolean;
+begin
+	if (TCircularLinkedList(Self.ContactList).includes(mail) <> nil) then
+		begin
+			Result := True;
+			Exit;
+		end;
+	Result := False;
+end;
+
 procedure TUser.printContacts;
 begin
 	TCircularLinkedList(Self.ContactList).print();
+end;
+
+procedure TUser.printEmails;
+begin
+	TDoublyLinkedList(Self.EmailList).print();
 end;
 
 //getters and setters implementation

@@ -25,7 +25,7 @@ type
         size: Integer;
     public
         constructor Create;
-        procedure add(user: PUser);
+        procedure add(mail: PEmail);
         procedure print;
     end;
 
@@ -40,7 +40,7 @@ begin
     Self.size := 0;
 end;
 
-procedure add(mail: Email);
+procedure TDoublyLinkedList.add(mail: PEmail);
 var
     newNode: PNode;
 begin
@@ -55,24 +55,39 @@ begin
         //set head and tail
         Self.head := newNode;
         Self.tail := newNode;
-    end;
-    //case: size 1
-    else if Self.size = 1 then
+        Self.size := Self.size + 1;
+    end
+    //case: size >= 1
+    else
     begin
         //define node
         newNode^.email := mail;
-        newNode^.previous := Self.head;
+        newNode^.previous := Self.tail;
         newNode^.next := nil;
         //set head and tail
-        Self.head^.next := newNode;
+        Self.tail^.next := newNode;
         Self.tail := newNode;
-    end
-    else
-    begin
-        
+        Self.size := Self.size + 1;
     end;
+end;
 
-    //case: size > 1
+procedure TDoublyLinkedList.print();
+var
+    current: PNode;
+begin
+    current := Self.head;
+    WriteLn('Printing received emails');
+    while current <> nil do
+    begin
+        // Print email details
+        WriteLn('ID: ', current^.email^.getID());
+        Writeln('From: ', current^.email^.getSender());
+        Writeln('To: ', current^.email^.getRecipient());
+        Writeln('Subject: ', current^.email^.getSubject());
+        Writeln('Message: ', current^.email^.getBody());
+        Writeln('-----------------------');
+        current := current^.next;
+    end;
 end;
 
 end.
