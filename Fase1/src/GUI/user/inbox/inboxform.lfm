@@ -6,6 +6,7 @@ object inboxMenuForm: TinboxMenuForm
   Caption = 'Inbox'
   ClientHeight = 570
   ClientWidth = 1100
+  OnCreate = FormCreate
   LCLVersion = '3.8.0.0'
   object inboxLabel: TLabel
     Left = 496
@@ -27,6 +28,7 @@ object inboxMenuForm: TinboxMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 0
+    OnClick = orderInboxButtonClick
   end
   object unreadEmails: TButton
     Left = 856
@@ -38,22 +40,34 @@ object inboxMenuForm: TinboxMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 1
+    OnClick = unreadEmailsClick
   end
-  object emailsGrid: TDrawGrid
-    Left = 48
-    Height = 328
+  object emailsGrid: TStringGrid
+    Left = 64
+    Height = 324
     Top = 192
-    Width = 1008
+    Width = 976
     AutoFillColumns = True
     ColCount = 3
-    ExtendedSelect = False
     FixedCols = 0
-    RowCount = 2
+    RowCount = 1
     TabOrder = 2
     ColWidths = (
-      336
-      335
-      335
+      325
+      325
+      324
+    )
+    Cells = (
+      3
+      0
+      0
+      'Estado'
+      1
+      0
+      'Asunto'
+      2
+      0
+      'Remitente'
     )
   end
 end

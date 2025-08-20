@@ -10,6 +10,7 @@ uses
 type
 
     PEmail = ^TEmail;
+    PEmailArray = array of PEmail;
     TEmail = class
     private
         ID: string;
@@ -29,7 +30,7 @@ type
         function getID(): string;
         function getSender(): string;
         function getRecipient(): string;
-        function getState(): Boolean;
+        function getState(): String;
         function getSubject(): String;
         function getDate(): TDateTime;
         function getBody(): String;
@@ -86,9 +87,12 @@ begin
     Result := Self.Recipient;
 end;
 
-function TEmail.getState(): Boolean;
+function TEmail.getState(): String;
 begin
-    Result := Self.State;
+    if Self.State then
+        Result := 'Leído'
+    else
+        Result := 'No leído';
 end;
 
 function TEmail.getSubject(): String;

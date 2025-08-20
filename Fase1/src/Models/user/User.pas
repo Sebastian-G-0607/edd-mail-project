@@ -9,7 +9,7 @@ uses
 
 type
     PUser = ^TUser;
-	TUser = class
+    TUser = class
 	private
 		ID: Integer;
 		Name: String;
@@ -33,6 +33,7 @@ type
 		procedure addEmailToList(mail: PEmail);
 		procedure sendEmail(mail: PEmail; recipient: PUser);
 		function isContact(mail: String): Boolean;
+		function getEmailList(): PEmailArray;
 
 		// getters and setters
 		function getID(): Integer;
@@ -156,6 +157,11 @@ begin
 	MessageDlg('Recipient is not in your contact list', mtWarning, [mbOK], 0);
 end;
 
+function TUser.getEmailList(): PEmailArray;
+begin
+    Result := TDoublyLinkedList(Self.EmailList).toList();
+end;
+
 function TUser.isContact(mail: String): Boolean;
 begin
 	if (TCircularLinkedList(Self.ContactList).includes(mail) <> nil) then
@@ -237,4 +243,5 @@ begin
     Self.Number := Number_;
 end;
 
+end.
 end.

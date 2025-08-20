@@ -43,7 +43,7 @@ var
 
 implementation
 
-uses Login, addcontactform, contactsForm, sendEmailForm;
+uses Login, addcontactform, contactsForm, sendEmailForm, inboxForm;
 
 {$R *.lfm}
 
@@ -81,7 +81,11 @@ end;
 
 procedure TuserMenuForm.inboxButtonClick(Sender: TObject);
 begin
-
+  if not Assigned(inboxMenuForm) then
+    inboxMenuForm := TinboxMenuForm.Create(Self);
+  inboxMenuForm.Show;
+  inboxMenuForm.updateEmailGrid;
+  Self.Hide;
 end;
 
 procedure TuserMenuForm.addContactButtonClick(Sender: TObject);

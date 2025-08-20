@@ -1,0 +1,62 @@
+unit emailDetailsForm;
+
+{$mode ObjFPC}{$H+}
+
+interface
+
+uses
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Grids, StdCtrls, Email, Globals;
+
+type
+
+  { TemailDetails }
+
+  TemailDetails = class(TForm)
+    deleteButton: TButton;
+    StringGrid1: TStringGrid;
+    procedure deleteButtonClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure setEmailDetails(email: PEmail);
+  private
+    SelectedEmail: PEmail;
+  public
+  end;
+
+var
+  emailDetails: TemailDetails;
+
+implementation
+
+{$R *.lfm}
+
+{ TemailDetails }
+
+procedure TemailDetails.FormCreate(Sender: TObject);
+begin
+  // Centrar el formulario en la pantalla
+  Self.Position := poScreenCenter;
+  // Hacer que el tamaño del formulario no se pueda modificar
+  Self.BorderStyle := bsSingle;
+  //Self.OnClose := @FormClose;
+end;
+
+procedure TemailDetails.deleteButtonClick(Sender: TObject);
+begin
+  //currentUser^.deleteEmail(SelectedEmail);
+  // todo
+  // if Assigned(Owner) and (Owner is TinboxMenuForm) then
+  // TinboxMenuForm(Owner).updateEmailGrid();
+end;
+
+procedure TemailDetails.setEmailDetails(email: PEmail);
+begin
+  SelectedEmail := email;
+  // Actualizar la interfaz con los detalles del correo electrónico seleccionado
+  StringGrid1.Cells[1, 0] := SelectedEmail^.getSender();
+  StringGrid1.Cells[1, 1] := SelectedEmail^.getSubject();
+  StringGrid1.Cells[1, 2] := DateTimeToStr(SelectedEmail^.getDate());
+  StringGrid1.Cells[1, 3] := SelectedEmail^.getBody();
+end;
+
+end.
+

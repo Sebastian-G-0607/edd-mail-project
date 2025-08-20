@@ -27,6 +27,7 @@ type
         constructor Create;
         procedure add(mail: PEmail);
         procedure print;
+        function toList: PEmailArray;
     end;
 
 implementation
@@ -71,6 +72,8 @@ begin
     end;
 end;
 
+
+
 procedure TDoublyLinkedList.print();
 var
     current: PNode;
@@ -88,6 +91,24 @@ begin
         Writeln('-----------------------');
         current := current^.next;
     end;
+end;
+
+function TDoublyLinkedList.toList: PEmailArray;
+var
+    current: PNode;
+    emails: array of PEmail;
+    idx: Integer;
+begin
+    SetLength(emails, Self.size);
+    current := Self.head;
+    idx := 0;
+    while current <> nil do
+    begin
+        emails[idx] := current^.email;
+        Inc(idx);
+        current := current^.next;
+    end;
+    Result := emails;
 end;
 
 end.
