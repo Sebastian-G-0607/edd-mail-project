@@ -137,7 +137,7 @@
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>
-      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile;Globals;DTA/linkedList;Models/user;DTA/circularLinkedList;Models/email;DTA/doublyLinkedList;GUI/user/inbox/details"/>
+      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile;Globals;DTA/linkedList;Models/user;DTA/circularLinkedList;Models/email;DTA/doublyLinkedList;GUI/user/inbox/details;DTA/stack"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Linking>

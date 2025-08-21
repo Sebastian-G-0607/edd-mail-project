@@ -43,7 +43,8 @@ var
 
 implementation
 
-uses Login, addcontactform, contactsForm, sendEmailForm, inboxForm;
+uses 
+  Login, addcontactform, contactsForm, sendEmailForm, inboxForm, trashForm;
 
 {$R *.lfm}
 
@@ -125,7 +126,11 @@ end;
 
 procedure TuserMenuForm.trashButtonClick(Sender: TObject);
 begin
-
+  if not Assigned(trashMenuForm) then
+    trashMenuForm := TtrashMenuForm.Create(Self);
+  trashMenuForm.showAllTrashItems;
+  trashMenuForm.Show;
+  Self.Hide;
 end;
 
 end.

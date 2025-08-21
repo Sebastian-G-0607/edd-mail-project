@@ -19,6 +19,8 @@ type
 		Number: String;
 		ContactList: Pointer; // cast it: TCircularLinkedList(ContactList).Add(@SomeUser);
 		EmailList: Pointer; // cast it: TDoublyLinkedList(EmailList).Add(@SomeEmail);
+		Trash: Pointer; // cast it: TStack(Trash).push()
+
 	public
 
 		// user constructor
@@ -34,6 +36,9 @@ type
 		procedure sendEmail(mail: PEmail; recipient: PUser);
 		function isContact(mail: String): Boolean;
 		function getEmailList(): PEmailArray;
+		procedure deleteEmail(mail: PEmail);
+		procedure emptyTrash;
+		function getTrash(): PEmailArray;
 
 		// getters and setters
 		function getID(): Integer;
@@ -53,7 +58,7 @@ type
 implementation
 
 uses
-	CircularLinkedList, DoublyLinkedList;
+	CircularLinkedList, DoublyLinkedList, Stack;
 
 //Constructor implementation
 constructor TUser.Create(Name_, Username_, Email_, Password_, Number_: String);
@@ -66,6 +71,7 @@ begin
     Self.Number := Number_;
 	Self.ContactList := TCircularLinkedList.Create;
 	Self.EmailList := TDoublyLinkedList.Create; // Initialize the email list
+	Self.Trash := TStack.Create; // Initialize the trash stack
 end;
 
 constructor TUser.Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
@@ -79,6 +85,7 @@ begin
 	// Initialize the contact list
 	Self.ContactList := TCircularLinkedList.Create; 
 	Self.EmailList := TDoublyLinkedList.Create; // Initialize the email list
+	Self.Trash := TStack.Create; // Initialize the trash stack
 end;
 
 procedure TUser.addContact(user: PUser);
@@ -162,6 +169,11 @@ begin
     Result := TDoublyLinkedList(Self.EmailList).toList();
 end;
 
+function TUser.getTrash(): PEmailArray;
+begin
+	Result := TStack(Self.Trash).toArray();
+end;
+
 function TUser.isContact(mail: String): Boolean;
 begin
 	if (TCircularLinkedList(Self.ContactList).includes(mail) <> nil) then
@@ -170,6 +182,18 @@ begin
 			Exit;
 		end;
 	Result := False;
+end;
+
+procedure TUser.deleteEmail(mail: PEmail);
+begin
+	TDoublyLinkedList(Self.EmailList).remove(mail);
+	// Add email to trash
+	TStack(Self.Trash).push(mail);
+end;
+
+procedure TUser.emptyTrash;
+begin
+	TStack(Self.Trash).empty;
 end;
 
 procedure TUser.printContacts;

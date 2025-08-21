@@ -26,6 +26,7 @@ type
     public
         constructor Create;
         procedure add(mail: PEmail);
+        procedure remove(mail: PEmail);
         procedure print;
         function toList: PEmailArray;
     end;
@@ -72,7 +73,38 @@ begin
     end;
 end;
 
-
+procedure TDoublyLinkedList.remove(mail: PEmail);
+var
+    current: PNode;
+begin
+    current := Self.head;
+    while current <> nil do
+    begin
+        if mail = current^.email then
+        begin
+            if current = Self.head then
+            begin
+                Self.head := Self.head^.next;
+                Self.head^.previous := nil;
+            end
+            else if current = Self.tail then
+            begin
+                Self.tail := Self.tail^.previous;
+                Self.tail^.next := nil;
+            end
+            else
+            begin
+                current^.previous^.next := current^.next;
+                current^.next^.previous := current^.previous;
+            end;
+            // decrement size and free memory
+            Self.size := Self.size - 1;
+            Dispose(current);
+        end;
+        // move to next node
+        current := current^.next;
+    end;
+end;
 
 procedure TDoublyLinkedList.print();
 var

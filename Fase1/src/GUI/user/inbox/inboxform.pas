@@ -93,15 +93,18 @@ end;
 procedure TinboxMenuForm.emailsGridClick(Sender: TObject);
 var
   row: Integer;
+  tempEmail: PEmail;
 begin
   row := emailsGrid.Row;
   if (row > 0) and (row - 1 <= High(emailList)) then
   begin
     if not Assigned(emailDetails) then
       emailDetails := TemailDetails.Create(Self);
-    emailDetails.setEmailDetails(emailList[row - 1]);
+    tempEmail := emailList[row - 1];
+    emailDetails.setEmailDetails(tempEmail);
     emailDetails.Show;
     emailDetails.BringToFront;
+    tempEmail^.setState(True); // Mark email as read
   end;
 end;
 

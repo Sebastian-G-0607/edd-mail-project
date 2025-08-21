@@ -16,6 +16,7 @@ type
     StringGrid1: TStringGrid;
     procedure deleteButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure setEmailDetails(email: PEmail);
   private
     SelectedEmail: PEmail;
@@ -27,6 +28,9 @@ var
 
 implementation
 
+uses
+  inboxForm;
+
 {$R *.lfm}
 
 { TemailDetails }
@@ -37,15 +41,23 @@ begin
   Self.Position := poScreenCenter;
   // Hacer que el tamaño del formulario no se pueda modificar
   Self.BorderStyle := bsSingle;
-  //Self.OnClose := @FormClose;
+  Self.OnClose := @FormClose;
+end;
+
+procedure TemailDetails.FormClose(Sender: TObject; var CloseAction: TCloseAction);
+begin
+  CloseAction := caHide;
+  if Assigned(Owner) and (Owner is TinboxMenuForm) then
+    TinboxMenuForm(Owner).updateEmailGrid();
 end;
 
 procedure TemailDetails.deleteButtonClick(Sender: TObject);
 begin
-  //currentUser^.deleteEmail(SelectedEmail);
-  // todo
-  // if Assigned(Owner) and (Owner is TinboxMenuForm) then
-  // TinboxMenuForm(Owner).updateEmailGrid();
+  currentUser^.deleteEmail(SelectedEmail);
+  if Assigned(Owner) and (Owner is TinboxMenuForm) then
+    TinboxMenuForm(Owner).updateEmailGrid();
+  MessageDlg('Email Deleted', mtInformation, [mbOK], 0);
+  Self.Close;
 end;
 
 procedure TemailDetails.setEmailDetails(email: PEmail);
