@@ -4,6 +4,9 @@ unit Queue;
 
 interface
 
+uses
+    Email;
+
 type
     // list node definition
     PNode = ^TNode;
@@ -17,12 +20,14 @@ type
     TQueue = class
     private
         head: PNode;
+        rear: PNode;
         size: Integer;
     public
         constructor Create;
-        procedure push(mail: PEmail);
-        function pop: PEmail;
-        procedure print;
+        procedure enqueue(mail: PEmail);
+        function dequeue: PEmail;
+        function isEmpty: Boolean;
+        //procedure print;
     end;
 
 implementation
@@ -32,33 +37,49 @@ implementation
 constructor TQueue.Create;
 begin
     Self.head := nil;
+    Self.rear := nil;
     Self.size := 0;
 end;
 
-procedure TQueue.Enqueue(const AValue: T);
+procedure TQueue.enqueue(mail: PEmail);
 var
-    NewNode: PNode;
+    newNode: PNode;
 begin
-    New(NewNode);
-    NewNode^.Data := AValue;
-    NewNode^.Next := nil;
-    if FTail = nil then
-        FHead := NewNode
+    New(newNode);
+    newNode^.email := mail;
+    newNode^.next := nil;
+    if Self.size = 0 then
+    begin
+        Self.head := newNode;
+        Self.rear := newNode;
+    end
     else
-        FTail^.Next := NewNode;
-    FTail := NewNode;
-    Inc(FCount);
+    begin
+        Self.rear^.next := newNode;
+        Self.rear := newNode;
+    end;
+    Self.size := Self.size + 1;
 end;
 
-
-function TQueue.IsEmpty: Boolean;
+function TQueue.dequeue(): PEmail;
+var
+    temp: PNode;
 begin
-    Result := FHead = nil;
+    if Self.size > 0 then
+    begin
+        temp := Self.head;
+        Self.head := Self.head^.next;
+        Result := temp^.email;
+        Dispose(temp);
+        Self.size := Self.size - 1;        
+        if Self.size = 0 then
+            Self.rear := nil;
+    end;
 end;
 
-function TQueue.Count: Integer;
+function TQueue.isEmpty(): Boolean;
 begin
-    Result := FCount;
+    Result := Self.size = 0;
 end;
 
 end.

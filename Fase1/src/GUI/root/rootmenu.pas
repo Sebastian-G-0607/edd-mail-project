@@ -129,7 +129,7 @@ end;
 
 procedure TrootForm.usersReportButtonClick(Sender: TObject);
 begin
-  usersList^.print; // Print the users list to the console
+  usersList^.graph; // Print the users list to the console
 end;
 
 procedure TrootForm.FormCreate(Sender: TObject);

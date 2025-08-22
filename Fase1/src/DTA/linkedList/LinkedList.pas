@@ -5,7 +5,7 @@ unit LinkedList;
 interface
 
 uses
-	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, User;
+    Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, User, Process;
 
 type
     // list node definition
@@ -29,11 +29,89 @@ type
         function checkPassword(pass: String): PUser;
         procedure append(user: PUser);
         procedure print;
+        procedure graph;
     end;
 
 implementation
 
 { TLinkedList }
+
+procedure TLinkedList.graph;
+var
+    dotFile: TextFile;
+    filePath: String;
+    svgFilePath: String;
+    AProcess: TProcess;
+    actual: PNode;
+    nodeStr: String;
+    basePath: String;
+begin
+    basePath := ExtractFilePath(Application.ExeName) + 'Root-Reportes/';    // Ensure the directory exists
+    WriteLn('Base path: ', basePath);
+
+    if not ForceDirectories(basePath) then
+    begin
+        MessageDlg('Error', 'Could not create directory: ' + basePath, mtError, [mbOK], 0);
+        Exit;
+    end;
+
+    filePath := basePath + 'linked_list.dot';
+    svgFilePath := basePath + 'linked_list.svg';
+    AssignFile(dotFile, filePath);
+    Rewrite(dotFile);
+
+    WriteLn(dotFile, 'digraph LinkedList {');
+    WriteLn(dotFile, '  rankdir=LR;');
+    WriteLn(dotFile, '  node [shape=box, style=filled, fillcolor=lightblue];');
+    WriteLn(dotFile, 'subgraph cluster_0 {');
+    WriteLn(dotFile, 'style=filled;');
+    WriteLn(dotFile, 'color=white;');
+    WriteLn(dotFile, 'label="Linked List";');
+
+
+    actual := Self.head;
+    while actual <> nil do
+    begin
+        nodeStr := '  node' + IntToStr(actual^.user^.getID()) + ' [label="ID: ' + IntToStr(actual^.user^.getID()) + '\n' +
+                'Name: ' + actual^.user^.getName() + '\n' +
+                'Username: ' + actual^.user^.getUsername() + '\n' +
+                'Email: ' + actual^.user^.getEmail() + '\n' +
+                'Phone number: ' + actual^.user^.getNumber() + '"];';
+        WriteLn(dotFile, nodeStr);
+        actual := actual^.next;
+    end;
+
+    actual := Self.head;
+    while actual <> nil do
+    begin
+        if actual^.next <> nil then
+        begin
+        WriteLn(dotFile, '  node' + IntToStr(actual^.user^.getID()) + ' -> node' + IntToStr(actual^.next^.user^.getID()) + ';');
+        end;
+        actual := actual^.next;
+    end;
+
+    WriteLn(dotFile, '}}');
+    CloseFile(dotFile);
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'dot -Tsvg ' + filePath + ' -o ' + svgFilePath;
+        AProcess.Options := [poWaitOnExit];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
+    end;
+
+    // Open the generated SVG
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'xdg-open ' + svgFilePath;
+        AProcess.Options := [];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
+    end;
+end;
 
 constructor TLinkedList.Create;
 var

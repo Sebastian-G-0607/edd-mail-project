@@ -20,9 +20,9 @@ type
 		ContactList: Pointer; // cast it: TCircularLinkedList(ContactList).Add(@SomeUser);
 		EmailList: Pointer; // cast it: TDoublyLinkedList(EmailList).Add(@SomeEmail);
 		Trash: Pointer; // cast it: TStack(Trash).push()
+		Outbox: Pointer; // cast it: TQueue(Outbox).enqueue(@SomeEmail);
 
 	public
-
 		// user constructor
         constructor Create(Name_, Username_, Email_, Password_, Number_: String);
         constructor Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
@@ -30,7 +30,7 @@ type
 		function getFirstContact(): PUser;
 		function getNextContact(current: PUser): PUser;
 		function getPreviousContact(current: PUser): PUser;
-		procedure printContacts;
+		// procedure printContacts;
 		procedure printEmails;
 		procedure addEmailToList(mail: PEmail);
 		procedure sendEmail(mail: PEmail; recipient: PUser);
@@ -39,6 +39,8 @@ type
 		procedure deleteEmail(mail: PEmail);
 		procedure emptyTrash;
 		function getTrash(): PEmailArray;
+		procedure addToOutbox(mail: PEmail);
+		procedure sendEmailsFromOutbox();
 
 		// getters and setters
 		function getID(): Integer;
@@ -58,7 +60,7 @@ type
 implementation
 
 uses
-	CircularLinkedList, DoublyLinkedList, Stack;
+	CircularLinkedList, DoublyLinkedList, Stack, Queue, Globals;
 
 //Constructor implementation
 constructor TUser.Create(Name_, Username_, Email_, Password_, Number_: String);
@@ -72,6 +74,7 @@ begin
 	Self.ContactList := TCircularLinkedList.Create;
 	Self.EmailList := TDoublyLinkedList.Create; // Initialize the email list
 	Self.Trash := TStack.Create; // Initialize the trash stack
+	Self.Outbox := TQueue.Create; // Initialize the outbox queue
 end;
 
 constructor TUser.Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
@@ -86,6 +89,7 @@ begin
 	Self.ContactList := TCircularLinkedList.Create; 
 	Self.EmailList := TDoublyLinkedList.Create; // Initialize the email list
 	Self.Trash := TStack.Create; // Initialize the trash stack
+	Self.Outbox := TQueue.Create; // Initialize the outbox queue
 end;
 
 procedure TUser.addContact(user: PUser);
@@ -196,9 +200,24 @@ begin
 	TStack(Self.Trash).empty;
 end;
 
-procedure TUser.printContacts;
+procedure TUser.addToOutbox(mail: PEmail);
 begin
-	TCircularLinkedList(Self.ContactList).print();
+	if mail <> nil then
+		TQueue(Self.Outbox).enqueue(mail);
+end;
+
+procedure TUser.sendEmailsFromOutbox();
+var
+	mail: PEmail;
+	recipient: PUser;
+begin
+	while not TQueue(Self.Outbox).isEmpty() do
+	begin
+		mail := TQueue(Self.Outbox).dequeue();
+		recipient := usersList^.includes(mail^.getRecipient());
+		if (mail <> nil) and (recipient <> nil) then
+			Self.sendEmail(mail, recipient);
+	end;
 end;
 
 procedure TUser.printEmails;
