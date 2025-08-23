@@ -11,7 +11,7 @@ object userMenuForm: TuserMenuForm
   object helloLabel: TLabel
     Left = 440
     Height = 59
-    Top = 16
+    Top = 8
     Width = 115
     Caption = 'Hello '
     Font.Height = -43
@@ -21,7 +21,7 @@ object userMenuForm: TuserMenuForm
   object usenameLabel: TLabel
     Left = 560
     Height = 1
-    Top = 16
+    Top = 8
     Width = 1
     Font.Height = -43
     Font.Name = 'Sans'
@@ -30,8 +30,8 @@ object userMenuForm: TuserMenuForm
   end
   object inboxButton: TButton
     Left = 384
-    Height = 48
-    Top = 96
+    Height = 40
+    Top = 64
     Width = 344
     Caption = 'Inbox'
     Font.Height = -32
@@ -42,8 +42,8 @@ object userMenuForm: TuserMenuForm
   end
   object sendEmailButton: TButton
     Left = 384
-    Height = 49
-    Top = 160
+    Height = 40
+    Top = 120
     Width = 344
     Caption = 'Send email'
     Font.Height = -32
@@ -54,8 +54,8 @@ object userMenuForm: TuserMenuForm
   end
   object trashButton: TButton
     Left = 384
-    Height = 49
-    Top = 224
+    Height = 41
+    Top = 176
     Width = 344
     Caption = 'Trash'
     Font.Height = -32
@@ -66,8 +66,8 @@ object userMenuForm: TuserMenuForm
   end
   object programButton: TButton
     Left = 384
-    Height = 49
-    Top = 288
+    Height = 42
+    Top = 232
     Width = 344
     Caption = 'Schedule an email'
     Font.Height = -32
@@ -78,8 +78,8 @@ object userMenuForm: TuserMenuForm
   end
   object programmedButton: TButton
     Left = 384
-    Height = 49
-    Top = 352
+    Height = 42
+    Top = 288
     Width = 344
     Caption = 'Scheduled emails'
     Font.Height = -32
@@ -90,8 +90,8 @@ object userMenuForm: TuserMenuForm
   end
   object addContactButton: TButton
     Left = 384
-    Height = 48
-    Top = 416
+    Height = 42
+    Top = 344
     Width = 344
     Caption = 'Add a Contact'
     Font.Height = -32
@@ -102,14 +102,36 @@ object userMenuForm: TuserMenuForm
   end
   object contactsButton: TButton
     Left = 384
-    Height = 49
-    Top = 480
-    Width = 347
+    Height = 42
+    Top = 400
+    Width = 344
     Caption = 'My Contacts'
     Font.Height = -32
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 6
     OnClick = contactsButtonClick
+  end
+  object reportsButton: TButton
+    Left = 384
+    Height = 43
+    Top = 456
+    Width = 344
+    Caption = 'Reports'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 7
+  end
+  object updateButton: TButton
+    Left = 384
+    Height = 41
+    Top = 512
+    Width = 344
+    Caption = 'Update my profile'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 8
   end
 end

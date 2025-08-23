@@ -65,8 +65,32 @@ begin
 end;
 
 procedure TtrashMenuForm.searchButtonClick(Sender: TObject);
+var
+  searchText: string;
+  i, row, maxIdx: Integer;
 begin
+  // Clean up the grid, keep only the header row (row 0)
+  trashGrid.RowCount := 1;
 
+  searchText := searchTextBox.Text;
+  if searchText = '' then
+    Self.showAllTrashItems()
+  else
+  begin
+    maxIdx := Length(trashList);
+    row := 1;
+    // fill grid with emails
+    for i := (maxIdx - 1) downto 0 do
+    begin
+      if Pos(LowerCase(searchText), LowerCase(trashList[i]^.getSubject())) = 0 then
+        Continue;
+      trashGrid.RowCount := row + 1;
+      trashGrid.Cells[0, row] := trashList[i]^.getSubject();
+      trashGrid.Cells[1, row] := trashList[i]^.getSender();
+      trashGrid.Cells[2, row] := trashList[i]^.getBody();
+      Inc(row);
+    end;
+  end;
 end;
 
 procedure TtrashMenuForm.showAllTrashItems;
@@ -79,17 +103,14 @@ begin
   // Configurar columnas y filas antes de llenar el grid
   trashGrid.RowCount := Length(trashList) + 1;
 
-  WriteLn('Showing all trash items');
-  WriteLn('Number of items in trash: ', Length(trashList));
-
   maxIdx := Length(trashList);
   row := 1;
   // fill grid with emails
   for i := (maxIdx - 1) downto 0 do
   begin
-    trashGrid.Cells[0, row] := trashList[i]^.getState();
-    trashGrid.Cells[1, row] := trashList[i]^.getSubject();
-    trashGrid.Cells[2, row] := trashList[i]^.getSender();
+    trashGrid.Cells[0, row] := trashList[i]^.getSubject();
+    trashGrid.Cells[1, row] := trashList[i]^.getSender();
+    trashGrid.Cells[2, row] := trashList[i]^.getBody();
     Inc(row);
   end;
 

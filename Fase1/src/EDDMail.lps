@@ -45,9 +45,10 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="userMenu"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="2"/>
-        <TopLine Value="43"/>
-        <CursorPos Y="70"/>
+        <TopLine Value="45"/>
+        <CursorPos Y="72"/>
         <UsageCount Value="115"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -182,7 +183,6 @@
       </Unit>
       <Unit>
         <Filename Value="DTA/linkedList/LinkedList.pas"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="18"/>
         <TopLine Value="34"/>
         <CursorPos X="75" Y="53"/>
@@ -286,14 +286,6 @@
       </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
-      <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="79" Column="3" TopLine="48"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="69" Column="27" TopLine="45"/>
-      </Position>
       <Position>
         <Filename Value="GUI/user/trash/trashform.pas"/>
         <Caret Line="68" Column="27" TopLine="44"/>
@@ -404,6 +396,14 @@
       <Position>
         <Filename Value="DTA/linkedList/LinkedList.pas"/>
         <Caret Line="51" TopLine="34"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
+        <Caret Line="70" TopLine="43"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
+        <Caret Line="71" TopLine="44"/>
       </Position>
     </JumpHistory>
     <RunParams>

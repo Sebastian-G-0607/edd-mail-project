@@ -13,6 +13,8 @@ type
 
   TuserMenuForm = class(TForm)
     addContactButton: TButton;
+    updateButton: TButton;
+    reportsButton: TButton;
     contactsButton: TButton;
     programmedButton: TButton;
     programButton: TButton;
