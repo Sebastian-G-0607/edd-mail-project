@@ -34,14 +34,14 @@ object trashMenuForm: TtrashMenuForm
     Left = 208
     Height = 44
     Top = 112
-    Width = 624
+    Width = 488
     Font.Height = -19
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 1
   end
   object deleteButton: TButton
-    Left = 928
+    Left = 752
     Height = 41
     Top = 112
     Width = 120
@@ -79,5 +79,17 @@ object trashMenuForm: TtrashMenuForm
       0
       'Body'
     )
+  end
+  object emptyButton: TButton
+    Left = 888
+    Height = 41
+    Top = 112
+    Width = 160
+    Caption = 'Empty trash'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 4
+    OnClick = emptyButtonClick
   end
 end

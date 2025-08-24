@@ -131,6 +131,7 @@ begin
     while current <> nil do
     begin
         Self.pop;
+        current := Self.head;
     end;
 end;
 

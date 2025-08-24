@@ -88,8 +88,8 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="trashForm"/>
         <EditorIndex Value="9"/>
-        <TopLine Value="64"/>
-        <CursorPos X="13" Y="85"/>
+        <TopLine Value="55"/>
+        <CursorPos X="3" Y="71"/>
         <UsageCount Value="110"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -244,7 +244,6 @@
       </Unit>
       <Unit>
         <Filename Value="DTA/doublyLinkedList/DoublyLinkedList.pas"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="22"/>
         <TopLine Value="165"/>
         <CursorPos X="61" Y="183"/>
@@ -270,6 +269,7 @@
       </Unit>
       <Unit>
         <Filename Value="DTA/stack/Stack.pas"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="10"/>
         <TopLine Value="34"/>
         <CursorPos Y="53"/>
@@ -286,30 +286,6 @@
       </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
-      <Position>
-        <Filename Value="DTA/stack/Stack.pas"/>
-        <Caret Line="53" TopLine="34"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="69" Column="21" TopLine="45"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="87" TopLine="62"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/stack/Stack.pas"/>
-        <Caret Line="53" TopLine="34"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="87" TopLine="64"/>
-      </Position>
-      <Position>
-        <Filename Value="Models/user/User.pas"/>
-        <Caret Line="189" TopLine="154"/>
-      </Position>
       <Position>
         <Filename Value="DTA/queue/Queue.pas"/>
         <Caret Line="11" Column="16"/>
@@ -404,6 +380,30 @@
       <Position>
         <Filename Value="DTA/doublyLinkedList/DoublyLinkedList.pas"/>
         <Caret Line="107" TopLine="77"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/trash/trashform.pas"/>
+        <Caret Line="85" Column="13" TopLine="64"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/trash/trashform.pas"/>
+        <Caret Line="92" Column="13" TopLine="71"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/trash/trashform.pas"/>
+        <Caret Line="57" Column="3" TopLine="55"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/trash/trashform.pas"/>
+        <Caret Line="71" Column="3" TopLine="55"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/trash/trashform.pas"/>
+        <Caret Line="78" Column="3" TopLine="62"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/trash/trashform.pas"/>
+        <Caret Line="57" Column="3" TopLine="55"/>
       </Position>
     </JumpHistory>
     <RunParams>

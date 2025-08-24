@@ -12,11 +12,13 @@ type
   { TtrashMenuForm }
 
   TtrashMenuForm = class(TForm)
+    emptyButton: TButton;
     deleteButton: TButton;
     searchTextBox: TEdit;
     searchButton: TButton;
     trashGrid: TStringGrid;
     trashLabel: TLabel;
+    procedure emptyButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure deleteButtonClick(Sender: TObject);
@@ -50,6 +52,12 @@ begin
   Self.OnClose := @FormClose;
 end;
 
+procedure TtrashMenuForm.emptyButtonClick(Sender: TObject);
+begin
+  currentUser^.emptyTrash();
+  Self.showAllTrashItems()
+end;
+
 
 
 procedure TtrashMenuForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -61,7 +69,8 @@ end;
 
 procedure TtrashMenuForm.deleteButtonClick(Sender: TObject);
 begin
-
+  currentUser^.popTrash();
+  Self.showAllTrashItems()
 end;
 
 procedure TtrashMenuForm.searchButtonClick(Sender: TObject);

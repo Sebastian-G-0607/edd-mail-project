@@ -37,6 +37,7 @@ type
 		function isContact(mail: String): Boolean;
 		function getEmailList(): PEmailArray;
 		procedure deleteEmail(mail: PEmail);
+		procedure popTrash;
 		procedure emptyTrash;
 		function getTrash(): PEmailArray;
 		procedure addToOutbox(mail: PEmail);
@@ -196,9 +197,14 @@ begin
 	TStack(Self.Trash).push(mail);
 end;
 
+procedure TUser.popTrash;
+begin
+	TStack(Self.Trash).pop;
+end;
+
 procedure TUser.emptyTrash;
 begin
-	TStack(Self.Trash).empty;
+	TStack(Self.Trash).empty();
 end;
 
 procedure TUser.addToOutbox(mail: PEmail);
