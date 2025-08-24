@@ -41,6 +41,7 @@ type
 		function getTrash(): PEmailArray;
 		procedure addToOutbox(mail: PEmail);
 		procedure sendEmailsFromOutbox();
+		procedure generateReports();
 
 		// getters and setters
 		function getID(): Integer;
@@ -218,6 +219,11 @@ begin
 		if (mail <> nil) and (recipient <> nil) then
 			Self.sendEmail(mail, recipient);
 	end;
+end;
+
+procedure TUser.generateReports();
+begin
+	TDoublyLinkedList(Self.EmailList).graph(Self.Username);
 end;
 
 procedure TUser.printEmails;

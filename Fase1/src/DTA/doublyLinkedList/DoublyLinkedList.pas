@@ -5,7 +5,7 @@ unit DoublyLinkedList;
 interface
 
 uses
-	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Email;
+	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Email, Process;
 
 type
     // list node definition
@@ -27,6 +27,7 @@ type
         constructor Create;
         procedure add(mail: PEmail);
         procedure remove(mail: PEmail);
+        procedure graph(username: string);
         procedure print;
         function toList: PEmailArray;
     end;
@@ -141,6 +142,93 @@ begin
         current := current^.next;
     end;
     Result := emails;
+end;
+
+procedure TDoublyLinkedList.graph(username: string);
+var
+    dotFile: TextFile;
+    filePath: String;
+    svgFilePath: String;
+    AProcess: TProcess;
+    actual: PNode;
+    nodeStr: String;
+    basePath: String;
+    nodeName: String;
+    nodeInfo: String;
+begin
+    basePath := ExtractFilePath(Application.ExeName) + '../' + username + '-Reportes/';    // Ensure the directory exists
+    WriteLn('Base path: ', basePath);
+
+    if not ForceDirectories(basePath) then
+    begin
+        MessageDlg('Error', 'Could not create directory: ' + basePath, mtError, [mbOK], 0);
+        Exit;
+    end;
+
+    filePath := basePath + 'doubly_linked_list_inbox.dot';
+    svgFilePath := basePath + 'doubly_linked_list_inbox.svg';
+    AssignFile(dotFile, filePath);
+    Rewrite(dotFile);
+
+    // Inicio del archivo DOT
+    Writeln(dotFile, 'digraph G {');
+    Writeln(dotFile, '    rankdir=LR;');
+    Writeln(dotFile, '    label="Doubly Linked List";');
+    Writeln(dotFile, '    labelloc="t";');
+    Writeln(dotFile, '    node [shape=record, style=filled, fillcolor=lemonchiffon];');
+
+    // Definir nodos - usando concatenación de strings en lugar de Format
+    actual := Self.head;
+    while actual <> nil do
+    begin
+        nodeInfo := 'ID: ' + actual^.email^.getID() + '\n' +
+                    'From: ' + actual^.email^.getSender() + '\n' +
+                    'State: ' + actual^.email^.getState() + '\n' +
+                    'Scheduled: ' + 'simon' + '\n' +
+                    'Subject: ' + actual^.email^.getSubject() + '\n' +
+                    'Date: ' + DateTimeToStr(actual^.email^.getDate()) + '\n' +
+                    'Body: ' + actual^.email^.getBody();
+        nodeName := 'node' + actual^.email^.getID();
+        nodeStr := '    ' + nodeName + ' [label="{<prev> | <data> ' + nodeInfo + ' | <next>}"];';
+        Writeln(dotFile, nodeStr);
+        actual := actual^.next;
+    end;
+
+    // Definir conexiones
+    actual := Self.head;
+    while actual <> nil do
+    begin
+        nodeName := 'node' + actual^.email^.getID();
+        // Flecha al siguiente
+        if actual^.next <> nil then
+            Writeln(dotFile, '    ' + nodeName + ':next -> node' + actual^.next^.email^.getID() + ':prev;');
+        // Flecha al anterior
+        if actual^.previous <> nil then
+            Writeln(dotFile, '    ' + nodeName + ':prev -> node' + actual^.previous^.email^.getID() + ':next;');
+        actual := actual^.next;
+    end;
+
+    Writeln(dotFile, '}');
+    CloseFile(dotFile);
+
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'dot -Tsvg ' + filePath + ' -o ' + svgFilePath;
+        AProcess.Options := [poWaitOnExit];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
+    end;
+
+    // Open the generated SVG
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'xdg-open ' + svgFilePath;
+        AProcess.Options := [];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
+    end;
 end;
 
 end.

@@ -122,6 +122,7 @@ object userMenuForm: TuserMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 7
+    OnClick = reportsButtonClick
   end
   object updateButton: TButton
     Left = 384
@@ -133,5 +134,6 @@ object userMenuForm: TuserMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 8
+    OnClick = updateButtonClick
   end
 end

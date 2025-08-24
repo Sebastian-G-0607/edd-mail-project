@@ -46,7 +46,7 @@ var
     nodeStr: String;
     basePath: String;
 begin
-    basePath := ExtractFilePath(Application.ExeName) + 'Root-Reportes/';    // Ensure the directory exists
+    basePath := ExtractFilePath(Application.ExeName) + '../Root-Reportes/';    // Ensure the directory exists
     WriteLn('Base path: ', basePath);
 
     if not ForceDirectories(basePath) then

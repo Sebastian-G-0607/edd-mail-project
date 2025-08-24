@@ -30,8 +30,10 @@ type
     procedure inboxButtonClick(Sender: TObject);
     procedure programButtonClick(Sender: TObject);
     procedure programmedButtonClick(Sender: TObject);
+    procedure reportsButtonClick(Sender: TObject);
     procedure sendEmailButtonClick(Sender: TObject);
     procedure trashButtonClick(Sender: TObject);
+    procedure updateButtonClick(Sender: TObject);
     procedure usenameLabelClick(Sender: TObject);
     procedure UpdateUserNameLabel;
   private
@@ -118,6 +120,11 @@ begin
 
 end;
 
+procedure TuserMenuForm.reportsButtonClick(Sender: TObject);
+begin
+  currentUser^.generateReports;
+end;
+
 procedure TuserMenuForm.sendEmailButtonClick(Sender: TObject);
 begin
   if not Assigned(sendEmailMenu) then
@@ -133,6 +140,11 @@ begin
   trashMenuForm.showAllTrashItems;
   trashMenuForm.Show;
   Self.Hide;
+end;
+
+procedure TuserMenuForm.updateButtonClick(Sender: TObject);
+begin
+
 end;
 
 end.

@@ -9,7 +9,7 @@
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="7"/>
         <CursorPos Y="27"/>
-        <UsageCount Value="123"/>
+        <UsageCount Value="125"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -21,7 +21,7 @@
         <UnitName Value="Login"/>
         <TopLine Value="31"/>
         <CursorPos X="8" Y="59"/>
-        <UsageCount Value="123"/>
+        <UsageCount Value="125"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -34,7 +34,7 @@
         <UnitName Value="rootMenu"/>
         <EditorIndex Value="1"/>
         <CursorPos X="53" Y="20"/>
-        <UsageCount Value="123"/>
+        <UsageCount Value="125"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -45,11 +45,10 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="userMenu"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="2"/>
-        <TopLine Value="45"/>
-        <CursorPos Y="72"/>
-        <UsageCount Value="115"/>
+        <TopLine Value="115"/>
+        <CursorPos X="3" Y="147"/>
+        <UsageCount Value="117"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -63,7 +62,7 @@
         <EditorIndex Value="3"/>
         <TopLine Value="71"/>
         <CursorPos Y="88"/>
-        <UsageCount Value="115"/>
+        <UsageCount Value="117"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -77,7 +76,7 @@
         <EditorIndex Value="5"/>
         <TopLine Value="63"/>
         <CursorPos Y="89"/>
-        <UsageCount Value="115"/>
+        <UsageCount Value="117"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -91,7 +90,7 @@
         <EditorIndex Value="9"/>
         <TopLine Value="64"/>
         <CursorPos X="13" Y="85"/>
-        <UsageCount Value="108"/>
+        <UsageCount Value="110"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -103,7 +102,7 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="scheduleForm"/>
         <EditorIndex Value="11"/>
-        <UsageCount Value="108"/>
+        <UsageCount Value="110"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -115,7 +114,7 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="scheduledForm"/>
         <EditorIndex Value="12"/>
-        <UsageCount Value="101"/>
+        <UsageCount Value="103"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -128,7 +127,7 @@
         <EditorIndex Value="13"/>
         <TopLine Value="44"/>
         <CursorPos X="6" Y="73"/>
-        <UsageCount Value="100"/>
+        <UsageCount Value="102"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -142,7 +141,7 @@
         <EditorIndex Value="14"/>
         <TopLine Value="68"/>
         <CursorPos Y="97"/>
-        <UsageCount Value="100"/>
+        <UsageCount Value="102"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -156,7 +155,7 @@
         <EditorIndex Value="16"/>
         <TopLine Value="8"/>
         <CursorPos Y="43"/>
-        <UsageCount Value="100"/>
+        <UsageCount Value="102"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -170,7 +169,7 @@
         <EditorIndex Value="4"/>
         <TopLine Value="19"/>
         <CursorPos X="3" Y="45"/>
-        <UsageCount Value="38"/>
+        <UsageCount Value="40"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -178,7 +177,7 @@
         <Filename Value="Globals/Globals.pas"/>
         <EditorIndex Value="17"/>
         <CursorPos X="28" Y="11"/>
-        <UsageCount Value="51"/>
+        <UsageCount Value="52"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -186,7 +185,7 @@
         <EditorIndex Value="18"/>
         <TopLine Value="34"/>
         <CursorPos X="75" Y="53"/>
-        <UsageCount Value="51"/>
+        <UsageCount Value="52"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -194,7 +193,7 @@
         <EditorIndex Value="19"/>
         <TopLine Value="16"/>
         <CursorPos X="7" Y="31"/>
-        <UsageCount Value="51"/>
+        <UsageCount Value="52"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -202,7 +201,7 @@
         <EditorIndex Value="26"/>
         <TopLine Value="2957"/>
         <CursorPos Y="2974"/>
-        <UsageCount Value="50"/>
+        <UsageCount Value="51"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -210,7 +209,7 @@
         <EditorIndex Value="8"/>
         <TopLine Value="2214"/>
         <CursorPos Y="2232"/>
-        <UsageCount Value="37"/>
+        <UsageCount Value="38"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -218,7 +217,7 @@
         <EditorIndex Value="25"/>
         <TopLine Value="79"/>
         <CursorPos X="7" Y="81"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="30"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -226,13 +225,13 @@
         <EditorIndex Value="15"/>
         <TopLine Value="904"/>
         <CursorPos Y="922"/>
-        <UsageCount Value="25"/>
+        <UsageCount Value="26"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="GUI/user/userMenu/usermenu.lfm"/>
         <EditorIndex Value="6"/>
-        <UsageCount Value="24"/>
+        <UsageCount Value="25"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="LFM"/>
       </Unit>
@@ -240,15 +239,16 @@
         <Filename Value="Models/email/Email.pas"/>
         <EditorIndex Value="24"/>
         <CursorPos X="18" Y="29"/>
-        <UsageCount Value="22"/>
+        <UsageCount Value="23"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="DTA/doublyLinkedList/DoublyLinkedList.pas"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="22"/>
-        <TopLine Value="78"/>
-        <CursorPos Y="107"/>
-        <UsageCount Value="22"/>
+        <TopLine Value="165"/>
+        <CursorPos X="61" Y="183"/>
+        <UsageCount Value="23"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -256,7 +256,7 @@
         <EditorIndex Value="21"/>
         <TopLine Value="26"/>
         <CursorPos Y="39"/>
-        <UsageCount Value="20"/>
+        <UsageCount Value="21"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -265,7 +265,7 @@
         <EditorIndex Value="23"/>
         <TopLine Value="10316"/>
         <CursorPos Y="10334"/>
-        <UsageCount Value="18"/>
+        <UsageCount Value="19"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -273,7 +273,7 @@
         <EditorIndex Value="10"/>
         <TopLine Value="34"/>
         <CursorPos Y="53"/>
-        <UsageCount Value="12"/>
+        <UsageCount Value="13"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -281,23 +281,11 @@
         <EditorIndex Value="20"/>
         <TopLine Value="50"/>
         <CursorPos X="83" Y="69"/>
-        <UsageCount Value="11"/>
+        <UsageCount Value="12"/>
         <Loaded Value="True"/>
       </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
-      <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="68" Column="27" TopLine="44"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="69" TopLine="45"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/stack/Stack.pas"/>
-        <Caret Line="52" TopLine="34"/>
-      </Position>
       <Position>
         <Filename Value="DTA/stack/Stack.pas"/>
         <Caret Line="53" TopLine="34"/>
@@ -404,6 +392,18 @@
       <Position>
         <Filename Value="GUI/user/userMenu/usermenu.pas"/>
         <Caret Line="71" TopLine="44"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
+        <Caret Line="73" TopLine="46"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
+        <Caret Line="125" Column="3" TopLine="110"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/doublyLinkedList/DoublyLinkedList.pas"/>
+        <Caret Line="107" TopLine="77"/>
       </Position>
     </JumpHistory>
     <RunParams>
