@@ -27,30 +27,44 @@ type
         constructor Create(Name_, Username_, Email_, Password_, Number_: String);
         constructor Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
 		procedure addContact(user: PUser);
+
+		// utilities
+		function isContact(mail: String): Boolean;
+		function sendEmail(mail: PEmail; recipient: PUser): Boolean;
+
+		// contact list methods (Circular linked list)
 		function getFirstContact(): PUser;
 		function getNextContact(current: PUser): PUser;
 		function getPreviousContact(current: PUser): PUser;
-		// procedure printContacts;
-		procedure printEmails;
+
+		// email list methods (Doubly linked list)
 		procedure addEmailToList(mail: PEmail);
-		procedure sendEmail(mail: PEmail; recipient: PUser);
-		function isContact(mail: String): Boolean;
 		function getEmailList(): PEmailArray;
 		procedure deleteEmail(mail: PEmail);
+		procedure printEmails;
+
+		// trash methods (Stack)
+		function getTrash(): PEmailArray;
 		procedure popTrash;
 		procedure emptyTrash;
-		function getTrash(): PEmailArray;
+
+		// outbox methods (Queue)
 		procedure addToOutbox(mail: PEmail);
 		procedure sendEmailsFromOutbox();
+		function getOutbox(): PEmailArray;
+
+		// reports methods
 		procedure generateReports();
 
-		// getters and setters
+		// getters
 		function getID(): Integer;
 		function getName(): String;
 		function getEmail(): String;
 		function getUsername(): String;
 		function getPassword(): String;
 		function getNumber(): String;
+
+		// setters
 		procedure setId(ID_: Integer);
 		procedure setName(Name_: String);
 		procedure setEmail(Email_: String);
@@ -145,8 +159,9 @@ begin
 		TDoublyLinkedList(Self.EmailList).add(mail);
 end;
 
-procedure TUser.sendEmail(mail: PEmail; recipient: PUser);
+function TUser.sendEmail(mail: PEmail; recipient: PUser): Boolean;
 begin
+	Result := False;
 	//check if any of the pointers are nil:
 	if (mail = nil) or (recipient = nil) then
 	begin
@@ -164,7 +179,7 @@ begin
 		end;
 		//add email to the recipient's email list
 		recipient^.addEmailToList(mail);
-		MessageDlg('Email sent successfully', mtInformation, [mbOK], 0);
+		Result := True;
 		Exit;
 	end;
 	MessageDlg('Recipient is not in your contact list', mtWarning, [mbOK], 0);
@@ -210,7 +225,35 @@ end;
 procedure TUser.addToOutbox(mail: PEmail);
 begin
 	if mail <> nil then
-		TQueue(Self.Outbox).enqueue(mail);
+	begin
+		if mail^.getDate() > Now() then
+		begin
+			if isContact(mail^.getRecipient()) and (mail^.getSubject() <> '') and (mail^.getBody() <> '') then
+			begin
+				if (mail^.getSubject() <> '') and (mail^.getBody() <> '') then
+				begin
+					TQueue(Self.Outbox).enqueue(mail);
+					MessageDlg('Email scheduled successfully', mtInformation, [mbOK], 0);
+					Exit;
+				end
+				else
+				begin
+					MessageDlg('Subject and body cannot be empty', mtError, [mbOK], 0);
+					Exit;
+				end;
+			end
+			else
+			begin
+				MessageDlg('Recipient is not in your contact list', mtWarning, [mbOK], 0);
+				Exit;
+			end;
+		end
+		else
+		begin
+			MessageDlg('Scheduled date must be in the future', mtError, [mbOK], 0);
+			Exit;
+		end;
+	end;
 end;
 
 procedure TUser.sendEmailsFromOutbox();
@@ -227,9 +270,17 @@ begin
 	end;
 end;
 
+function TUser.getOutbox(): PEmailArray;
+begin
+    Result := TQueue(Self.Outbox).toArray();
+end;
+
 procedure TUser.generateReports();
 begin
 	TDoublyLinkedList(Self.EmailList).graph(Self.Username);
+	TCircularLinkedList(Self.ContactList).graph(Self.Username);
+	TStack(Self.Trash).graph(Self.Username);
+	TQueue(Self.Outbox).graph(Self.Username);
 end;
 
 procedure TUser.printEmails;

@@ -65,18 +65,20 @@ end;
 procedure TinboxMenuForm.updateEmailGrid();
 var
   i: Integer;
-begin  
+  row: Integer;
+begin
   emailList := currentUser^.getEmailList();
-
+  row := 1;
   // Configurar columnas y filas antes de llenar el grid
   emailsGrid.RowCount := Length(emailList) + 1;
 
   // fill grid with emails
-  for i := 0 to High(emailList) do
+  for i := High(emailList) downto 0 do
   begin
-    emailsGrid.Cells[0, i+1] := emailList[i]^.getState();
-    emailsGrid.Cells[1, i+1] := emailList[i]^.getSubject();
-    emailsGrid.Cells[2, i+1] := emailList[i]^.getSender();
+    emailsGrid.Cells[0, row] := emailList[i]^.getState();
+    emailsGrid.Cells[1, row] := emailList[i]^.getSubject();
+    emailsGrid.Cells[2, row] := emailList[i]^.getSender();
+    Inc(row);
   end;
 end;
 
@@ -100,7 +102,7 @@ begin
   begin
     if not Assigned(emailDetails) then
       emailDetails := TemailDetails.Create(Self);
-    tempEmail := emailList[row - 1];
+    tempEmail := emailList[Length(emailList) - row];
     emailDetails.setEmailDetails(tempEmail);
     emailDetails.Show;
     emailDetails.BringToFront;

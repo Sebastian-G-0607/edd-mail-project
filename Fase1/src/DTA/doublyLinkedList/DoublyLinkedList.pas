@@ -83,24 +83,35 @@ begin
     begin
         if mail = current^.email then
         begin
-            if current = Self.head then
+            if Self.size <> 1 then
             begin
-                Self.head := Self.head^.next;
-                Self.head^.previous := nil;
-            end
-            else if current = Self.tail then
-            begin
-                Self.tail := Self.tail^.previous;
-                Self.tail^.next := nil;
+                if current = Self.head then
+                begin
+                    Self.head := Self.head^.next;
+                    Self.head^.previous := nil;
+                end
+                else if current = Self.tail then
+                begin
+                    Self.tail := Self.tail^.previous;
+                    Self.tail^.next := nil;
+                end
+                else
+                begin
+                    current^.previous^.next := current^.next;
+                    current^.next^.previous := current^.previous;
+                end;
+                // decrement size and free memory
+                Self.size := Self.size - 1;
+                Dispose(current);
             end
             else
             begin
-                current^.previous^.next := current^.next;
-                current^.next^.previous := current^.previous;
+                // case: only one element
+                Dispose(current);
+                Self.head := nil;
+                Self.tail := nil;
+                Self.size := 0;
             end;
-            // decrement size and free memory
-            Self.size := Self.size - 1;
-            Dispose(current);
         end;
         // move to next node
         current := current^.next;
@@ -170,21 +181,21 @@ begin
     AssignFile(dotFile, filePath);
     Rewrite(dotFile);
 
-    // Inicio del archivo DOT
+    // beginning of dot file
     Writeln(dotFile, 'digraph G {');
     Writeln(dotFile, '    rankdir=LR;');
     Writeln(dotFile, '    label="Doubly Linked List";');
     Writeln(dotFile, '    labelloc="t";');
     Writeln(dotFile, '    node [shape=record, style=filled, fillcolor=lemonchiffon];');
 
-    // Definir nodos - usando concatenación de strings en lugar de Format
+    // defining nodes - using concatenation of strings
     actual := Self.head;
     while actual <> nil do
     begin
         nodeInfo := 'ID: ' + actual^.email^.getID() + '\n' +
                     'From: ' + actual^.email^.getSender() + '\n' +
                     'State: ' + actual^.email^.getState() + '\n' +
-                    'Scheduled: ' + 'simon' + '\n' +
+                    'Scheduled: ' + actual^.email^.getScheduled() + '\n' +
                     'Subject: ' + actual^.email^.getSubject() + '\n' +
                     'Date: ' + DateTimeToStr(actual^.email^.getDate()) + '\n' +
                     'Body: ' + actual^.email^.getBody();
@@ -194,15 +205,15 @@ begin
         actual := actual^.next;
     end;
 
-    // Definir conexiones
+    // define connections
     actual := Self.head;
     while actual <> nil do
     begin
         nodeName := 'node' + actual^.email^.getID();
-        // Flecha al siguiente
+        // arrow to next node
         if actual^.next <> nil then
             Writeln(dotFile, '    ' + nodeName + ':next -> node' + actual^.next^.email^.getID() + ':prev;');
-        // Flecha al anterior
+        // arrow to previous node
         if actual^.previous <> nil then
             Writeln(dotFile, '    ' + nodeName + ':prev -> node' + actual^.previous^.email^.getID() + ':next;');
         actual := actual^.next;

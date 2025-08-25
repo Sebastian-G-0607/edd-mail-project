@@ -6,8 +6,9 @@ object scheduleMenu: TscheduleMenu
   Caption = 'Schedule emails'
   ClientHeight = 570
   ClientWidth = 1100
+  OnCreate = FormCreate
   LCLVersion = '3.8.0.0'
-  object Label1: TLabel
+  object captionLabel: TLabel
     Left = 368
     Height = 59
     Top = 40
@@ -66,6 +67,7 @@ object scheduleMenu: TscheduleMenu
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 0
+    OnChange = receiverTextBoxChange
   end
   object subjectextBox: TEdit
     Left = 328
@@ -87,17 +89,7 @@ object scheduleMenu: TscheduleMenu
     ParentFont = False
     TabOrder = 2
   end
-  object dateTextBox: TEdit
-    Left = 328
-    Height = 44
-    Top = 377
-    Width = 640
-    Font.Height = -19
-    Font.Name = 'Sans'
-    ParentFont = False
-    TabOrder = 3
-  end
-  object Button1: TButton
+  object scheduleButton: TButton
     Left = 480
     Height = 49
     Top = 472
@@ -106,6 +98,30 @@ object scheduleMenu: TscheduleMenu
     Font.Height = -24
     Font.Name = 'Sans'
     ParentFont = False
+    TabOrder = 3
+    OnClick = scheduleButtonClick
+  end
+  object DateTimePicker1: TDateTimePicker
+    Left = 328
+    Height = 41
+    Top = 376
+    Width = 640
+    CenturyFrom = 1941
+    MaxDate = 2958465
+    MinDate = -53780
+    AutoSize = False
     TabOrder = 4
+    TrailingSeparator = False
+    TextForNullDate = '--/--/--'
+    LeadingZeros = True
+    Kind = dtkDateTime
+    TimeFormat = tf24
+    TimeDisplay = tdHM
+    DateMode = dmComboBox
+    Date = 1.7E308
+    Time = 1.7E308
+    UseDefaultSeparators = True
+    HideDateTimeParts = []
+    MonthNames = 'Long'
   end
 end

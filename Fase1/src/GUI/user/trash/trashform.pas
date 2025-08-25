@@ -89,7 +89,7 @@ begin
     maxIdx := Length(trashList);
     row := 1;
     // fill grid with emails
-    for i := (maxIdx - 1) downto 0 do
+    for i := 0 to (maxIdx - 1) do
     begin
       if Pos(LowerCase(searchText), LowerCase(trashList[i]^.getSubject())) = 0 then
         Continue;
@@ -115,7 +115,7 @@ begin
   maxIdx := Length(trashList);
   row := 1;
   // fill grid with emails
-  for i := (maxIdx - 1) downto 0 do
+  for i := 0 to (maxIdx - 1) do
   begin
     trashGrid.Cells[0, row] := trashList[i]^.getSubject();
     trashGrid.Cells[1, row] := trashList[i]^.getSender();

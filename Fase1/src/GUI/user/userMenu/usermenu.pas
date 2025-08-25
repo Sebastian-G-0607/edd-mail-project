@@ -47,8 +47,8 @@ var
 
 implementation
 
-uses 
-  Login, addcontactform, contactsForm, sendEmailForm, inboxForm, trashForm;
+uses
+  Login, addcontactform, contactsForm, sendEmailForm, inboxForm, trashForm, scheduleForm, scheduledForm;
 
 {$R *.lfm}
 
@@ -112,12 +112,19 @@ end;
 
 procedure TuserMenuForm.programButtonClick(Sender: TObject);
 begin
-
+  if not Assigned(scheduleMenu) then
+    scheduleMenu := TscheduleMenu.Create(Self);
+  scheduleMenu.Show;
+  Self.Hide;
 end;
 
 procedure TuserMenuForm.programmedButtonClick(Sender: TObject);
 begin
-
+  if not Assigned(scheduledMenu) then
+    scheduledMenu := TscheduledMenu.Create(Self);
+  scheduledMenu.Show;
+  scheduledMenu.showScheduledEmails;
+  Self.Hide;
 end;
 
 procedure TuserMenuForm.reportsButtonClick(Sender: TObject);

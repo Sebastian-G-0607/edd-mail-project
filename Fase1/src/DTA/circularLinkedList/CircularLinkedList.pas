@@ -5,7 +5,7 @@ unit CircularLinkedList;
 interface
 
 uses
-	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, User;
+	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, User, Process;
 
 type
     // list node definition
@@ -15,7 +15,7 @@ type
         next: PNode;
     end;
 
-    // simply linked list definition
+    // circular linked list definition
     PCircularLinkedList = ^TCircularLinkedList;
     TCircularLinkedList = class
     private
@@ -29,6 +29,7 @@ type
         function getFirst(): PUser;
         function getNext(current: PUser): PUser;
         function getPrevious(current: PUser): PUser;
+        procedure graph(username: String);
         procedure print;
     end;
 
@@ -178,6 +179,94 @@ begin
         WriteLn('Password: ', Self.tail^.user^.getPassword());
         WriteLn('Number: ', Self.tail^.user^.getNumber());
         WriteLn('-----------------------');
+    end;
+end;
+
+procedure TCircularLinkedList.graph(username: String);
+var
+    dotFile: TextFile;
+    filePath: String;
+    svgFilePath: String;
+    AProcess: TProcess;
+    actual: PNode;
+    nodeStr: String;
+    basePath: String;
+    nodeName: String;
+    nodeInfo: String;
+    i: Integer;
+begin
+    basePath := ExtractFilePath(Application.ExeName) + username + '-Reportes/';    // Ensure the directory exists
+    WriteLn('Base path: ', basePath);
+
+    if not ForceDirectories(basePath) then
+    begin
+        MessageDlg('Error', 'Could not create directory: ' + basePath, mtError, [mbOK], 0);
+        Exit;
+    end;
+
+    filePath := basePath + 'circular_linked_list_contacts.dot';
+    svgFilePath := basePath + 'circular_linked_list_contacts.svg';
+    AssignFile(dotFile, filePath);
+    Rewrite(dotFile);
+
+    // beginning of dot file
+    Writeln(dotFile, 'digraph G {');
+    Writeln(dotFile, '    rankdir=LR;');
+    Writeln(dotFile, '    label="Circular Linked List";');
+    Writeln(dotFile, '    labelloc="t";');
+    Writeln(dotFile, '    node [shape=record, style=filled, fillcolor=lemonchiffon];');
+
+    // defining nodes using concatenation of strings
+    actual := Self.head;
+    if actual <> nil then
+    begin
+        repeat
+            nodeInfo := 'ID: ' + IntToStr(actual^.user^.getID()) + '\n' +
+                    'Name: ' + actual^.user^.getName() + '\n' +
+                    'Username: ' + actual^.user^.getUsername() + '\n' +
+                    'Email: ' + actual^.user^.getEmail() + '\n' +
+                    'Phone number: ' + actual^.user^.getNumber();
+
+            nodeName := 'node' + IntToStr(actual^.user^.getID());
+            nodeStr := '    ' + nodeName + ' [label="{<prev> | <data> ' + nodeInfo + ' | <next>}"];';
+            Writeln(dotFile, nodeStr);
+            actual := actual^.next;
+        until actual = Self.head;
+    end;
+
+    // define connections
+    actual := Self.head;
+    if actual <> nil then
+    begin
+        repeat
+            nodeName := 'node' + IntToStr(actual^.user^.getID());
+            // arrow to next node
+            if actual^.next <> nil then
+                Writeln(dotFile, '    ' + nodeName + ':next -> node' + IntToStr(actual^.next^.user^.getID()) + ':prev;');
+            actual := actual^.next;
+        until actual = Self.head;
+    end;
+
+    Writeln(dotFile, '}');
+    CloseFile(dotFile);
+
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'dot -Tsvg ' + filePath + ' -o ' + svgFilePath;
+        AProcess.Options := [poWaitOnExit];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
+    end;
+
+    // Open the generated SVG
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'xdg-open ' + svgFilePath;
+        AProcess.Options := [];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
     end;
 end;
 

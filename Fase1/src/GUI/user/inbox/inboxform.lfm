@@ -61,13 +61,13 @@ object inboxMenuForm: TinboxMenuForm
       3
       0
       0
-      'Estado'
+      'State'
       1
       0
-      'Asunto'
+      'Subject'
       2
       0
-      'Remitente'
+      'Sender'
     )
   end
 end

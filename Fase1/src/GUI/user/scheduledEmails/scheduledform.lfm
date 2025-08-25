@@ -1,11 +1,12 @@
 object scheduledMenu: TscheduledMenu
-  Left = 446
+  Left = 437
   Height = 570
-  Top = 304
+  Top = 272
   Width = 1100
   Caption = 'Scheduled'
   ClientHeight = 570
   ClientWidth = 1100
+  OnCreate = FormCreate
   LCLVersion = '3.8.0.0'
   object captionLabel: TLabel
     Left = 376
@@ -27,15 +28,15 @@ object scheduledMenu: TscheduledMenu
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 0
+    OnClick = sendButtonClick
   end
-  object DrawGrid1: TDrawGrid
+  object scheduledGrid: TStringGrid
     Left = 72
     Height = 308
     Top = 200
     Width = 960
     AutoFillColumns = True
     ColCount = 3
-    ExtendedSelect = False
     FixedCols = 0
     RowCount = 1
     TabOrder = 1
@@ -43,6 +44,18 @@ object scheduledMenu: TscheduledMenu
       320
       319
       319
+    )
+    Cells = (
+      3
+      0
+      0
+      'Subject'
+      1
+      0
+      'Recipient'
+      2
+      0
+      'Date'
     )
   end
 end

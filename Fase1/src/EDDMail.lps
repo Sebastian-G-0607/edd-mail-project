@@ -9,7 +9,7 @@
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="7"/>
         <CursorPos Y="27"/>
-        <UsageCount Value="125"/>
+        <UsageCount Value="138"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -21,7 +21,7 @@
         <UnitName Value="Login"/>
         <TopLine Value="31"/>
         <CursorPos X="8" Y="59"/>
-        <UsageCount Value="125"/>
+        <UsageCount Value="138"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -34,7 +34,7 @@
         <UnitName Value="rootMenu"/>
         <EditorIndex Value="1"/>
         <CursorPos X="53" Y="20"/>
-        <UsageCount Value="125"/>
+        <UsageCount Value="138"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -46,9 +46,9 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="userMenu"/>
         <EditorIndex Value="2"/>
-        <TopLine Value="115"/>
-        <CursorPos X="3" Y="147"/>
-        <UsageCount Value="117"/>
+        <TopLine Value="113"/>
+        <CursorPos X="75" Y="138"/>
+        <UsageCount Value="130"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -62,7 +62,7 @@
         <EditorIndex Value="3"/>
         <TopLine Value="71"/>
         <CursorPos Y="88"/>
-        <UsageCount Value="117"/>
+        <UsageCount Value="130"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -76,7 +76,7 @@
         <EditorIndex Value="5"/>
         <TopLine Value="63"/>
         <CursorPos Y="89"/>
-        <UsageCount Value="117"/>
+        <UsageCount Value="130"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -88,9 +88,9 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="trashForm"/>
         <EditorIndex Value="9"/>
-        <TopLine Value="55"/>
-        <CursorPos X="3" Y="71"/>
-        <UsageCount Value="110"/>
+        <TopLine Value="94"/>
+        <CursorPos Y="120"/>
+        <UsageCount Value="123"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -102,7 +102,9 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="scheduleForm"/>
         <EditorIndex Value="11"/>
-        <UsageCount Value="110"/>
+        <TopLine Value="31"/>
+        <CursorPos X="3" Y="66"/>
+        <UsageCount Value="123"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -114,7 +116,9 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="scheduledForm"/>
         <EditorIndex Value="12"/>
-        <UsageCount Value="103"/>
+        <TopLine Value="47"/>
+        <CursorPos X="27" Y="61"/>
+        <UsageCount Value="116"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -127,7 +131,7 @@
         <EditorIndex Value="13"/>
         <TopLine Value="44"/>
         <CursorPos X="6" Y="73"/>
-        <UsageCount Value="102"/>
+        <UsageCount Value="115"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -141,7 +145,7 @@
         <EditorIndex Value="14"/>
         <TopLine Value="68"/>
         <CursorPos Y="97"/>
-        <UsageCount Value="102"/>
+        <UsageCount Value="115"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -155,7 +159,7 @@
         <EditorIndex Value="16"/>
         <TopLine Value="8"/>
         <CursorPos Y="43"/>
-        <UsageCount Value="102"/>
+        <UsageCount Value="115"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -169,7 +173,7 @@
         <EditorIndex Value="4"/>
         <TopLine Value="19"/>
         <CursorPos X="3" Y="45"/>
-        <UsageCount Value="40"/>
+        <UsageCount Value="53"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -177,23 +181,24 @@
         <Filename Value="Globals/Globals.pas"/>
         <EditorIndex Value="17"/>
         <CursorPos X="28" Y="11"/>
-        <UsageCount Value="52"/>
+        <UsageCount Value="59"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="DTA/linkedList/LinkedList.pas"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="18"/>
         <TopLine Value="34"/>
         <CursorPos X="75" Y="53"/>
-        <UsageCount Value="52"/>
+        <UsageCount Value="59"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="Models/user/User.pas"/>
         <EditorIndex Value="19"/>
-        <TopLine Value="16"/>
-        <CursorPos X="7" Y="31"/>
-        <UsageCount Value="52"/>
+        <TopLine Value="241"/>
+        <CursorPos Y="258"/>
+        <UsageCount Value="59"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -201,7 +206,7 @@
         <EditorIndex Value="26"/>
         <TopLine Value="2957"/>
         <CursorPos Y="2974"/>
-        <UsageCount Value="51"/>
+        <UsageCount Value="58"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -209,15 +214,15 @@
         <EditorIndex Value="8"/>
         <TopLine Value="2214"/>
         <CursorPos Y="2232"/>
-        <UsageCount Value="38"/>
+        <UsageCount Value="45"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
         <EditorIndex Value="25"/>
-        <TopLine Value="79"/>
-        <CursorPos X="7" Y="81"/>
-        <UsageCount Value="30"/>
+        <TopLine Value="234"/>
+        <CursorPos X="38" Y="256"/>
+        <UsageCount Value="37"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -225,13 +230,13 @@
         <EditorIndex Value="15"/>
         <TopLine Value="904"/>
         <CursorPos Y="922"/>
-        <UsageCount Value="26"/>
+        <UsageCount Value="33"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="GUI/user/userMenu/usermenu.lfm"/>
         <EditorIndex Value="6"/>
-        <UsageCount Value="25"/>
+        <UsageCount Value="32"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="LFM"/>
       </Unit>
@@ -239,15 +244,15 @@
         <Filename Value="Models/email/Email.pas"/>
         <EditorIndex Value="24"/>
         <CursorPos X="18" Y="29"/>
-        <UsageCount Value="23"/>
+        <UsageCount Value="30"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="DTA/doublyLinkedList/DoublyLinkedList.pas"/>
         <EditorIndex Value="22"/>
-        <TopLine Value="165"/>
-        <CursorPos X="61" Y="183"/>
-        <UsageCount Value="23"/>
+        <TopLine Value="71"/>
+        <CursorPos Y="89"/>
+        <UsageCount Value="30"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -255,7 +260,7 @@
         <EditorIndex Value="21"/>
         <TopLine Value="26"/>
         <CursorPos Y="39"/>
-        <UsageCount Value="21"/>
+        <UsageCount Value="28"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -264,146 +269,144 @@
         <EditorIndex Value="23"/>
         <TopLine Value="10316"/>
         <CursorPos Y="10334"/>
-        <UsageCount Value="19"/>
+        <UsageCount Value="26"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="DTA/stack/Stack.pas"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="10"/>
-        <TopLine Value="34"/>
-        <CursorPos Y="53"/>
-        <UsageCount Value="13"/>
+        <TopLine Value="104"/>
+        <CursorPos X="83" Y="115"/>
+        <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="DTA/queue/Queue.pas"/>
         <EditorIndex Value="20"/>
-        <TopLine Value="50"/>
-        <CursorPos X="83" Y="69"/>
-        <UsageCount Value="12"/>
+        <TopLine Value="99"/>
+        <CursorPos X="15" Y="117"/>
+        <UsageCount Value="19"/>
         <Loaded Value="True"/>
       </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
       <Position>
-        <Filename Value="DTA/queue/Queue.pas"/>
-        <Caret Line="11" Column="16"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/queue/Queue.pas"/>
-        <Caret Line="82" Column="28" TopLine="53"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/queue/Queue.pas"/>
-        <Caret Line="65" Column="73" TopLine="53"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/queue/Queue.pas"/>
-        <Caret Line="30" Column="19" TopLine="12"/>
-      </Position>
-      <Position>
-        <Filename Value="Models/user/User.pas"/>
-        <Caret Line="21" Column="31"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/queue/Queue.pas"/>
-        <Caret Line="80" Column="17" TopLine="50"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/queue/Queue.pas"/>
-        <Caret Line="29" Column="19" TopLine="11"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/queue/Queue.pas"/>
-        <Caret Line="69" Column="83" TopLine="50"/>
-      </Position>
-      <Position>
-        <Filename Value="Models/user/User.pas"/>
-        <Caret Line="209" Column="14" TopLine="193"/>
-      </Position>
-      <Position>
-        <Filename Value="Models/user/User.pas"/>
-        <Caret Line="211" Column="2" TopLine="193"/>
-      </Position>
-      <Position>
-        <Filename Value="Models/user/User.pas"/>
-        <Caret Line="207" Column="65" TopLine="193"/>
-      </Position>
-      <Position>
-        <Filename Value="Models/user/User.pas"/>
-        <Caret Line="209" Column="40" TopLine="200"/>
-      </Position>
-      <Position>
-        <Filename Value="Models/user/User.pas"/>
-        <Caret Line="27" Column="126" TopLine="6"/>
-      </Position>
-      <Position>
         <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
       </Position>
       <Position>
-        <Filename Value="Models/user/User.pas"/>
-        <Caret Line="33" Column="13" TopLine="16"/>
+        <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
+        <Caret Line="44" Column="3" TopLine="12"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
+        <Caret Line="45" Column="3"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
+        <Caret Line="43" TopLine="25"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
+        <Caret Line="42" Column="11" TopLine="25"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
+        <Caret Line="52" Column="18" TopLine="34"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
+        <Caret Line="45" Column="32" TopLine="35"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
+        <Caret Line="115" Column="3" TopLine="113"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
+        <Caret Line="32" Column="20" TopLine="27"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
+        <Caret Line="33" Column="20" TopLine="28"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
+        <Caret Line="65" Column="3" TopLine="30"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/scheduledEmails/scheduledform.pas"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/queue/Queue.pas"/>
+        <Caret Line="69" Column="83" TopLine="49"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/queue/Queue.pas"/>
+        <Caret Line="96" Column="25" TopLine="74"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/queue/Queue.pas"/>
+        <Caret Line="77" Column="24" TopLine="75"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/queue/Queue.pas"/>
+        <Caret Line="88" Column="35" TopLine="74"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/scheduledEmails/scheduledform.pas"/>
+        <Caret Line="34" Column="78" TopLine="12"/>
       </Position>
       <Position>
         <Filename Value="Models/user/User.pas"/>
         <Caret Line="31" TopLine="16"/>
       </Position>
       <Position>
-        <Filename Value="DTA/linkedList/LinkedList.pas"/>
-        <Caret Line="51" Column="23" TopLine="41"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/linkedList/LinkedList.pas"/>
-        <Caret Line="52" Column="13" TopLine="34"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/linkedList/LinkedList.pas"/>
-        <Caret Line="51" TopLine="34"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="70" TopLine="43"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="71" TopLine="44"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="73" TopLine="46"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="125" Column="3" TopLine="110"/>
-      </Position>
-      <Position>
         <Filename Value="DTA/doublyLinkedList/DoublyLinkedList.pas"/>
-        <Caret Line="107" TopLine="77"/>
+        <Caret Line="183" Column="61" TopLine="165"/>
       </Position>
       <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="85" Column="13" TopLine="64"/>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="190" Column="15" TopLine="173"/>
       </Position>
       <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="92" Column="13" TopLine="71"/>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="219" Column="15" TopLine="202"/>
       </Position>
       <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="57" Column="3" TopLine="55"/>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="222" Column="36" TopLine="205"/>
       </Position>
       <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="71" Column="3" TopLine="55"/>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="219" Column="15" TopLine="202"/>
       </Position>
       <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="78" Column="3" TopLine="62"/>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="222" Column="36" TopLine="205"/>
       </Position>
       <Position>
-        <Filename Value="GUI/user/trash/trashform.pas"/>
-        <Caret Line="57" Column="3" TopLine="55"/>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="219" Column="15" TopLine="202"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="238" Column="64" TopLine="221"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/circularLinkedList/CircularLinkedList.pas"/>
+        <Caret Line="260" Column="97" TopLine="234"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/stack/Stack.pas"/>
+        <Caret Line="53" TopLine="34"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/stack/Stack.pas"/>
+        <Caret Line="115" Column="15" TopLine="97"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/queue/Queue.pas"/>
+        <Caret Line="88" Column="35" TopLine="74"/>
       </Position>
     </JumpHistory>
     <RunParams>

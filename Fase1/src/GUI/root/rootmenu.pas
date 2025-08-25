@@ -50,7 +50,9 @@ var
   i: Integer;
   //pointer to create user
   newUser: PUser;
+  errors: Boolean;
 begin
+  errors := False;
   OpenDialog := TOpenDialog.Create(nil);
   try
     OpenDialog.Filter := 'JSON files|*.json';
@@ -107,7 +109,7 @@ begin
           end;
           if UsuarioObj.Find('id').Value < 1 then
           begin
-            MessageDlg('Error', 'The user ID must be greater than 0', mtError, [mbOK], 0);
+            errors := True;
             Continue;
           end;
           //create user
@@ -120,6 +122,10 @@ begin
       finally
         JSONString.Free;
         JSON.Free;
+        if errors then
+          MessageDlg('Warning', 'Some users were not added due to errors in their data (e.g., duplicate IDs or emails, invalid IDs). Please check the JSON file and try again.', mtWarning, [mbOK], 0)
+        else
+          MessageDlg('Success', 'All users were added successfully.', mtInformation, [mbOK], 0);
       end;
     end;
   finally

@@ -5,7 +5,7 @@ unit Stack;
 interface
 
 uses
-    Classes, SysUtils, Email;
+    Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Email, Process;
 
 type
     // list node definition
@@ -27,6 +27,7 @@ type
         procedure push(mail: PEmail);
         function pop: PEmail;
         procedure empty;
+        procedure graph(username: String);
         function toArray: PEmailArray;
         // procedure print;
     end;
@@ -48,18 +49,10 @@ var
 begin
     New(NewNode);
     NewNode^.email := mail;
-    NewNode^.next := nil;
-
+    NewNode^.next := Self.head;
     if Self.size = 0 then
-    begin
-        Self.head := NewNode;
         Self.rear := NewNode;
-    end
-    else
-    begin
-        Self.head^.next := NewNode;
-        Self.head := NewNode;
-    end;
+    Self.head := NewNode;
     Self.size := Self.size + 1;
 end;
 
@@ -67,27 +60,18 @@ function TStack.pop: PEmail;
 var
     current: PNode;
 begin
-    current := Self.rear;
+    Result := nil;
+    current := Self.head;
     if Self.size <> 1 then
     begin
         if current <> nil then
         begin
-            while current <> nil do
-            begin
-                if current^.next = Self.head then
-                begin
-                    Result := Self.head^.email;
-                    Self.head := current;
-                    current := current^.next;
-                    Self.head^.next := nil;
-                    Dispose(current);
-                    Self.size := Self.size - 1;
-                    Exit;                  
-                end;
-                //move to next node
-                current := current^.next;
-            end;
+            Result := current^.email;
+            Self.head := Self.head^.next;
+            Dispose(current);
+            Self.size := Self.size - 1;
         end;
+        Exit;
     end
     else
     begin
@@ -106,7 +90,7 @@ var
     emails: array of PEmail;
     idx: Integer;
 begin
-    current := Self.rear;
+    current := Self.head;
     if current <> nil then
     begin
         SetLength(emails, Self.size);
@@ -120,6 +104,93 @@ begin
         WriteLn('Printing the size of the trash array: ', Length(emails));
         Result := emails;
         Exit;
+    end;
+end;
+
+procedure TStack.graph(username: String);
+var
+    dotFile: TextFile;
+    filePath: String;
+    svgFilePath: String;
+    AProcess: TProcess;
+    actual: PNode;
+    nodeStr: String;
+    basePath: String;
+    nodeName: String;
+    nodeInfo: String;
+begin
+    basePath := ExtractFilePath(Application.ExeName) + '../' + username + '-Reportes/';    // Ensure the directory exists
+    WriteLn('Base path: ', basePath);
+
+    if not ForceDirectories(basePath) then
+    begin
+        MessageDlg('Error', 'Could not create directory: ' + basePath, mtError, [mbOK], 0);
+        Exit;
+    end;
+
+    filePath := basePath + 'stack_trash.dot';
+    svgFilePath := basePath + 'stack_trash.svg';
+    AssignFile(dotFile, filePath);
+    Rewrite(dotFile);
+
+    // beginning of dot file
+    Writeln(dotFile, 'digraph G {');
+    Writeln(dotFile, '    rankdir=TB;');
+    Writeln(dotFile, '    subgraph cluster_0 {');
+    Writeln(dotFile, '        style=rounded;');
+    Writeln(dotFile, '        color=black;');
+    Writeln(dotFile, '        label="Stack";');
+    Writeln(dotFile, '        node [shape=record, style=filled, fillcolor=lemonchiffon];');
+
+    // defining nodes - using concatenation of strings
+    actual := Self.head;
+    while actual <> nil do
+    begin
+        nodeInfo := 'ID: ' + actual^.email^.getID() + '\n' +
+                    'From: ' + actual^.email^.getSender() + '\n' +
+                    'State: ' + actual^.email^.getState() + '\n' +
+                    'Scheduled: ' + actual^.email^.getScheduled() + '\n' +
+                    'Subject: ' + actual^.email^.getSubject() + '\n' +
+                    'Date: ' + DateTimeToStr(actual^.email^.getDate()) + '\n' +
+                    'Body: ' + actual^.email^.getBody();
+        nodeName := 'node' + actual^.email^.getID();
+        nodeStr := '        ' + nodeName + ' [label="' + nodeInfo + '"];';
+        Writeln(dotFile, nodeStr);
+        actual := actual^.next;
+    end;
+
+    // define connections
+    actual := Self.head;
+    while actual <> nil do
+    begin
+        nodeName := 'node' + actual^.email^.getID();
+        // arrow to next node
+        if actual^.next <> nil then
+            Writeln(dotFile, '        ' + nodeName + ' -> node' + actual^.next^.email^.getID() + ';');
+        actual := actual^.next;
+    end;
+
+    Writeln(dotFile, '    }');
+    Writeln(dotFile, '}');
+    CloseFile(dotFile);
+
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'dot -Tsvg ' + filePath + ' -o ' + svgFilePath;
+        AProcess.Options := [poWaitOnExit];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
+    end;
+
+    // Open the generated SVG
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'xdg-open ' + svgFilePath;
+        AProcess.Options := [];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
     end;
 end;
 

@@ -85,8 +85,9 @@ begin
     //create email object
     New(enteredEmail);
     enteredEmail^ := TEmail.Create(currentUser^.getEmail(), email, subject, messageText);
-    //send email
-    currentUser^.sendEmail(enteredEmail, enteredUser);
+    //send email and show success message if sent correctly
+    if currentUser^.sendEmail(enteredEmail, enteredUser) then
+      MessageDlg('Email sent successfully', mtInformation, [mbOK], 0);
     enteredUser^.printEmails();
   end
   else

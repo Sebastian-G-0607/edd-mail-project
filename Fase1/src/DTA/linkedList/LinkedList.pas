@@ -27,7 +27,7 @@ type
         function includes(email: String): PUser;
         function includesID(id: Integer): Boolean;
         function checkPassword(pass: String): PUser;
-        procedure append(user: PUser);
+        function append(user: PUser): Boolean;
         procedure print;
         procedure graph;
     end;
@@ -62,12 +62,9 @@ begin
 
     WriteLn(dotFile, 'digraph LinkedList {');
     WriteLn(dotFile, '  rankdir=LR;');
+    WriteLn(dotFile, '  labelloc="t";');
+    WriteLn(dotFile, '  label="Linked List";');
     WriteLn(dotFile, '  node [shape=box, style=filled, fillcolor=lightblue];');
-    WriteLn(dotFile, 'subgraph cluster_0 {');
-    WriteLn(dotFile, 'style=filled;');
-    WriteLn(dotFile, 'color=white;');
-    WriteLn(dotFile, 'label="Linked List";');
-
 
     actual := Self.head;
     while actual <> nil do
@@ -91,7 +88,7 @@ begin
         actual := actual^.next;
     end;
 
-    WriteLn(dotFile, '}}');
+    WriteLn(dotFile, '}');
     CloseFile(dotFile);
     AProcess := TProcess.Create(nil);
     try
@@ -209,23 +206,19 @@ begin
     Exit;
 end;
 
-procedure TLinkedList.append(user: PUser);
+function TLinkedList.append(user: PUser): Boolean;
 var
     newNode: PNode;
 
 begin
+    Result := False; // Default result
     //if email is already in use
     if Self.includes(user^.getEmail()) <> nil then
-    begin
-        MessageDlg('Error: User already exists', 'The user with the email ' + user^.getEmail() + ' already exists in the system.', mtError, [mbOK], 0);
         Exit;
-    end;
+
     //if ID is already in use
     if Self.includesID(user^.getID()) then
-    begin
-        MessageDlg('Error: User ID already exists', 'The user with the ID ' + IntToStr(user^.getID()) + ' already exists in the system.', mtError, [mbOK], 0);
         Exit;
-    end;
 
     //initialize node
     New(newNode);
@@ -248,6 +241,7 @@ begin
             Self.count := user^.getID() + 1
         else
             Self.count := Self.count + 1;
+        Result := True;
     end
     else
     begin
@@ -265,6 +259,11 @@ begin
             Self.count := user^.getID() + 1
         else
             Self.count := Self.count + 1;
+        Result := True;
+    end;
+end;
+
+end.
     end;
 end;
 

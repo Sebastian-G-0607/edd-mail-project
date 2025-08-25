@@ -17,12 +17,12 @@ type
         Sender: string;
         Recipient: string;
         State: Boolean;
-        // Scheduled: TDateTime;
+        Scheduled: Boolean;
         Subject: String;
         Date: TDateTime;
         Body: String;
     public
-        //constructor whithout date
+        //constructor without date
         constructor Create(Sender_, Recipient_, Subject_, Body_: String);
         //constructor for scheduled emails
         constructor Create(Sender_, Recipient_, Subject_, Body_: String; Date_: TDateTime);
@@ -31,6 +31,7 @@ type
         function getSender(): string;
         function getRecipient(): string;
         function getState(): String;
+        function getScheduled(): String;
         function getSubject(): String;
         function getDate(): TDateTime;
         function getBody(): String;
@@ -53,6 +54,7 @@ begin
     Self.Sender := Sender_;
     Self.Recipient := Recipient_;
     Self.Subject := Subject_;
+    Self.Scheduled := True;
     Self.Body := Body_;
     Self.Date := Date_;
     Self.State := False;
@@ -65,6 +67,7 @@ begin
     Self.Sender := Sender_;
     Self.Recipient := Recipient_;
     Self.Subject := Subject_;
+    Self.Scheduled := False;
     Self.Body := Body_;
     Self.Date := Now;
     Self.State := False;
@@ -93,6 +96,14 @@ begin
         Result := 'Leído'
     else
         Result := 'No leído';
+end;
+
+function TEmail.getScheduled(): String;
+begin
+    if Self.Scheduled then
+        Result := 'Yes'
+    else
+        Result := 'No';
 end;
 
 function TEmail.getSubject(): String;
