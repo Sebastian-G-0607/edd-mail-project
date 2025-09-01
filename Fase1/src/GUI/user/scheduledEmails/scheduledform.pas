@@ -60,6 +60,8 @@ var
   maxIdx: Integer;
   row: Integer;
 begin
+  // sort the outbox before displaying
+  currentUser^.sortOutbox();
   scheduledList := currentUser^.getOutbox();
 
   scheduledGrid.RowCount := Length(scheduledList) + 1;

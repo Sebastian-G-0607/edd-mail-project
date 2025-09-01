@@ -6,6 +6,7 @@ object updateMenu: TupdateMenu
   Caption = 'Update profile'
   ClientHeight = 570
   ClientWidth = 1100
+  OnCreate = FormCreate
   LCLVersion = '3.8.0.0'
   object updateLabel: TLabel
     Left = 376
@@ -66,6 +67,7 @@ object updateMenu: TupdateMenu
     Font.Height = -19
     Font.Name = 'Sans'
     ParentFont = False
+    ReadOnly = True
     TabOrder = 0
   end
   object nameTextBox1: TEdit
@@ -86,6 +88,7 @@ object updateMenu: TupdateMenu
     Font.Height = -19
     Font.Name = 'Sans'
     ParentFont = False
+    ReadOnly = True
     TabOrder = 2
   end
   object nameTextBox3: TEdit
@@ -95,8 +98,10 @@ object updateMenu: TupdateMenu
     Width = 520
     Font.Height = -19
     Font.Name = 'Sans'
+    NumbersOnly = True
     ParentFont = False
     TabOrder = 3
+    OnChange = nameTextBox3Change
   end
   object updateButton: TButton
     Left = 448
@@ -108,5 +113,6 @@ object updateMenu: TupdateMenu
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 4
+    OnClick = updateButtonClick
   end
 end

@@ -1,5 +1,5 @@
 object loginForm: TloginForm
-  Left = 464
+  Left = 461
   Height = 570
   Top = 145
   Width = 1100

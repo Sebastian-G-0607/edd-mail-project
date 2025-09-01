@@ -28,6 +28,7 @@ type
         function dequeue: PEmail;
         function isEmpty: Boolean;
         procedure graph(username: String);
+        procedure sort();
         function toArray: PEmailArray;
     end;
 
@@ -81,6 +82,33 @@ end;
 function TQueue.isEmpty(): Boolean;
 begin
     Result := Self.size = 0;
+end;
+
+procedure TQueue.sort();
+var
+    current: PNode;
+    temp: PEmail;
+    i: Integer;
+begin
+    if Self.size < 2 then
+        Exit;
+
+    for i := 0 to Self.size - 1 do
+    begin
+        current := Self.head;
+        while (current <> nil) and (current^.next <> nil) do
+        begin
+            if current^.email^.getDate() > current^.next^.email^.getDate() then
+            begin
+                // Swap emails
+                temp := current^.email;
+                current^.email := current^.next^.email;
+                current^.next^.email := temp;
+                Continue;
+            end;
+            current := current^.next;
+        end;
+    end;
 end;
 
 function TQueue.toArray(): PEmailArray;

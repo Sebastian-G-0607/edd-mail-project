@@ -87,7 +87,14 @@ begin
     enteredEmail^ := TEmail.Create(currentUser^.getEmail(), email, subject, messageText);
     //send email and show success message if sent correctly
     if currentUser^.sendEmail(enteredEmail, enteredUser) then
+    begin
       MessageDlg('Email sent successfully', mtInformation, [mbOK], 0);
+      relationsMatrix^.insert(currentUser^.getUsername(), enteredUser^.getUsername());
+      //clear inputs
+      receiverTextBox.Text := '';
+      subjectTextBox.Text := '';
+      messageMemo.Text := '';
+    end;
     enteredUser^.printEmails();
   end
   else

@@ -76,6 +76,7 @@ begin
           on E: Exception do
           begin
             MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
             Exit;
           end;
         end;
@@ -84,6 +85,7 @@ begin
         if not (JSON.FindPath('usuarios') is TJSONArray) then
         begin
           MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+          errors := true;
           Exit;
         end;
 
@@ -93,6 +95,7 @@ begin
           if not (UsuariosArray.Items[i] is TJSONObject) then
           begin
             MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
             Exit;
           end;
           UsuarioObj := TJSONObject(UsuariosArray.Items[i]);
@@ -105,7 +108,8 @@ begin
               not (UsuarioObj.Find('password') <> nil) then
           begin
             MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
-            Exit;
+            errors := true;
+            Continue;
           end;
           if UsuarioObj.Find('id').Value < 1 then
           begin
@@ -116,7 +120,8 @@ begin
           New(newUser);
           newUser^ := TUser.Create(UsuarioObj.Find('id').Value, UsuarioObj.Find('nombre').Value, UsuarioObj.Find('usuario').Value, UsuarioObj.Find('email').Value, UsuarioObj.Find('password').Value, UsuarioObj.Find('telefono').Value);
 
-          usersList^.append(newUser); // <-- Add the new user to the list
+          if not usersList^.append(newUser) then // <-- Add the new user to the list
+            errors := True;
         end;
 
       finally
@@ -149,7 +154,7 @@ end;
 
 procedure TrootForm.relationsButtonClick(Sender: TObject);
 begin
-
+  relationsMatrix^.genDot();
 end;
 
 procedure TrootForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);

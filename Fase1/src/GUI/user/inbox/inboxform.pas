@@ -13,9 +13,10 @@ type
 
   TinboxMenuForm = class(TForm)
     emailsGrid: TStringGrid;
-    unreadEmails: TButton;
+    unreadLabel: TLabel;
     orderInboxButton: TButton;
     inboxLabel: TLabel;
+    unreadNumberLabel: TLabel;
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure updateEmailGrid();
@@ -64,9 +65,10 @@ end;
 
 procedure TinboxMenuForm.updateEmailGrid();
 var
-  i: Integer;
-  row: Integer;
+  i, row, unreadEmails: Integer;
+
 begin
+  unreadEmails := 0;
   emailList := currentUser^.getEmailList();
   row := 1;
   // Configurar columnas y filas antes de llenar el grid
@@ -75,11 +77,15 @@ begin
   // fill grid with emails
   for i := High(emailList) downto 0 do
   begin
+    if emailList[i]^.getState() = 'Unread' then
+      Inc(unreadEmails);
     emailsGrid.Cells[0, row] := emailList[i]^.getState();
     emailsGrid.Cells[1, row] := emailList[i]^.getSubject();
     emailsGrid.Cells[2, row] := emailList[i]^.getSender();
     Inc(row);
   end;
+  // Mostrar la cantidad de correos no leídos
+  unreadNumberLabel.Caption := IntToStr(unreadEmails);
 end;
 
 procedure TinboxMenuForm.unreadEmailsClick(Sender: TObject);
@@ -89,7 +95,8 @@ end;
 
 procedure TinboxMenuForm.orderInboxButtonClick(Sender: TObject);
 begin
-
+  currentUser^.sortEmails();
+  updateEmailGrid();
 end;
 
 procedure TinboxMenuForm.emailsGridClick(Sender: TObject);

@@ -30,18 +30,6 @@ object inboxMenuForm: TinboxMenuForm
     TabOrder = 0
     OnClick = orderInboxButtonClick
   end
-  object unreadEmails: TButton
-    Left = 856
-    Height = 52
-    Top = 112
-    Width = 184
-    Caption = 'Unread emails'
-    Font.Height = -24
-    Font.Name = 'Sans'
-    ParentFont = False
-    TabOrder = 1
-    OnClick = unreadEmailsClick
-  end
   object emailsGrid: TStringGrid
     Left = 64
     Height = 324
@@ -51,7 +39,7 @@ object inboxMenuForm: TinboxMenuForm
     ColCount = 3
     FixedCols = 0
     RowCount = 1
-    TabOrder = 2
+    TabOrder = 1
     ColWidths = (
       325
       325
@@ -69,5 +57,24 @@ object inboxMenuForm: TinboxMenuForm
       0
       'Sender'
     )
+  end
+  object unreadLabel: TLabel
+    Left = 720
+    Height = 45
+    Top = 120
+    Width = 226
+    Caption = 'Unread emails:'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object unreadNumberLabel: TLabel
+    Left = 976
+    Height = 1
+    Top = 119
+    Width = 1
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
   end
 end

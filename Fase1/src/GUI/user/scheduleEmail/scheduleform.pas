@@ -89,6 +89,11 @@ begin
     enteredEmail^ := TEmail.Create(currentUser^.getEmail(), receiver, subject, messageText, selectedDate);
     // add to outbox
     currentUser^.addToOutbox(enteredEmail);
+    // clear inputs
+    receiverTextBox.Text := '';
+    subjectextBox.Text := '';
+    messageTextBox.Text := '';
+    DateTimePicker1.DateTime := Now;
   end
   else
   begin

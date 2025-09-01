@@ -93,9 +93,9 @@ end;
 function TEmail.getState(): String;
 begin
     if Self.State then
-        Result := 'Leído'
+        Result := 'Read'
     else
-        Result := 'No leído';
+        Result := 'Unread';
 end;
 
 function TEmail.getScheduled(): String;

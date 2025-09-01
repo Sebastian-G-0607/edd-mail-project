@@ -16,7 +16,7 @@ type
         previous: PNode;
     end;
 
-    // simply linked list definition
+    // doubly linked list definition
     PDoublyLinkedList = ^TDoublyLinkedList;
     TDoublyLinkedList = class
     private
@@ -28,6 +28,7 @@ type
         procedure add(mail: PEmail);
         procedure remove(mail: PEmail);
         procedure graph(username: string);
+        procedure sortAlphabetically;
         procedure print;
         function toList: PEmailArray;
     end;
@@ -153,6 +154,89 @@ begin
         current := current^.next;
     end;
     Result := emails;
+end;
+
+procedure TDoublyLinkedList.sortAlphabetically;
+var
+    current: PNode;
+    i: Integer;
+begin
+    if Self.size = 1 then
+        Exit;
+
+    if Self.size = 2 then
+    begin
+        current := Self.head;
+        // current email subject is greater than next email subject (z > a)
+        if CompareText(current^.email^.getSubject(), current^.next^.email^.getSubject()) > 0 then
+        begin
+            Self.head := Self.tail;
+            Self.tail := current;
+            Self.head^.previous := nil;
+            Self.head^.next := Self.tail;
+            Self.tail^.previous := Self.head;
+            Self.tail^.next := nil;
+            Exit;        
+        end;
+    end
+    else
+    begin
+        for i := 1 to Self.size do
+        begin
+            current := Self.head;
+            while (current <> nil) do
+            begin
+                if current = Self.tail then
+                    break;
+                if current = Self.head then
+                begin
+                    //if we are swapping the head
+                    if CompareText(current^.email^.getSubject(), current^.next^.email^.getSubject()) < 0 then
+                    begin
+                        //swap pointers:
+                        Self.head := Self.head^.next;
+                        Self.head^.previous := nil;
+                        current^.next := Self.head^.next;
+                        Self.head^.next := current; 
+                        current^.previous := Self.head;
+                        current^.next^.previous := current;          
+                        Continue;      
+                    end;
+                end
+                //if we are swapping the tail
+                else if current^.next = Self.tail then
+                begin
+                    if CompareText(current^.email^.getSubject(), current^.next^.email^.getSubject()) < 0 then
+                    begin
+                        //swap pointers:
+                        Self.tail := current;
+                        current^.previous^.next := current^.next;
+                        current^.next^.previous := current^.previous;
+                        current^.next^.next := current;
+                        current^.previous := current^.next;
+                        current^.next := nil;
+                        Continue;
+                    end;
+                end
+                //we are swapping internal nodes
+                else
+                begin
+                    if CompareText(current^.email^.getSubject(), current^.next^.email^.getSubject()) < 0 then
+                    begin
+                        //swap pointers:
+                        current^.previous^.next := current^.next;
+                        current^.next^.previous := current^.previous;
+                        current^.next^.next^.previous := current;
+                        current^.previous := current^.next;
+                        current^.next := current^.next^.next;
+                        current^.previous^.next := current;
+                        Continue;
+                    end;
+                end;
+                current := current^.next;
+            end;
+        end;
+    end;
 end;
 
 procedure TDoublyLinkedList.graph(username: string);

@@ -10,10 +10,7 @@ uses
   athreads,
   {$ENDIF}
   Interfaces, // this includes the LCL widgetset
-  Forms, datetimectrls, Login, rootMenu, userMenu, inboxForm, sendEmailForm,
-  trashForm, scheduleForm, scheduledForm, addcontactform, contactsForm,
-  updateProfileForm, emailDetailsForm
-  { you can add units after this };
+  Forms, datetimectrls, Login;
 
 {$R *.res}
 

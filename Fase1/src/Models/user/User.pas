@@ -41,6 +41,7 @@ type
 		procedure addEmailToList(mail: PEmail);
 		function getEmailList(): PEmailArray;
 		procedure deleteEmail(mail: PEmail);
+		procedure sortEmails;
 		procedure printEmails;
 
 		// trash methods (Stack)
@@ -52,6 +53,7 @@ type
 		procedure addToOutbox(mail: PEmail);
 		procedure sendEmailsFromOutbox();
 		function getOutbox(): PEmailArray;
+		procedure sortOutbox();
 
 		// reports methods
 		procedure generateReports();
@@ -275,6 +277,11 @@ begin
     Result := TQueue(Self.Outbox).toArray();
 end;
 
+procedure TUser.sortOutbox();
+begin
+	TQueue(Self.Outbox).sort();
+end;
+
 procedure TUser.generateReports();
 begin
 	TDoublyLinkedList(Self.EmailList).graph(Self.Username);
@@ -286,6 +293,11 @@ end;
 procedure TUser.printEmails;
 begin
 	TDoublyLinkedList(Self.EmailList).print();
+end;
+
+procedure TUser.sortEmails;
+begin
+	TDoublyLinkedList(Self.EmailList).sortAlphabetically();
 end;
 
 //getters and setters implementation

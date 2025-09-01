@@ -48,7 +48,7 @@ var
 implementation
 
 uses
-  Login, addcontactform, contactsForm, sendEmailForm, inboxForm, trashForm, scheduleForm, scheduledForm;
+  Login, addcontactform, contactsForm, sendEmailForm, inboxForm, trashForm, scheduleForm, scheduledForm, updateProfileForm;
 
 {$R *.lfm}
 
@@ -151,7 +151,11 @@ end;
 
 procedure TuserMenuForm.updateButtonClick(Sender: TObject);
 begin
-
+  if not Assigned(updateMenu) then
+    updateMenu := TupdateMenu.Create(Self);
+  updateMenu.Show;
+  updateMenu.getUserData;
+  Self.Hide;
 end;
 
 end.

@@ -37,6 +37,9 @@ var
 
 implementation
 
+uses
+  CreateAccount;
+
 {$R *.lfm}
 
 { TloginForm }
@@ -110,7 +113,10 @@ end;
 procedure TloginForm.createAccountButtonClick(Sender: TObject);
 
 begin
-
+  if not Assigned(createAccountForm) then
+      createAccountForm := TcreateAccountForm.Create(Self);
+    createAccountForm.Show;
+    Self.Hide;
 end;
 
 procedure TloginForm.FormCreate(Sender: TObject);
