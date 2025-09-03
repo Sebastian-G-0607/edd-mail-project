@@ -3,3 +3,9 @@ lib/
 
 #every backup/ directory
 backup/
+
+#every .dot, .png, .svg
+*.dot
+*.png
+*.svg
+*.res
