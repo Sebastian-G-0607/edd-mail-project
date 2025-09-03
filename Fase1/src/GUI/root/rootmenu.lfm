@@ -22,7 +22,7 @@ object rootForm: TrootForm
   object uploadButton: TButton
     Left = 368
     Height = 73
-    Top = 144
+    Top = 128
     Width = 368
     Caption = 'Load File'
     Font.Height = -32
@@ -34,7 +34,7 @@ object rootForm: TrootForm
   object usersReportButton: TButton
     Left = 368
     Height = 72
-    Top = 272
+    Top = 232
     Width = 368
     Caption = 'Users Report'
     Font.Height = -32
@@ -46,7 +46,7 @@ object rootForm: TrootForm
   object relationsButton: TButton
     Left = 368
     Height = 65
-    Top = 392
+    Top = 328
     Width = 368
     Caption = 'Relations Report'
     Font.Height = -32
@@ -54,5 +54,17 @@ object rootForm: TrootForm
     ParentFont = False
     TabOrder = 2
     OnClick = relationsButtonClick
+  end
+  object communitiesButton: TButton
+    Left = 368
+    Height = 65
+    Top = 424
+    Width = 368
+    Caption = 'Manage communities'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 3
+    OnClick = communitiesButtonClick
   end
 end

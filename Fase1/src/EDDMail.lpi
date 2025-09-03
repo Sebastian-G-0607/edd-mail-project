@@ -142,6 +142,14 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="CreateAccount"/>
       </Unit>
+      <Unit>
+        <Filename Value="GUI/root/comunidades/comunidadesmenu.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="comunidadesForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="comunidadesMenu"/>
+      </Unit>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
@@ -151,7 +159,7 @@
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>
-      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile;Globals;DTA/linkedList;Models/user;DTA/circularLinkedList;Models/email;DTA/doublyLinkedList;GUI/user/inbox/details;DTA/stack;DTA/queue;DTA/sparseMatrix;GUI/login/createAccount"/>
+      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile;Globals;DTA/linkedList;Models/user;DTA/circularLinkedList;Models/email;DTA/doublyLinkedList;GUI/user/inbox/details;DTA/stack;DTA/queue;DTA/sparseMatrix;GUI/login/createAccount;DTA/listOflists;GUI/root/comunidades"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Linking>

@@ -10,7 +10,7 @@ uses
   athreads,
   {$ENDIF}
   Interfaces, // this includes the LCL widgetset
-  Forms, datetimectrls, Login;
+  Forms, datetimectrls, Login, comunidadesMenu;
 
 {$R *.res}
 

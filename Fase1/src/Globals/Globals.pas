@@ -5,12 +5,13 @@ unit Globals;
 interface
 
 uses
-    LinkedList, User, SparseMatrix;
+    LinkedList, User, SparseMatrix, ListaDeListas;
 
 var
     usersList: PLinkedList;
     currentUser: PUser;
     relationsMatrix: PSparseMatrix;
+    listaComunidades: PListaDeListas;
 
 implementation
 
@@ -20,6 +21,8 @@ initialization
     New(currentUser);
     New(relationsMatrix);
     relationsMatrix^ := TSparseMatrix.Create;
+    New(listaComunidades);
+    listaComunidades^ := TListaDeListas.Create;
 
 finalization
     usersList^.Free;
@@ -27,5 +30,7 @@ finalization
     Dispose(currentUser);
     relationsMatrix^.Free;
     Dispose(relationsMatrix);
+    listaComunidades^.Free;
+    Dispose(listaComunidades);
 end.
 

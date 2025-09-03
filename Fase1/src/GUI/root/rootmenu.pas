@@ -13,9 +13,11 @@ type
 
   TrootForm = class(TForm)
     relationsButton: TButton;
+    communitiesButton: TButton;
     uploadButton: TButton;
     usersReportButton: TButton;
     rootLabel: TLabel;
+    procedure communitiesButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure relationsButtonClick(Sender: TObject);
     procedure rootLabelClick(Sender: TObject);
@@ -33,7 +35,7 @@ var
 
 implementation
 
-uses Login;
+uses Login, comunidadesMenu;
 
 {$R *.lfm}
 
@@ -140,7 +142,7 @@ end;
 
 procedure TrootForm.usersReportButtonClick(Sender: TObject);
 begin
-  usersList^.graph; // Print the users list to the console
+  usersList^.graph;
 end;
 
 procedure TrootForm.FormCreate(Sender: TObject);
@@ -150,6 +152,14 @@ begin
   //make the form non-resizable
   Self.BorderStyle := bsSingle;
   Self.OnClose := @FormClose; // assign OnClose event handler
+end;
+
+procedure TrootForm.communitiesButtonClick(Sender: TObject);
+begin
+  if not Assigned(comunidadesForm) then
+    comunidadesForm := TcomunidadesForm.Create(Self);
+  comunidadesForm.Show;
+  Self.Hide;
 end;
 
 procedure TrootForm.relationsButtonClick(Sender: TObject);

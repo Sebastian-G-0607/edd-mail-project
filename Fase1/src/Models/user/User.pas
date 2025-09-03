@@ -268,7 +268,8 @@ begin
 		mail := TQueue(Self.Outbox).dequeue();
 		recipient := usersList^.includes(mail^.getRecipient());
 		if (mail <> nil) and (recipient <> nil) then
-			Self.sendEmail(mail, recipient);
+			if Self.sendEmail(mail, recipient) then
+				relationsMatrix^.insert(Self.getUsername(), recipient^.getUsername());
 	end;
 end;
 
