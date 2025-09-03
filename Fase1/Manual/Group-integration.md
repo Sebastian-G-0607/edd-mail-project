@@ -178,30 +178,30 @@ end;
 ## 5) Capturas 
 
 ### Interfaz realizada para comunidad
-<img width="700" height="400" alt="imagen" src="https://github-production-user-asset-6210df.s3.amazonaws.com/140094248/484914543-2bec76c9-5729-44d6-9373-734d777ef2bb.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20250903%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250903T174744Z&X-Amz-Expires=300&X-Amz-Signature=ed50e9a933abf790f70b35a6ba312138db233fc3aba377ec636ed673f64b5759&X-Amz-SignedHeaders=host" />
+<img width="700" height="400" alt="imagen" src="https://github.com/user-attachments/assets/2bec76c9-5729-44d6-9373-734d777ef2bb" />
 
 ### Definición de nodos y clases principales
-<img width="670" height="673" alt="imagen" src="https://github-production-user-asset-6210df.s3.amazonaws.com/140094248/484917645-464d6dad-c98d-4cd4-bf99-cb409b7eb496.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20250903%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250903T174729Z&X-Amz-Expires=300&X-Amz-Signature=0ba6008a775b5efa7517395e73936efa36747cb437e7536442020b922b211f5c&X-Amz-SignedHeaders=host" />
+<img width="670" height="673" alt="imagen" src="https://github.com/user-attachments/assets/464d6dad-c98d-4cd4-bf99-cb409b7eb496" />
 
 ### Constructor de la lista de usuarios y  constructor de la lista de comunidades
-<img width="328" height="273" alt="imagen" src="https://github-production-user-asset-6210df.s3.amazonaws.com/140094248/484917932-48927562-6ef6-4fcc-9ee4-dab11d762cf4.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20250903%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250903T174716Z&X-Amz-Expires=300&X-Amz-Signature=ca3cffa356f3723b6ab137197ee93dc0367a9557acf7922eed9d3625ed80f8f8&X-Amz-SignedHeaders=host" />
+<img width="328" height="273" alt="imagen" src="https://github.com/user-attachments/assets/48927562-6ef6-4fcc-9ee4-dab11d762cf4" />
 
 ### Funciones como: buscar, verificar y agregar
 
-<img width="683" height="385" alt="imagen" src="https://github-production-user-asset-6210df.s3.amazonaws.com/140094248/484918458-aec973e6-0df6-4d70-a2a5-351962ff22a4.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20250903%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250903T174702Z&X-Amz-Expires=300&X-Amz-Signature=0e9ad3a07183502fb353df6d1112ed5c878dcaf8efb4ff47b8d05a3b5fee0fd9&X-Amz-SignedHeaders=host" />
+<img width="683" height="385" alt="imagen" src="https://github.com/user-attachments/assets/aec973e6-0df6-4d70-a2a5-351962ff22a4" />
 
-<img width="690" height="695" alt="imagen" src="https://github-production-user-asset-6210df.s3.amazonaws.com/140094248/484918491-e79243b1-2a0e-4fb4-8d54-886dfc64f56b.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20250903%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250903T174648Z&X-Amz-Expires=300&X-Amz-Signature=01e323eade80f6312a89a0d616c094de9c20466df0b8010092ac6285ed18e282&X-Amz-SignedHeaders=host" />
+<img width="690" height="695" alt="imagen" src="https://github.com/user-attachments/assets/e79243b1-2a0e-4fb4-8d54-886dfc64f56b" />
 
 
 ### Funcion para revisar que el usuario exista en la comunidad y agregar usuario a la comunidad
-<img width="801" height="330" alt="imagen" src="https://github-production-user-asset-6210df.s3.amazonaws.com/140094248/484918816-7ff6d083-f3de-4737-9932-fb39fbc2658f.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20250903%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250903T174636Z&X-Amz-Expires=300&X-Amz-Signature=d58518aa965425f6b68aa2472afe343ce9ac4ea690fa730bf6c570be6dded757&X-Amz-SignedHeaders=host" />
+<img width="801" height="330" alt="imagen" src="https://github.com/user-attachments/assets/7ff6d083-f3de-4737-9932-fb39fbc2658f" />
 
-<img width="773" height="630" alt="imagen" src="https://github-production-user-asset-6210df.s3.amazonaws.com/140094248/484919084-ad9a7387-fb78-4410-be7b-4e944e521056.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20250903%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250903T174030Z&X-Amz-Expires=300&X-Amz-Signature=77d3905ab34cdecf43ee1219bd6172b34499770d81e7cfd95a64cadcc7a4fbd7&X-Amz-SignedHeaders=host" />
+<img width="773" height="630" alt="imagen" src="https://github.com/user-attachments/assets/ad9a7387-fb78-4410-be7b-4e944e521056" />
 
 
 ### Función pare generar el reporte dot y svg
 
-<img width="660" height="478" alt="Reporte" src="https://github-production-user-asset-6210df.s3.amazonaws.com/151082140/485256897-4072cd3a-708f-4ccd-a757-7d683f80720d.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20250903%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250903T175341Z&X-Amz-Expires=300&X-Amz-Signature=3a0b4dd56f2ea3104841b5c58b14435138186afa55e84f29619e0216f003e855&X-Amz-SignedHeaders=host" />
+<img width="660" height="478" alt="Reporte" src="https://github.com/user-attachments/assets/4072cd3a-708f-4ccd-a757-7d683f80720d" />
 
 ## 6) Eduardo Sebastian Gutierrez Felipe - Integración Individual
 
