@@ -269,7 +269,7 @@ end;
 
 Modificación en la interfaz:
 
-
+<img width="1093" height="601" alt="Screenshot From 2025-09-03 12-23-48" src="https://github.com/user-attachments/assets/65c360fe-d53c-4ced-96d2-9a892a188604" />
 
 ## Conclusiones
 
