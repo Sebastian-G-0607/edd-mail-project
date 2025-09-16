@@ -1,0 +1,191 @@
+unit rootMenu;
+
+{$mode ObjFPC}{$H+}
+
+interface
+
+uses
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, fpjson, jsonparser, Globals, User; 
+
+type
+
+  { TrootForm }
+
+  TrootForm = class(TForm)
+    communitiesMessagesButton: TButton;
+    relationsButton: TButton;
+    communitiesButton: TButton;
+    uploadButton: TButton;
+    usersReportButton: TButton;
+    rootLabel: TLabel;
+    procedure communitiesButtonClick(Sender: TObject);
+    procedure communitiesMessagesButtonClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure relationsButtonClick(Sender: TObject);
+    procedure rootLabelClick(Sender: TObject);
+    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure uploadButtonClick(Sender: TObject);
+    procedure usersReportButtonClick(Sender: TObject);
+  private
+
+  public
+
+  end;
+
+var
+  rootForm: TrootForm;
+
+implementation
+
+uses Login, comunidadesMenu;
+
+{$R *.lfm}
+
+{ TrootForm }
+
+procedure TrootForm.uploadButtonClick(Sender: TObject);
+var
+  OpenDialog: TOpenDialog;
+  JSONString: TStringList;
+  Data: String;
+  JSON: TJSONData;
+  UsuariosArray: TJSONArray;
+  UsuarioObj: TJSONObject;
+  i: Integer;
+  //pointer to create user
+  newUser: PUser;
+  errors: Boolean;
+begin
+  errors := False;
+  OpenDialog := TOpenDialog.Create(nil);
+  try
+    OpenDialog.Filter := 'JSON files|*.json';
+    if OpenDialog.Execute then
+    begin
+      // verify extension
+      if ExtractFileExt(OpenDialog.FileName) <> '.json' then
+      begin
+        MessageDlg('Error', 'Please select a .json file.', mtError, [mbOK], 0);
+        Exit;
+      end;
+
+      // read file
+      JSONString := TStringList.Create;
+      try
+        JSONString.LoadFromFile(OpenDialog.FileName);
+        Data := JSONString.Text;
+        try
+          JSON := GetJSON(Data);
+        except
+          on E: Exception do
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
+            Exit;
+          end;
+        end;
+
+        // Verify that "usuarios" exists
+        if not (JSON.FindPath('usuarios') is TJSONArray) then
+        begin
+          MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+          errors := true;
+          Exit;
+        end;
+
+        UsuariosArray := TJSONArray(JSON.FindPath('usuarios'));
+        for i := 0 to UsuariosArray.Count - 1 do
+        begin
+          if not (UsuariosArray.Items[i] is TJSONObject) then
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
+            Exit;
+          end;
+          UsuarioObj := TJSONObject(UsuariosArray.Items[i]);
+          // Verifica que existan todas las propiedades requeridas
+          if not (UsuarioObj.Find('id') <> nil) or
+              not (UsuarioObj.Find('nombre') <> nil) or
+              not (UsuarioObj.Find('usuario') <> nil) or
+              not (UsuarioObj.Find('email') <> nil) or
+              not (UsuarioObj.Find('telefono') <> nil) or
+              not (UsuarioObj.Find('password') <> nil) then
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
+            Continue;
+          end;
+          if UsuarioObj.Find('id').Value < 1 then
+          begin
+            errors := True;
+            Continue;
+          end;
+          //create user
+          New(newUser);
+          newUser^ := TUser.Create(UsuarioObj.Find('id').Value, UsuarioObj.Find('nombre').Value, UsuarioObj.Find('usuario').Value, UsuarioObj.Find('email').Value, UsuarioObj.Find('password').Value, UsuarioObj.Find('telefono').Value);
+
+          if not usersList^.append(newUser) then // <-- Add the new user to the list
+            errors := True;
+        end;
+
+      finally
+        JSONString.Free;
+        JSON.Free;
+        if errors then
+          MessageDlg('Warning', 'Some users were not added due to errors in their data (e.g., duplicate IDs or emails, invalid IDs). Please check the JSON file and try again.', mtWarning, [mbOK], 0)
+        else
+          MessageDlg('Success', 'All users were added successfully.', mtInformation, [mbOK], 0);
+      end;
+    end;
+  finally
+    OpenDialog.Free;
+  end;
+end;
+
+procedure TrootForm.usersReportButtonClick(Sender: TObject);
+begin
+  usersList^.graph;
+end;
+
+procedure TrootForm.FormCreate(Sender: TObject);
+begin
+  // center the form on the screen
+  Self.Position := poScreenCenter;
+  //make the form non-resizable
+  Self.BorderStyle := bsSingle;
+  Self.OnClose := @FormClose; // assign OnClose event handler
+end;
+
+procedure TrootForm.communitiesButtonClick(Sender: TObject);
+begin
+  if not Assigned(comunidadesForm) then
+    comunidadesForm := TcomunidadesForm.Create(Self);
+  comunidadesForm.Show;
+  Self.Hide;
+end;
+
+procedure TrootForm.communitiesMessagesButtonClick(Sender: TObject);
+begin
+
+end;
+
+procedure TrootForm.relationsButtonClick(Sender: TObject);
+begin
+  relationsMatrix^.genDot();
+end;
+
+procedure TrootForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
+begin
+  currentUser := nil;
+  // Show login form when closing rootForm
+  if Assigned(loginForm) then
+    loginForm.Show;  
+end;
+
+procedure TrootForm.rootLabelClick(Sender: TObject);
+begin
+
+end;
+
+end.
+

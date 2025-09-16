@@ -1,0 +1,127 @@
+object scheduleMenu: TscheduleMenu
+  Left = 405
+  Height = 570
+  Top = 280
+  Width = 1100
+  Caption = 'Schedule emails'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object captionLabel: TLabel
+    Left = 368
+    Height = 59
+    Top = 40
+    Width = 367
+    Caption = 'Schedule an email'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object receiverLabel: TLabel
+    Left = 144
+    Height = 45
+    Top = 144
+    Width = 52
+    Caption = 'To :'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object subjectLabel: TLabel
+    Left = 144
+    Height = 45
+    Top = 216
+    Width = 128
+    Caption = 'Subject :'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object messageLabel: TLabel
+    Left = 144
+    Height = 45
+    Top = 296
+    Width = 150
+    Caption = 'Message :'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object dateLabel: TLabel
+    Left = 144
+    Height = 45
+    Top = 376
+    Width = 88
+    Caption = 'Date :'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object receiverTextBox: TEdit
+    Left = 328
+    Height = 44
+    Top = 144
+    Width = 640
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+    OnChange = receiverTextBoxChange
+  end
+  object subjectextBox: TEdit
+    Left = 328
+    Height = 44
+    Top = 217
+    Width = 640
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+  end
+  object messageTextBox: TEdit
+    Left = 328
+    Height = 44
+    Top = 297
+    Width = 640
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+  end
+  object scheduleButton: TButton
+    Left = 480
+    Height = 49
+    Top = 472
+    Width = 158
+    Caption = 'Schedule'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 3
+    OnClick = scheduleButtonClick
+  end
+  object DateTimePicker1: TDateTimePicker
+    Left = 328
+    Height = 41
+    Top = 376
+    Width = 640
+    CenturyFrom = 1941
+    MaxDate = 2958465
+    MinDate = -53780
+    AutoSize = False
+    TabOrder = 4
+    TrailingSeparator = False
+    TextForNullDate = '--/--/--'
+    LeadingZeros = True
+    Kind = dtkDateTime
+    TimeFormat = tf24
+    TimeDisplay = tdHM
+    DateMode = dmComboBox
+    Date = 1.7E308
+    Time = 1.7E308
+    UseDefaultSeparators = True
+    HideDateTimeParts = []
+    MonthNames = 'Long'
+  end
+end

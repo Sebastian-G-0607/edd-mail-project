@@ -1,0 +1,95 @@
+object trashMenuForm: TtrashMenuForm
+  Left = 441
+  Height = 570
+  Top = 269
+  Width = 1100
+  Caption = 'Trash'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object trashLabel: TLabel
+    Left = 496
+    Height = 59
+    Top = 32
+    Width = 111
+    Caption = 'Trash'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object searchButton: TButton
+    Left = 56
+    Height = 41
+    Top = 112
+    Width = 125
+    Caption = 'Search'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+    OnClick = searchButtonClick
+  end
+  object searchTextBox: TEdit
+    Left = 208
+    Height = 44
+    Top = 112
+    Width = 488
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+  end
+  object deleteButton: TButton
+    Left = 752
+    Height = 41
+    Top = 112
+    Width = 120
+    Caption = 'Delete'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+    OnClick = deleteButtonClick
+  end
+  object trashGrid: TStringGrid
+    Left = 56
+    Height = 324
+    Top = 192
+    Width = 992
+    AutoFillColumns = True
+    ColCount = 3
+    FixedCols = 0
+    RowCount = 1
+    TabOrder = 3
+    ColWidths = (
+      330
+      330
+      330
+    )
+    Cells = (
+      3
+      0
+      0
+      'Subject'
+      1
+      0
+      'Sender'
+      2
+      0
+      'Body'
+    )
+  end
+  object emptyButton: TButton
+    Left = 888
+    Height = 41
+    Top = 112
+    Width = 160
+    Caption = 'Empty trash'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 4
+    OnClick = emptyButtonClick
+  end
+end

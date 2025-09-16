@@ -1,0 +1,112 @@
+unit sendEmailForm;
+
+{$mode ObjFPC}{$H+}
+
+interface
+
+uses
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Globals, User, Email;
+
+type
+
+  { TsendEmailMenu }
+
+  TsendEmailMenu = class(TForm)
+    sendButton: TButton;
+    messageMemo: TMemo;
+    subjectTextBox: TEdit;
+    receiverTextBox: TEdit;
+    Label1: TLabel;
+    messageLabel: TLabel;
+    subjectButton: TLabel;
+    receiverLabel: TLabel;
+    procedure FormCreate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure messageMemoChange(Sender: TObject);
+    procedure receiverLabelClick(Sender: TObject);
+    procedure sendButtonClick(Sender: TObject);
+  private
+
+  public
+
+  end;
+
+var
+  sendEmailMenu: TsendEmailMenu;
+
+implementation
+
+uses
+  userMenu;
+
+{$R *.lfm}
+
+{ TsendEmailMenu }
+
+procedure TsendEmailMenu.FormCreate(Sender: TObject);
+begin
+  // center the form on the screen
+  Self.Position := poScreenCenter;
+  //make the form non-resizable
+  Self.BorderStyle := bsSingle;
+  Self.OnClose := @FormClose;
+end;
+
+procedure TsendEmailMenu.FormClose(Sender: TObject; var CloseAction: TCloseAction);
+begin
+  CloseAction := caHide;
+  if Assigned(userMenuForm) then
+    userMenuForm.Show;
+end;
+
+procedure TsendEmailMenu.receiverLabelClick(Sender: TObject);
+begin
+
+end;
+
+procedure TsendEmailMenu.sendButtonClick(Sender: TObject);
+var 
+  email: string;
+  subject: string;
+  messageText: string;
+  enteredUser: PUser;
+  enteredEmail: PEmail;
+begin
+  //get texts from inputs 
+  email := receiverTextBox.Text;
+  subject := subjectTextBox.Text;
+  messageText := messageMemo.Text;
+
+  //get the recipient pointer
+  enteredUser := usersList^.includes(email);
+
+  if enteredUser <> nil then
+  begin
+    //create email object
+    New(enteredEmail);
+    enteredEmail^ := TEmail.Create(currentUser^.getEmail(), email, subject, messageText);
+    //send email and show success message if sent correctly
+    if currentUser^.sendEmail(enteredEmail, enteredUser) then
+    begin
+      MessageDlg('Email sent successfully', mtInformation, [mbOK], 0);
+      relationsMatrix^.insert(currentUser^.getUsername(), enteredUser^.getUsername());
+      //clear inputs
+      receiverTextBox.Text := '';
+      subjectTextBox.Text := '';
+      messageMemo.Text := '';
+    end;
+    enteredUser^.printEmails();
+  end
+  else
+  begin
+    MessageDlg('Invalid email or recipient', mtError, [mbOK], 0);
+  end;
+end;
+
+procedure TsendEmailMenu.messageMemoChange(Sender: TObject);
+begin
+
+end;
+
+end.
+

@@ -1,0 +1,99 @@
+object loginForm: TloginForm
+  Left = 461
+  Height = 570
+  Top = 145
+  Width = 1100
+  Caption = 'loginForm'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object usernameLabel: TLabel
+    Left = 120
+    Height = 51
+    Top = 200
+    Width = 107
+    Caption = 'Email:'
+    Font.Height = -37
+    Font.Name = 'Sans'
+    ParentFont = False
+    OnClick = usernameLabelClick
+  end
+  object passwordLabel: TLabel
+    Left = 120
+    Height = 51
+    Top = 320
+    Width = 178
+    Caption = 'Password:'
+    Font.Height = -37
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object userTextBox: TEdit
+    Left = 344
+    Height = 47
+    Top = 200
+    Width = 608
+    Font.Height = -21
+    Font.Name = 'Sans'
+    ParentFont = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 0
+    OnChange = userTextBoxChange
+  end
+  object passwordTextBox: TEdit
+    Left = 344
+    Height = 47
+    Top = 324
+    Width = 608
+    Font.Height = -21
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+  end
+  object EDDMailLabel: TLabel
+    Left = 464
+    Height = 59
+    Top = 24
+    Width = 171
+    Caption = 'EDDMail'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object loginLabel: TLabel
+    Left = 504
+    Height = 45
+    Top = 88
+    Width = 84
+    Caption = 'Login'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object loginButton: TButton
+    Left = 600
+    Height = 55
+    Top = 440
+    Width = 150
+    Caption = 'Login'
+    Font.Height = -27
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+    OnClick = loginButtonClick
+  end
+  object createAccountButton: TButton
+    Left = 352
+    Height = 57
+    Top = 440
+    Width = 187
+    Caption = 'Create an account'
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 3
+    OnClick = createAccountButtonClick
+  end
+end

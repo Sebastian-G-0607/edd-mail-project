@@ -1,0 +1,54 @@
+object favoriteDetailsForm: TfavoriteDetailsForm
+  Left = 540
+  Height = 570
+  Top = 300
+  Width = 1100
+  Caption = 'Email Details'
+  ClientHeight = 570
+  ClientWidth = 1100
+  LCLVersion = '3.8.0.0'
+  object StringGrid1: TStringGrid
+    Left = 48
+    Height = 424
+    Top = 40
+    Width = 1008
+    AutoFillColumns = True
+    ColCount = 2
+    DefaultRowHeight = 106
+    FixedRows = 0
+    RowCount = 4
+    ScrollBars = ssAutoHorizontal
+    TabOrder = 0
+    ColWidths = (
+      64
+      942
+    )
+    Cells = (
+      4
+      0
+      0
+      'Sender'
+      0
+      1
+      'Subject'
+      0
+      2
+      'Date'
+      0
+      3
+      'Message'
+    )
+  end
+  object deleteButton: TButton
+    Left = 48
+    Height = 41
+    Top = 496
+    Width = 190
+    Caption = 'Delete email'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+    OnClick = deleteButtonClick
+  end
+end
