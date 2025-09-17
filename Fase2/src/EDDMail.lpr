@@ -11,7 +11,7 @@ uses
   {$ENDIF}
   Interfaces, // this includes the LCL widgetset
   Forms, datetimectrls, Login, comunidadesMenu, deletecontactform,
-favoriteemailsform, favoritedetailsform, unit2;
+favoriteemailsform, favoritedetailsform, draftform, sendDraftForm;
 
 {$R *.res}
 
@@ -21,8 +21,10 @@ begin
   Application.Initialize;
   Application.CreateForm(TloginForm, loginForm);
   Application.CreateForm(TdeleteContactsForm, deleteContactsForm);
-  Application.CreateForm(TfavoriteEmailsform, favoriteEmailsform);
-  Application.CreateForm(TfavoriteDetailsForm, favoriteDetailsForm);
+  Application.CreateForm(TfavoriteEmailForm, favoriteEmailForm);
+  Application.CreateForm(TfavoriteDetailForm, favoriteDetailForm);
+  Application.CreateForm(TdraftsForm, draftsForm);
+  Application.CreateForm(TsendDraftsForm, sendDraftsForm);
   Application.Run;
 end.
 

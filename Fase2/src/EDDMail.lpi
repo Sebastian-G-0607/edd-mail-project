@@ -154,19 +154,37 @@
         <Filename Value="GUI/user/deleteContact/deletecontactform.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="deleteContactsForm"/>
+        <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
         <Filename Value="GUI/user/favorites/favoriteemailsform.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="favoriteEmailsform"/>
+        <ComponentName Value="favoriteEmailForm"/>
+        <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
         <Filename Value="GUI/user/favorites/details/favoritedetailsform.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="favoriteDetailsForm"/>
+        <ComponentName Value="favoriteDetailForm"/>
+        <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/draft/draftform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="draftsForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/draft/sendDraft/senddraftform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="sendDraftsForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="sendDraftForm"/>
       </Unit>
     </Units>
   </ProjectOptions>
@@ -177,7 +195,7 @@
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>
-      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile;Globals;DTA/linkedList;Models/user;DTA/circularLinkedList;Models/email;DTA/doublyLinkedList;GUI/user/inbox/details;DTA/stack;DTA/queue;DTA/sparseMatrix;GUI/login/createAccount;DTA/listOflists;GUI/root/comunidades;GUI/user/deleteContact;GUI/user/favorites;GUI/user/favorites/details"/>
+      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile;Globals;DTA/linkedList;Models/user;DTA/circularLinkedList;Models/email;DTA/doublyLinkedList;GUI/user/inbox/details;DTA/stack;DTA/queue;DTA/sparseMatrix;GUI/login/createAccount;DTA/listOflists;GUI/root/comunidades;GUI/user/deleteContact;GUI/user/favorites;GUI/user/favorites/details;GUI/user/draft;GUI/user/draft/sendDraft"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Linking>

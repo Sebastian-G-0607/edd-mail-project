@@ -1,4 +1,4 @@
-object favoriteDetailsForm: TfavoriteDetailsForm
+object favoriteDetailForm: TfavoriteDetailForm
   Left = 540
   Height = 570
   Top = 300

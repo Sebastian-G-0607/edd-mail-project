@@ -1,7 +1,7 @@
-object favoriteEmailsform: TfavoriteEmailsform
-  Left = 230
+object favoriteEmailForm: TfavoriteEmailForm
+  Left = 661
   Height = 570
-  Top = 204
+  Top = 203
   Width = 1100
   Caption = 'Favorites'
   ClientHeight = 570

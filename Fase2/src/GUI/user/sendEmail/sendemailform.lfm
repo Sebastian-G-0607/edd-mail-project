@@ -81,7 +81,7 @@ object sendEmailMenu: TsendEmailMenu
     OnChange = messageMemoChange
   end
   object sendButton: TButton
-    Left = 464
+    Left = 368
     Height = 49
     Top = 480
     Width = 163
@@ -91,5 +91,17 @@ object sendEmailMenu: TsendEmailMenu
     ParentFont = False
     TabOrder = 3
     OnClick = sendButtonClick
+  end
+  object draftButton: TButton
+    Left = 584
+    Height = 49
+    Top = 480
+    Width = 251
+    Caption = 'Save as draft'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 4
+    OnClick = draftButtonClick
   end
 end

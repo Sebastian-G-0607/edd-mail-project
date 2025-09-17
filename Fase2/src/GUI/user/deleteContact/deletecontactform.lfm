@@ -6,6 +6,8 @@ object deleteContactsForm: TdeleteContactsForm
   Caption = 'Delete contacts'
   ClientHeight = 570
   ClientWidth = 1100
+  OnClose = FormClose
+  OnCreate = FormCreate
   LCLVersion = '3.8.0.0'
   object deleteLabel: TLabel
     Left = 376

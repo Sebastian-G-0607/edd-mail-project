@@ -160,7 +160,7 @@ object userMenuForm: TuserMenuForm
     TabOrder = 10
     OnClick = postCommunityButtonClick
   end
-  object postCommunityButton1: TButton
+  object draftsButton: TButton
     Left = 168
     Height = 41
     Top = 424
@@ -170,9 +170,9 @@ object userMenuForm: TuserMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 11
-    OnClick = postCommunityButton1Click
+    OnClick = draftsButtonClick
   end
-  object updateButton1: TButton
+  object deleteContactButton: TButton
     Left = 168
     Height = 41
     Top = 352
@@ -182,6 +182,6 @@ object userMenuForm: TuserMenuForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 12
-    OnClick = updateButtonClick
+    OnClick = deleteContactButtonClick
   end
 end

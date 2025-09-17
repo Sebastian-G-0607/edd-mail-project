@@ -14,7 +14,7 @@ type
   TuserMenuForm = class(TForm)
     addContactButton: TButton;
     favoritesButton: TButton;
-    postCommunityButton1: TButton;
+    draftsButton: TButton;
     updateButton: TButton;
     reportsButton: TButton;
     contactsButton: TButton;
@@ -25,15 +25,16 @@ type
     inboxButton: TButton;
     helloLabel: TLabel;
     postCommunityButton: TButton;
-    updateButton1: TButton;
+    deleteContactButton: TButton;
     usenameLabel: TLabel;
+    procedure deleteContactButtonClick(Sender: TObject);
     procedure favoritesButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure addContactButtonClick(Sender: TObject);
     procedure contactsButtonClick(Sender: TObject);
     procedure inboxButtonClick(Sender: TObject);
-    procedure postCommunityButton1Click(Sender: TObject);
+    procedure draftsButtonClick(Sender: TObject);
     procedure postCommunityButtonClick(Sender: TObject);
     procedure programButtonClick(Sender: TObject);
     procedure programmedButtonClick(Sender: TObject);
@@ -55,7 +56,7 @@ var
 implementation
 
 uses
-  Login, addcontactform, contactsForm, sendEmailForm, inboxForm, trashForm, scheduleForm, scheduledForm, updateProfileForm;
+  Login, addcontactform, contactsForm, sendEmailForm, inboxForm, trashForm, scheduleForm, scheduledForm, updateProfileForm, favoriteemailsform, deletecontactform;
 
 {$R *.lfm}
 
@@ -72,7 +73,18 @@ end;
 
 procedure TuserMenuForm.favoritesButtonClick(Sender: TObject);
 begin
+  if not Assigned(favoriteEmailForm) then
+    favoriteEmailForm := TfavoriteEmailForm.Create(Self);
+  favoriteEmailForm.Show;
+  Self.Hide;
+end;
 
+procedure TuserMenuForm.deleteContactButtonClick(Sender: TObject);
+begin
+  if not Assigned(deleteContactsForm) then
+    deleteContactsForm := TdeleteContactsForm.Create(Self);
+  deleteContactsForm.Show;
+  Self.Hide;
 end;
 
 procedure TuserMenuForm.UpdateUserNameLabel;
@@ -105,7 +117,7 @@ begin
   Self.Hide;
 end;
 
-procedure TuserMenuForm.postCommunityButton1Click(Sender: TObject);
+procedure TuserMenuForm.draftsButtonClick(Sender: TObject);
 begin
 
 end;

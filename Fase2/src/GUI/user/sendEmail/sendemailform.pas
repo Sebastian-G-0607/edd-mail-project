@@ -14,12 +14,14 @@ type
   TsendEmailMenu = class(TForm)
     sendButton: TButton;
     messageMemo: TMemo;
+    draftButton: TButton;
     subjectTextBox: TEdit;
     receiverTextBox: TEdit;
     Label1: TLabel;
     messageLabel: TLabel;
     subjectButton: TLabel;
     receiverLabel: TLabel;
+    procedure draftButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure messageMemoChange(Sender: TObject);
@@ -50,6 +52,11 @@ begin
   //make the form non-resizable
   Self.BorderStyle := bsSingle;
   Self.OnClose := @FormClose;
+end;
+
+procedure TsendEmailMenu.draftButtonClick(Sender: TObject);
+begin
+
 end;
 
 procedure TsendEmailMenu.FormClose(Sender: TObject; var CloseAction: TCloseAction);

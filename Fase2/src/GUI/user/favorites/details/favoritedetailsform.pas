@@ -9,9 +9,9 @@ uses
 
 type
 
-  { TfavoriteDetailsForm }
+  { TfavoriteDetailForm }
 
-  TfavoriteDetailsForm = class(TForm)
+  TfavoriteDetailForm = class(TForm)
     deleteButton: TButton;
     StringGrid1: TStringGrid;
     procedure deleteButtonClick(Sender: TObject);
@@ -22,15 +22,15 @@ type
   end;
 
 var
-  favoriteDetailsForm: TfavoriteDetailsForm;
+  favoriteDetailForm: TfavoriteDetailForm;
 
 implementation
 
 {$R *.lfm}
 
-{ TfavoriteDetailsForm }
+{ TfavoriteDetailForm }
 
-procedure TfavoriteDetailsForm.deleteButtonClick(Sender: TObject);
+procedure TfavoriteDetailForm.deleteButtonClick(Sender: TObject);
 begin
 
 end;
