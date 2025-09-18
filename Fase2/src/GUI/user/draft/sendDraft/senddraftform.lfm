@@ -1,5 +1,5 @@
 object sendDraftsForm: TsendDraftsForm
-  Left = 463
+  Left = 461
   Height = 570
   Top = 316
   Width = 1100

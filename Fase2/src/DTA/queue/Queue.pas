@@ -214,13 +214,20 @@ begin
     end;
 
     // Open the generated SVG
-    AProcess := TProcess.Create(nil);
-    try
-        AProcess.CommandLine := 'xdg-open ' + svgFilePath;
-        AProcess.Options := [];
-        AProcess.Execute;
-    finally
-        AProcess.Free;
+    if FileExists(svgFilePath) then
+    begin
+        AProcess := TProcess.Create(nil);
+        try
+            AProcess.CommandLine := 'xdg-open ' + svgFilePath;
+            AProcess.Options := []; // Sin poWaitOnExit
+            AProcess.Execute;
+        finally
+            AProcess.Free;
+        end;
+    end
+    else
+    begin
+        WriteLn('Error: SVG file was not generated: ');
     end;
 end;
 

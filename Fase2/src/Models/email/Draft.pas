@@ -17,6 +17,10 @@ type
         Body: String;
     public
         constructor Create(Sender_, Recipient_, Subject_, Body_: String);
+
+        // get formatted draft
+        function toString(): String;
+
         //getters and setters
         function getID(): Integer;
         function getSender(): string;
@@ -42,7 +46,16 @@ begin
     Self.Subject := Subject_;
     Self.Body := Body_;
     Inc(IDCounter);
-    Self.ID := IntToStr(IDCounter);
+    Self.ID := IDCounter;
+end;
+
+function TDraft.toString(): String;
+begin
+    Result := 'ID: ' + IntToStr(Self.ID) + '\n' +
+              'From: ' + Self.Sender + '\n' +
+              'To: ' + Self.Recipient + '\n' +
+              'Subject: ' + Self.Subject + '\n' +
+              'Body: ' + Self.Body + '\n';
 end;
 
 function TDraft.getID(): Integer;

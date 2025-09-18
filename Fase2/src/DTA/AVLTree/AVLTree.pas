@@ -1,11 +1,11 @@
-program AVLTree;
+unit AVLTree;
 
-{$mode objfpc}
+{$mode objfpc}{$H+}
 
 interface
 
 uses
-    Classes, SysUtils, Draft;
+    Classes, SysUtils, Process, Controls, StdCtrls, Draft, Forms, Graphics, Dialogs;
 
 type
     TNode = class
@@ -14,6 +14,7 @@ type
         Height: Integer;
 
         constructor Create(ADraft: TDraft);
+        function GetInfo(): String;
     end;
 
     TAVLTree = class
@@ -22,8 +23,8 @@ type
         procedure Add(ADraft: TDraft); overload;
         procedure Add(ADraft: TDraft; var tmp: TNode); overload;
 
-        procedure Delete(ADraft: TDraft); overload;
-        procedure Delete(ADraft: TDraft; var tmp: TNode); overload;
+        procedure Delete(AValue: Integer); overload;
+        procedure Delete(AValue: Integer; var tmp: TNode); overload;
 
         function HeightOf(Node: TNode): Integer;
         function Max(A, B: Integer): Integer;
@@ -37,13 +38,17 @@ type
         function FindRightmostLeftChild(Node: TNode): TNode;
         function IsLeaf(Node: TNode): Boolean;
 
-        procedure Preorder(Node: TNode);
-        procedure Inorder(Node: TNode);
-        procedure Postorder(Node: TNode);
+        procedure Preorder(); overload;
+        procedure Inorder(); overload;
+        procedure Postorder(); overload;
+
+        procedure Preorder(Node: TNode); overload;
+        procedure Inorder(Node: TNode); overload;
+        procedure Postorder(Node: TNode); overload;
 
         procedure Levelorder(Node: TNode);
-        procedure GenDot(); overload;
-        procedure GenDot(Node: TNode); overload;
+        procedure GenDot(username: String); overload;
+        procedure GenDot(Node: TNode; var dotStr: TextFile); overload;
 
         function Magic(Node: TNode): Integer;
     end;
@@ -58,6 +63,11 @@ begin
     Left := nil;
     Right := nil;
     Height := 0;
+end;
+
+function TNode.GetInfo(): String;
+begin
+    Result := Self.Draft.toString();
 end;
 
 { TAVLTree }
@@ -357,14 +367,26 @@ begin
     Result := SRL(Node);
 end;
 
+procedure TAVLTree.Preorder();
+begin
+    Preorder(Root);
+    WriteLn;
+end;
+
 procedure TAVLTree.Preorder(Node: TNode);
 begin
     if Node <> nil then
     begin
-        Write(Node.Value, ' ');
+        Write(Node.Draft.getID(), ' ');
         Preorder(Node.Left);
         Preorder(Node.Right);
     end;
+end;
+
+procedure TAVLTree.Inorder();
+begin
+    Inorder(Root);
+    WriteLn;
 end;
 
 procedure TAVLTree.Inorder(Node: TNode);
@@ -372,9 +394,15 @@ begin
     if Node <> nil then
     begin
         Inorder(Node.Left);
-        Write(Node.Value, ' ');
+        Write(Node.Draft.getID(), ' ');
         Inorder(Node.Right);
     end;
+end;
+
+procedure TAVLTree.Postorder();
+begin
+    Postorder(Root);
+    WriteLn;
 end;
 
 procedure TAVLTree.Postorder(Node: TNode);
@@ -402,7 +430,7 @@ begin
         begin
             curr := TNode(queue[0]);
             queue.Delete(0);
-            Write(curr.Value, ' ');
+            Write(curr.Draft.getID(), ' ');
 
             if curr.Left <> nil then
                 queue.Add(curr.Left);
@@ -414,31 +442,93 @@ begin
     end;
 end;
 
-procedure TAVLTree.GenDot();
+procedure TAVLTree.GenDot(username: String);
+var
+    dotFile: TextFile;
+    filePath: String;
+    svgFilePath: String;
+    AProcess: TProcess;
+    nodeStr: String;
+    basePath: String;
+    nodeName: String;
+    nodeInfo: String;
+
 begin
-    Writeln('graph AVLTree {');
-    Writeln('    node [shape=circle];');
-    GenDot(root);
-    Writeln('}');
+    basePath := ExtractFilePath(Application.ExeName) + '../' + username + '-Reportes/';    // Ensure the directory exists
+    WriteLn('Base path: ', basePath);
+
+    if not ForceDirectories(basePath) then
+    begin
+        MessageDlg('Error', 'Could not create directory: ' + basePath, mtError, [mbOK], 0);
+        Exit;
+    end;
+
+    filePath := basePath + 'AVLTree_drafts.dot';
+    svgFilePath := basePath + 'AVLTree_drafts.svg';
+    AssignFile(dotFile, filePath);
+    Rewrite(dotFile);
+
+    WriteLn('DOT file path: ', filePath);
+    WriteLn('SVG file path: ', svgFilePath);
+    WriteLn('DOT file opened for writing.');
+
+    Writeln(dotFile, 'graph AVLTree {');
+    Writeln(dotFile, '    label="AVL Tree";');
+    Writeln(dotFile, '    labelloc="t";');
+    Writeln(dotFile, '    node [shape=box];');
+    GenDot(Root, dotFile);
+    Writeln(dotFile, '}');
+
+    CloseFile(dotFile);
+    WriteLn('DOT file written and closed.');
+
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'dot -Tsvg ' + filePath + ' -o ' + svgFilePath;
+        // Writeln('Executing command: ', AProcess.CommandLine);
+        AProcess.Options := [poWaitOnExit];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
+    end;
+
+    // Open the generated SVG
+    if FileExists(svgFilePath) then
+    begin
+        AProcess := TProcess.Create(nil);
+        try
+            AProcess.CommandLine := 'xdg-open ' + svgFilePath;
+            AProcess.Options := [];
+            AProcess.Execute;
+        finally
+            AProcess.Free;
+        end;
+    end
+    else
+    begin
+        WriteLn('Error: SVG file was not generated: ');
+    end;
 end;
 
-procedure TAVLTree.GenDot(Node: TNode);
+procedure TAVLTree.GenDot(Node: TNode; var dotStr: TextFile);
 begin
     if Node <> nil then
     begin
+        WriteLn(dotStr, Format('    %d [label="%s"];', [Node.Draft.getID(), Node.GetInfo()]));
         if Node.Left <> nil then
-            Writeln('    "', Node.Value, '" -- "', Node.Left.Value, '";');
+            WriteLn(dotStr, Format('    %d -- %d;', [Node.Draft.getID(), Node.Left.Draft.getID()]));
         if Node.Right <> nil then
-            Writeln('    "', Node.Value, '" -- "', Node.Right.Value, '";');
-        GenDot(Node.Left);
-        GenDot(Node.Right);
+            WriteLn(dotStr, Format('    %d -- %d;', [Node.Draft.getID(), Node.Right.Draft.getID()]));
+
+        GenDot(Node.Left, dotStr);
+        GenDot(Node.Right, dotStr);
     end;
 end;
 
 function TAVLTree.Magic(Node: TNode): Integer;
 begin
     if Node <> nil then
-        Result := Node.Draft + Magic(Node.Right) - Magic(Node.Left)
+        Result := Node.Draft.getID() + Magic(Node.Right) - Magic(Node.Left)
     else
         Result := 0;
 end;

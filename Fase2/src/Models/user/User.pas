@@ -5,7 +5,7 @@ unit User;
 interface
 
 uses
-	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Email;
+	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Email, AVLTree, Draft;
 
 type
     PUser = ^TUser;
@@ -21,6 +21,7 @@ type
 		EmailList: Pointer; // cast it: TDoublyLinkedList(EmailList).Add(@SomeEmail);
 		Trash: Pointer; // cast it: TStack(Trash).push()
 		Outbox: Pointer; // cast it: TQueue(Outbox).enqueue(@SomeEmail);
+		Drafts: TAVLTree; // AVL tree to store drafts
 
 	public
 		// user constructor
@@ -54,6 +55,10 @@ type
 		procedure sendEmailsFromOutbox();
 		function getOutbox(): PEmailArray;
 		procedure sortOutbox();
+
+		// drafts methods (AVL Tree)
+		procedure addDraft(draft: TDraft);
+		procedure removeDraft(draftID: Integer);
 
 		// reports methods
 		procedure generateReports();
@@ -93,6 +98,7 @@ begin
 	Self.EmailList := TDoublyLinkedList.Create; // Initialize the email list
 	Self.Trash := TStack.Create; // Initialize the trash stack
 	Self.Outbox := TQueue.Create; // Initialize the outbox queue
+	Self.Drafts := TAVLTree.Create; // Initialize the drafts AVL tree
 end;
 
 constructor TUser.Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
@@ -108,6 +114,7 @@ begin
 	Self.EmailList := TDoublyLinkedList.Create; // Initialize the email list
 	Self.Trash := TStack.Create; // Initialize the trash stack
 	Self.Outbox := TQueue.Create; // Initialize the outbox queue
+	Self.Drafts := TAVLTree.Create; // Initialize the drafts AVL tree
 end;
 
 procedure TUser.addContact(user: PUser);
@@ -283,12 +290,24 @@ begin
 	TQueue(Self.Outbox).sort();
 end;
 
+procedure TUser.addDraft(draft: TDraft);
+begin
+	Self.Drafts.Add(draft);
+end;
+
+procedure TUser.removeDraft(draftID: Integer);
+begin
+	Self.Drafts.Delete(draftID);
+end;
+
 procedure TUser.generateReports();
 begin
 	TDoublyLinkedList(Self.EmailList).graph(Self.Username);
 	TCircularLinkedList(Self.ContactList).graph(Self.Username);
 	TStack(Self.Trash).graph(Self.Username);
 	TQueue(Self.Outbox).graph(Self.Username);
+	Self.Drafts.GenDot(Self.Username);
+	Self.Drafts.Preorder();
 end;
 
 procedure TUser.printEmails;

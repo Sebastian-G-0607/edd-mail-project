@@ -56,7 +56,7 @@ var
 implementation
 
 uses
-  Login, addcontactform, contactsForm, sendEmailForm, inboxForm, trashForm, scheduleForm, scheduledForm, updateProfileForm, favoriteemailsform, deletecontactform;
+  Login, addcontactform, contactsForm, sendEmailForm, inboxForm, trashForm, scheduleForm, scheduledForm, updateProfileForm, favoriteemailsform, deletecontactform, draftform;
 
 {$R *.lfm}
 
@@ -119,7 +119,10 @@ end;
 
 procedure TuserMenuForm.draftsButtonClick(Sender: TObject);
 begin
-
+  if not Assigned(draftsForm) then
+    draftsForm := TdraftsForm.Create(Self);
+  draftsForm.Show;
+  Self.Hide;
 end;
 
 procedure TuserMenuForm.postCommunityButtonClick(Sender: TObject);
