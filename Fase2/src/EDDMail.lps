@@ -8,7 +8,7 @@
         <Filename Value="EDDMail.lpr"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="12"/>
-        <CursorPos X="66" Y="14"/>
+        <CursorPos Y="18"/>
         <UsageCount Value="203"/>
         <Loaded Value="True"/>
       </Unit>
@@ -61,6 +61,7 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="inboxForm"/>
         <EditorIndex Value="5"/>
+        <TopLine Value="75"/>
         <CursorPos X="39" Y="110"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
@@ -90,7 +91,7 @@
         <EditorIndex Value="14"/>
         <TopLine Value="94"/>
         <CursorPos Y="120"/>
-        <UsageCount Value="199"/>
+        <UsageCount Value="200"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -104,7 +105,7 @@
         <EditorIndex Value="16"/>
         <TopLine Value="31"/>
         <CursorPos Y="66"/>
-        <UsageCount Value="199"/>
+        <UsageCount Value="200"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -118,7 +119,7 @@
         <EditorIndex Value="17"/>
         <TopLine Value="47"/>
         <CursorPos X="16" Y="61"/>
-        <UsageCount Value="192"/>
+        <UsageCount Value="199"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -131,7 +132,7 @@
         <EditorIndex Value="18"/>
         <TopLine Value="44"/>
         <CursorPos X="6" Y="73"/>
-        <UsageCount Value="191"/>
+        <UsageCount Value="198"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -145,7 +146,7 @@
         <EditorIndex Value="19"/>
         <TopLine Value="68"/>
         <CursorPos Y="97"/>
-        <UsageCount Value="191"/>
+        <UsageCount Value="198"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -159,7 +160,7 @@
         <EditorIndex Value="21"/>
         <TopLine Value="54"/>
         <CursorPos X="15" Y="72"/>
-        <UsageCount Value="191"/>
+        <UsageCount Value="198"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -173,7 +174,7 @@
         <EditorIndex Value="7"/>
         <TopLine Value="45"/>
         <CursorPos Y="67"/>
-        <UsageCount Value="129"/>
+        <UsageCount Value="136"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -187,7 +188,7 @@
         <EditorIndex Value="22"/>
         <TopLine Value="32"/>
         <CursorPos X="18" Y="67"/>
-        <UsageCount Value="73"/>
+        <UsageCount Value="80"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -201,7 +202,7 @@
         <EditorIndex Value="27"/>
         <TopLine Value="37"/>
         <CursorPos X="29" Y="61"/>
-        <UsageCount Value="64"/>
+        <UsageCount Value="71"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -211,10 +212,11 @@
         <ComponentName Value="deleteContactsForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="3"/>
-        <TopLine Value="13"/>
-        <CursorPos X="3" Y="44"/>
-        <UsageCount Value="62"/>
+        <TopLine Value="40"/>
+        <CursorPos X="52" Y="58"/>
+        <UsageCount Value="69"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -227,7 +229,7 @@
         <EditorIndex Value="4"/>
         <TopLine Value="4"/>
         <CursorPos X="11" Y="33"/>
-        <UsageCount Value="62"/>
+        <UsageCount Value="69"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -239,7 +241,7 @@
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="6"/>
         <CursorPos X="22"/>
-        <UsageCount Value="62"/>
+        <UsageCount Value="69"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -250,9 +252,9 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="9"/>
-        <TopLine Value="10"/>
-        <CursorPos X="3" Y="41"/>
-        <UsageCount Value="40"/>
+        <TopLine Value="121"/>
+        <CursorPos X="40" Y="150"/>
+        <UsageCount Value="47"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -264,9 +266,9 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="sendDraftForm"/>
         <EditorIndex Value="10"/>
-        <TopLine Value="27"/>
-        <CursorPos X="3" Y="58"/>
-        <UsageCount Value="40"/>
+        <TopLine Value="94"/>
+        <CursorPos X="22" Y="111"/>
+        <UsageCount Value="47"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -274,7 +276,7 @@
         <Filename Value="Globals/Globals.pas"/>
         <EditorIndex Value="23"/>
         <CursorPos X="27" Y="24"/>
-        <UsageCount Value="97"/>
+        <UsageCount Value="101"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -282,15 +284,15 @@
         <EditorIndex Value="28"/>
         <TopLine Value="34"/>
         <CursorPos X="9" Y="53"/>
-        <UsageCount Value="97"/>
+        <UsageCount Value="101"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="Models/user/User.pas"/>
         <EditorIndex Value="29"/>
-        <TopLine Value="293"/>
-        <CursorPos X="31" Y="310"/>
-        <UsageCount Value="97"/>
+        <TopLine Value="289"/>
+        <CursorPos X="103" Y="298"/>
+        <UsageCount Value="101"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -298,7 +300,7 @@
         <EditorIndex Value="38"/>
         <TopLine Value="2957"/>
         <CursorPos Y="2974"/>
-        <UsageCount Value="96"/>
+        <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -306,7 +308,7 @@
         <EditorIndex Value="13"/>
         <TopLine Value="2214"/>
         <CursorPos Y="2232"/>
-        <UsageCount Value="83"/>
+        <UsageCount Value="87"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -314,7 +316,7 @@
         <EditorIndex Value="37"/>
         <TopLine Value="234"/>
         <CursorPos X="38" Y="256"/>
-        <UsageCount Value="75"/>
+        <UsageCount Value="79"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -322,13 +324,13 @@
         <EditorIndex Value="20"/>
         <TopLine Value="904"/>
         <CursorPos Y="922"/>
-        <UsageCount Value="71"/>
+        <UsageCount Value="75"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="GUI/user/userMenu/usermenu.lfm"/>
         <EditorIndex Value="11"/>
-        <UsageCount Value="70"/>
+        <UsageCount Value="74"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="LFM"/>
       </Unit>
@@ -336,7 +338,7 @@
         <Filename Value="Models/email/Email.pas"/>
         <EditorIndex Value="36"/>
         <CursorPos X="18" Y="29"/>
-        <UsageCount Value="68"/>
+        <UsageCount Value="72"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -344,7 +346,7 @@
         <EditorIndex Value="34"/>
         <TopLine Value="199"/>
         <CursorPos Y="206"/>
-        <UsageCount Value="68"/>
+        <UsageCount Value="72"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -352,7 +354,7 @@
         <EditorIndex Value="33"/>
         <TopLine Value="26"/>
         <CursorPos Y="39"/>
-        <UsageCount Value="66"/>
+        <UsageCount Value="70"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -361,7 +363,7 @@
         <EditorIndex Value="35"/>
         <TopLine Value="10316"/>
         <CursorPos Y="10334"/>
-        <UsageCount Value="64"/>
+        <UsageCount Value="68"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -369,7 +371,7 @@
         <EditorIndex Value="15"/>
         <TopLine Value="104"/>
         <CursorPos X="24" Y="115"/>
-        <UsageCount Value="58"/>
+        <UsageCount Value="62"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -377,7 +379,7 @@
         <EditorIndex Value="32"/>
         <TopLine Value="95"/>
         <CursorPos Y="101"/>
-        <UsageCount Value="57"/>
+        <UsageCount Value="61"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -385,7 +387,7 @@
         <EditorIndex Value="25"/>
         <TopLine Value="500"/>
         <CursorPos X="5" Y="510"/>
-        <UsageCount Value="44"/>
+        <UsageCount Value="48"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -404,7 +406,7 @@
         <Filename Value="../../../../../Data-Structures-in-Object-Pascal/bst_list/bst_list.pas"/>
         <UnitName Value="BST_List"/>
         <EditorIndex Value="26"/>
-        <UsageCount Value="31"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -413,16 +415,15 @@
         <EditorIndex Value="24"/>
         <TopLine Value="225"/>
         <CursorPos X="22" Y="239"/>
-        <UsageCount Value="31"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="30"/>
-        <TopLine Value="482"/>
-        <CursorPos X="39" Y="498"/>
-        <UsageCount Value="13"/>
+        <TopLine Value="403"/>
+        <CursorPos X="35" Y="423"/>
+        <UsageCount Value="17"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -430,130 +431,130 @@
         <EditorIndex Value="31"/>
         <TopLine Value="27"/>
         <CursorPos X="47" Y="49"/>
-        <UsageCount Value="13"/>
+        <UsageCount Value="17"/>
         <Loaded Value="True"/>
       </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="108" Column="20" TopLine="90"/>
+        <Filename Value="GUI/user/draft/draftform.pas"/>
+        <Caret Line="136" Column="58" TopLine="123"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/draft/draftform.pas"/>
+        <Caret Line="157" Column="14" TopLine="122"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/draft/draftform.pas"/>
+        <Caret Line="134" Column="48" TopLine="123"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/draft/draftform.pas"/>
+        <Caret Line="139" Column="71" TopLine="122"/>
       </Position>
       <Position>
         <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="357" Column="58" TopLine="346"/>
+        <Caret Line="41" Column="32" TopLine="31"/>
       </Position>
       <Position>
         <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="359" Column="31" TopLine="357"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="405" Column="24" TopLine="387"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="427" Column="72" TopLine="411"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
-        <Caret Line="78" Column="17" TopLine="60"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/user/sendEmail/sendemailform.pas"/>
-        <Caret Line="81" Column="6" TopLine="57"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="441" Column="34" TopLine="411"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="429" Column="52" TopLine="410"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="423" Column="14" TopLine="411"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="428" Column="18" TopLine="417"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="431" Column="29" TopLine="417"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="439" Column="49" TopLine="417"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="423" Column="20" TopLine="405"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="450" Column="75" TopLine="434"/>
-      </Position>
-      <Position>
-        <Filename Value="Models/email/Draft.pas"/>
-        <Caret Line="49" Column="47" TopLine="27"/>
-      </Position>
-      <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="482" Column="43" TopLine="462"/>
+        <Caret Line="423" Column="35" TopLine="403"/>
       </Position>
       <Position>
         <Filename Value="Models/user/User.pas"/>
-        <Caret Line="57" Column="41" TopLine="37"/>
+        <Caret Line="64" Column="8" TopLine="46"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="482" Column="43" TopLine="463"/>
+        <Filename Value="Models/user/User.pas"/>
+        <Caret Line="298" Column="96" TopLine="289"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="473" Column="26" TopLine="456"/>
+        <Filename Value="GUI/user/draft/draftform.pas"/>
+        <Caret Line="110" Column="69" TopLine="94"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="498" Column="39" TopLine="482"/>
+        <Filename Value="GUI/user/draft/draftform.pas"/>
+        <Caret Line="150" Column="40" TopLine="122"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="492" Column="46" TopLine="460"/>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="23" Column="18"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="489" Column="25" TopLine="472"/>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="25" Column="22"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="475" Column="63" TopLine="472"/>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="24"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="489" Column="25" TopLine="472"/>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="13" Column="30"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="475" TopLine="472"/>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="12" Column="70"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="489" Column="25" TopLine="472"/>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="22"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="525" Column="28" TopLine="508"/>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="18" Column="18"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="489" Column="25" TopLine="472"/>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="9" Column="80"/>
       </Position>
       <Position>
-        <Filename Value="DTA/AVLTree/AVLTree.pas"/>
-        <Caret Line="475" TopLine="468"/>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="23"/>
+      </Position>
+      <Position>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="18"/>
+      </Position>
+      <Position>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="23"/>
+      </Position>
+      <Position>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="15" Column="58"/>
+      </Position>
+      <Position>
+        <Filename Value="EDDMail.lpr"/>
+        <Caret Line="18"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/draft/sendDraft/senddraftform.pas"/>
+        <Caret Line="58" Column="3" TopLine="27"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/draft/sendDraft/senddraftform.pas"/>
+        <Caret Line="60" Column="3" TopLine="29"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/draft/sendDraft/senddraftform.pas"/>
+        <Caret Line="106" Column="3" TopLine="87"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/draft/sendDraft/senddraftform.pas"/>
+        <Caret Line="43" Column="43" TopLine="33"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/draft/sendDraft/senddraftform.pas"/>
+        <Caret Line="80" Column="26" TopLine="63"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/user/deleteContact/deletecontactform.pas"/>
+        <Caret Line="45" Column="3" TopLine="13"/>
+      </Position>
+      <Position>
+        <Filename Value="Models/user/User.pas"/>
+        <Caret Line="298" Column="103" TopLine="289"/>
       </Position>
     </JumpHistory>
     <RunParams>
@@ -561,15 +562,4 @@
       <Modes ActiveMode=""/>
     </RunParams>
   </ProjectSession>
-  <Debugging>
-    <BreakPoints>
-      <Item>
-        <Kind Value="bpkSource"/>
-        <WatchScope Value="wpsLocal"/>
-        <WatchKind Value="wpkWrite"/>
-        <Source Value="DTA/AVLTree/AVLTree.pas"/>
-        <Line Value="475"/>
-      </Item>
-    </BreakPoints>
-  </Debugging>
 </CONFIG>

@@ -122,6 +122,7 @@ begin
   if not Assigned(draftsForm) then
     draftsForm := TdraftsForm.Create(Self);
   draftsForm.Show;
+  draftsForm.preorderList;
   Self.Hide;
 end;
 

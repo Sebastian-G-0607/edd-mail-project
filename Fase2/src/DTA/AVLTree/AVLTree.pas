@@ -9,16 +9,23 @@ uses
 
 type
     TNode = class
+    private
         Draft: TDraft;
         Left, Right: TNode;
         Height: Integer;
-
+    public
         constructor Create(ADraft: TDraft);
         function GetInfo(): String;
+        function GetDraft(): TDraft;
     end;
+
+    TArrayOfDrafts = array of TDraft;
 
     TAVLTree = class
         Root: TNode;
+        NumberOfNodes: Integer;
+
+        constructor Create;
 
         procedure Add(ADraft: TDraft); overload;
         procedure Add(ADraft: TDraft; var tmp: TNode); overload;
@@ -38,13 +45,13 @@ type
         function FindRightmostLeftChild(Node: TNode): TNode;
         function IsLeaf(Node: TNode): Boolean;
 
-        procedure Preorder(); overload;
-        procedure Inorder(); overload;
-        procedure Postorder(); overload;
+        function Preorder(): TArrayOfDrafts;
+        function Inorder(): TArrayOfDrafts;
+        function Postorder(): TArrayOfDrafts;
 
-        procedure Preorder(Node: TNode); overload;
-        procedure Inorder(Node: TNode); overload;
-        procedure Postorder(Node: TNode); overload;
+        procedure Preorder(Node: TNode; var idx: Integer; var nd: TArrayOfDrafts); overload;
+        procedure Inorder(Node: TNode; var idx: Integer; var nd: TArrayOfDrafts); overload;
+        procedure Postorder(Node: TNode; var idx: Integer; var nd: TArrayOfDrafts); overload;
 
         procedure Levelorder(Node: TNode);
         procedure GenDot(username: String); overload;
@@ -70,14 +77,31 @@ begin
     Result := Self.Draft.toString();
 end;
 
+function TNode.GetDraft(): TDraft;
+begin
+    Result := Self.Draft;
+end;
+
 { TAVLTree }
+
+constructor TAVLTree.Create;
+begin
+    Root := nil;
+    NumberOfNodes := 0;
+end;
 
 procedure TAVLTree.Add(ADraft: TDraft);
 begin
     if Root <> nil then
-        Add(ADraft, Root)
+    begin
+        Add(ADraft, Root);
+        NumberOfNodes := NumberOfNodes + 1;
+    end
     else
+    begin
         Root := TNode.Create(ADraft);
+        NumberOfNodes := NumberOfNodes + 1;
+    end;
 end;
 
 procedure TAVLTree.Add(ADraft: TDraft; var tmp: TNode);
@@ -144,8 +168,11 @@ begin
         if IsLeaf(tmp) then
         begin
             // Caso 1: Es hoja, eliminar directamente
+            tmp.Draft := nil;
+            tmp.Draft.Free;
             tmp.Free;
             tmp := nil;
+            Self.NumberOfNodes := Self.NumberOfNodes - 1;
             Exit;
         end
         else
@@ -153,11 +180,13 @@ begin
             // Caso 2: No es hoja, buscar el nodo más a la derecha del subárbol izquierdo
             if tmp.Left <> nil then
             begin
+                Writeln('No es hoja, buscando reemplazo en subárbol izquierdo');
                 replacementNode := FindRightmostLeftChild(tmp.Left);
 
                 // si el nodo no tiene hijo izquierdo, simplemente reemplazar
                 if replacementNode.Left = nil then
                 begin
+                    WriteLn('El nodo de reemplazo no tiene hijo izquierdo');
                     // Intercambiar valores
                     tempValue := tmp.Draft;
                     tmp.Draft := replacementNode.Draft;
@@ -169,6 +198,7 @@ begin
                 // si tiene hijo izquierdo, se debe hacer ese intercambio también
                 else
                 begin
+                    WriteLn('El nodo de reemplazo tiene hijo izquierdo');
                     // Intercambiar valores
                     tempValue := tmp.Draft;
                     tmp.Draft := replacementNode.Draft;
@@ -183,11 +213,13 @@ begin
             end
             else
             begin
+                Writeln('No es hoja, buscando reemplazo en subárbol derecho');
                 // Solo tiene hijo derecho, buscar el nodo más a la izquierda del subárbol derecho
                 replacementNode := FindLeftmostRightChild(tmp.Right);
 
                 if replacementNode.Right = nil then
                 begin
+                    WriteLn('El nodo de reemplazo no tiene hijo derecho');
                     // Intercambiar valores
                     tempValue := tmp.Draft;
                     tmp.Draft := replacementNode.Draft;
@@ -198,6 +230,7 @@ begin
                 end
                 else
                 begin
+                    WriteLn('El nodo de reemplazo tiene hijo derecho');
                     // Intercambiar valores
                     tempValue := tmp.Draft;
                     tmp.Draft := replacementNode.Draft;
@@ -367,51 +400,79 @@ begin
     Result := SRL(Node);
 end;
 
-procedure TAVLTree.Preorder();
+function TAVLTree.Preorder(): TArrayOfDrafts;
+var
+    PreorderArray: TArrayOfDrafts;
+    i: Integer;
 begin
-    Preorder(Root);
-    WriteLn;
+    if Self.NumberOfNodes = 0 then Exit(nil);
+
+    i := 0;
+    SetLength(PreorderArray, NumberOfNodes);
+    Preorder(Root, i, PreorderArray);
+    Result := PreorderArray;
 end;
 
-procedure TAVLTree.Preorder(Node: TNode);
+procedure TAVLTree.Preorder(Node: TNode; var idx: Integer; var nd: TArrayOfDrafts);
 begin
     if Node <> nil then
     begin
-        Write(Node.Draft.getID(), ' ');
-        Preorder(Node.Left);
-        Preorder(Node.Right);
+        nd[idx] := Node.getDraft();
+        Inc(idx);
+
+        Preorder(Node.Left, idx, nd);
+        Preorder(Node.Right, idx, nd);
     end;
 end;
 
-procedure TAVLTree.Inorder();
+function TAVLTree.Inorder(): TArrayOfDrafts;
+var
+    InorderArray: TArrayOfDrafts;
+    i: Integer;
 begin
-    Inorder(Root);
-    WriteLn;
+    if Self.NumberOfNodes = 0 then Exit(nil);
+
+    i := 0;
+    SetLength(InorderArray, NumberOfNodes);
+    Inorder(Root, i, InorderArray);
+    Result := InorderArray;
 end;
 
-procedure TAVLTree.Inorder(Node: TNode);
+procedure TAVLTree.Inorder(Node: TNode; var idx: Integer; var nd: TArrayOfDrafts);
 begin
     if Node <> nil then
     begin
-        Inorder(Node.Left);
-        Write(Node.Draft.getID(), ' ');
-        Inorder(Node.Right);
+        Inorder(Node.Left, idx, nd);
+
+        nd[idx] := Node.getDraft();
+        Inc(idx);
+
+        Inorder(Node.Right, idx, nd);
     end;
 end;
 
-procedure TAVLTree.Postorder();
+function TAVLTree.Postorder(): TArrayOfDrafts;
+var
+    PostorderArray: TArrayOfDrafts;
+    i: Integer;
 begin
-    Postorder(Root);
-    WriteLn;
+    if Self.NumberOfNodes = 0 then Exit(nil);
+
+    i := 0;
+    SetLength(PostorderArray, NumberOfNodes);
+    Postorder(Root, i, PostorderArray);
+    Result := PostorderArray;
 end;
 
-procedure TAVLTree.Postorder(Node: TNode);
+procedure TAVLTree.Postorder(Node: TNode; var idx: Integer; var nd: TArrayOfDrafts);
 begin
     if Node <> nil then
     begin
-        Postorder(Node.Left);
-        Postorder(Node.Right);
-        Write(Node.Draft.getID(), ' ');
+        Postorder(Node.Left, idx, nd);
+        Postorder(Node.Right, idx, nd);
+
+        nd[idx] := Node.getDraft();
+        Inc(idx);
     end;
 end;
 

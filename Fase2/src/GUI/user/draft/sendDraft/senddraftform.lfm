@@ -6,7 +6,6 @@ object sendDraftsForm: TsendDraftsForm
   Caption = 'Send Draft'
   ClientHeight = 570
   ClientWidth = 1100
-  OnClose = FormClose
   OnCreate = FormCreate
   LCLVersion = '3.8.0.0'
   object sendDraftLabel: TLabel
@@ -80,7 +79,7 @@ object sendDraftsForm: TsendDraftsForm
     TabOrder = 2
   end
   object sendButton: TButton
-    Left = 472
+    Left = 360
     Height = 49
     Top = 480
     Width = 163
@@ -90,5 +89,17 @@ object sendDraftsForm: TsendDraftsForm
     ParentFont = False
     TabOrder = 3
     OnClick = sendButtonClick
+  end
+  object deleteButton: TButton
+    Left = 576
+    Height = 49
+    Top = 480
+    Width = 163
+    Caption = 'Delete'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 4
+    OnClick = deleteButtonClick
   end
 end

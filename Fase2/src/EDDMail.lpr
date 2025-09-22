@@ -10,8 +10,7 @@ uses
   athreads,
   {$ENDIF}
   Interfaces, // this includes the LCL widgetset
-  Forms, datetimectrls, Login, comunidadesMenu, deletecontactform,
-favoriteemailsform, favoritedetailsform, draftform, sendDraftForm;
+  Forms, datetimectrls, Login;
 
 {$R *.res}
 
@@ -20,11 +19,6 @@ begin
   Application.Scaled:=True;
   Application.Initialize;
   Application.CreateForm(TloginForm, loginForm);
-  Application.CreateForm(TdeleteContactsForm, deleteContactsForm);
-  Application.CreateForm(TfavoriteEmailForm, favoriteEmailForm);
-  Application.CreateForm(TfavoriteDetailForm, favoriteDetailForm);
-  Application.CreateForm(TdraftsForm, draftsForm);
-  Application.CreateForm(TsendDraftsForm, sendDraftsForm);
   Application.Run;
 end.
 

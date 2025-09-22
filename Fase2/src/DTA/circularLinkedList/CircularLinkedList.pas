@@ -25,6 +25,7 @@ type
     public
         constructor Create;
         procedure add(user: PUser);
+        procedure remove(user: PUser);
         function includes(email: string): PUser;
         function getFirst(): PUser;
         function getNext(current: PUser): PUser;
@@ -72,6 +73,43 @@ begin
         Self.tail^.next := Self.head;
         Self.size := Self.size + 1;
     end;
+end;
+
+procedure TCircularLinkedList.remove(user: PUser);
+var
+    current: PNode;
+    previous: PNode;
+begin
+    if Self.size = 0 then
+        Exit;  
+    current := Self.head;
+    previous := Self.tail;
+    repeat
+        if current^.user = user then
+        begin
+            if Self.size = 1 then
+            begin
+                Dispose(current);
+                Self.head := nil;
+                Self.tail := nil;
+                Self.size := 0;
+                Exit;
+            end
+            else
+            begin
+                previous^.next := current^.next;
+                if current = Self.head then
+                    Self.head := current^.next;
+                if current = Self.tail then
+                    Self.tail := previous;
+                Dispose(current);
+                Self.size := Self.size - 1;
+                Exit;
+            end;
+        end;
+        previous := current;
+        current := current^.next;
+    until current = Self.head;
 end;
 
 function TCircularLinkedList.getFirst(): PUser;

@@ -37,6 +37,7 @@ type
 		function getFirstContact(): PUser;
 		function getNextContact(current: PUser): PUser;
 		function getPreviousContact(current: PUser): PUser;
+		procedure deleteContact(user: PUser);
 
 		// email list methods (Doubly linked list)
 		procedure addEmailToList(mail: PEmail);
@@ -59,6 +60,9 @@ type
 		// drafts methods (AVL Tree)
 		procedure addDraft(draft: TDraft);
 		procedure removeDraft(draftID: Integer);
+		function preorderDrafts(): TArrayOfDrafts;
+		function inorderDrafts(): TArrayOfDrafts;
+		function postorderDrafts(): TArrayOfDrafts;
 
 		// reports methods
 		procedure generateReports();
@@ -145,6 +149,11 @@ begin
 		Exit;		
 	end;
 	
+end;
+
+procedure TUser.deleteContact(user: PUser);
+begin
+	TCircularLinkedList(Self.ContactList).remove(user);
 end;
 
 function TUser.getFirstContact(): PUser;
@@ -298,6 +307,21 @@ end;
 procedure TUser.removeDraft(draftID: Integer);
 begin
 	Self.Drafts.Delete(draftID);
+end;
+
+function TUser.preorderDrafts(): TArrayOfDrafts;
+begin
+	Result := Self.Drafts.Preorder();
+end;
+
+function TUser.inorderDrafts(): TArrayOfDrafts;
+begin
+	Result := Self.Drafts.Inorder();
+end;
+
+function TUser.postorderDrafts(): TArrayOfDrafts;
+begin
+	Result := Self.Drafts.Postorder();
 end;
 
 procedure TUser.generateReports();

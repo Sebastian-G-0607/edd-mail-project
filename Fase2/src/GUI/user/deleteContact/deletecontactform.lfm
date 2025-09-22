@@ -39,7 +39,7 @@ object deleteContactsForm: TdeleteContactsForm
     ParentFont = False
     TabOrder = 0
   end
-  object addButton: TButton
+  object deleteButton: TButton
     Left = 376
     Height = 65
     Top = 416
@@ -49,5 +49,6 @@ object deleteContactsForm: TdeleteContactsForm
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 1
+    OnClick = deleteButtonClick
   end
 end
