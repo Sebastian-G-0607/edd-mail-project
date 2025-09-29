@@ -536,7 +536,7 @@ begin
     Writeln(dotFile, 'graph AVLTree {');
     Writeln(dotFile, '    label="AVL Tree";');
     Writeln(dotFile, '    labelloc="t";');
-    Writeln(dotFile, '    node [shape=box];');
+    Writeln(dotFile, '    node [shape=box, fillcolor=lightgreen, style=filled];');
     GenDot(Root, dotFile);
     Writeln(dotFile, '}');
 

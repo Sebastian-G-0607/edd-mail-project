@@ -195,7 +195,7 @@
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>
-      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile;Globals;DTA/linkedList;Models/user;DTA/circularLinkedList;Models/email;DTA/doublyLinkedList;GUI/user/inbox/details;DTA/stack;DTA/queue;DTA/sparseMatrix;GUI/login/createAccount;DTA/listOflists;GUI/root/comunidades;GUI/user/deleteContact;GUI/user/favorites;GUI/user/favorites/details;GUI/user/draft;GUI/user/draft/sendDraft;DTA/AVLTree"/>
+      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile;Globals;DTA/linkedList;Models/user;DTA/circularLinkedList;Models/email;DTA/doublyLinkedList;GUI/user/inbox/details;DTA/stack;DTA/queue;DTA/sparseMatrix;GUI/login/createAccount;DTA/listOflists;GUI/root/comunidades;GUI/user/deleteContact;GUI/user/favorites;GUI/user/favorites/details;GUI/user/draft;GUI/user/draft/sendDraft;DTA/AVLTree;DTA/BTree"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Linking>

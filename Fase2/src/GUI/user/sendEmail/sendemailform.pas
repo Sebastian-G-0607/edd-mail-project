@@ -146,7 +146,6 @@ begin
       subjectTextBox.Text := '';
       messageMemo.Text := '';
     end;
-    enteredUser^.printEmails();
   end
   else
   begin

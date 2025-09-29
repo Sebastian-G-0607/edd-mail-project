@@ -101,7 +101,6 @@ begin
             current := current^.next;
             idx := idx + 1;
         end;
-        WriteLn('Printing the size of the trash array: ', Length(emails));
         Result := emails;
         Exit;
     end;

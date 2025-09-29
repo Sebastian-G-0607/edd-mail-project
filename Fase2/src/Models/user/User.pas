@@ -5,7 +5,7 @@ unit User;
 interface
 
 uses
-	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Email, AVLTree, Draft;
+	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Email, AVLTree, BTree, Draft;
 
 type
     PUser = ^TUser;
@@ -22,6 +22,7 @@ type
 		Trash: Pointer; // cast it: TStack(Trash).push()
 		Outbox: Pointer; // cast it: TQueue(Outbox).enqueue(@SomeEmail);
 		Drafts: TAVLTree; // AVL tree to store drafts
+		Favorites: TBTree; // B-Tree to store favorite emails
 
 	public
 		// user constructor
@@ -32,6 +33,7 @@ type
 		// utilities
 		function isContact(mail: String): Boolean;
 		function sendEmail(mail: PEmail; recipient: PUser): Boolean;
+		function sendEmailToANonContact(mail: PEmail; recipient: PUser): Boolean;
 
 		// contact list methods (Circular linked list)
 		function getFirstContact(): PUser;
@@ -63,6 +65,13 @@ type
 		function preorderDrafts(): TArrayOfDrafts;
 		function inorderDrafts(): TArrayOfDrafts;
 		function postorderDrafts(): TArrayOfDrafts;
+
+		// favorites methods (B-Tree)
+		procedure addToFavorites(mail: PEmail);
+		procedure removeFromFavorites(mailID: Integer);
+		function searchInFavorites(mailID: Integer): Boolean;
+		procedure printFavorites();
+		function getFavoritesList(): TArrayOfEmails;
 
 		// reports methods
 		procedure generateReports();
@@ -103,6 +112,7 @@ begin
 	Self.Trash := TStack.Create; // Initialize the trash stack
 	Self.Outbox := TQueue.Create; // Initialize the outbox queue
 	Self.Drafts := TAVLTree.Create; // Initialize the drafts AVL tree
+	Self.Favorites := TBTree.Create(5); // Initialize the favorites B-Tree with order 5
 end;
 
 constructor TUser.Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
@@ -119,6 +129,7 @@ begin
 	Self.Trash := TStack.Create; // Initialize the trash stack
 	Self.Outbox := TQueue.Create; // Initialize the outbox queue
 	Self.Drafts := TAVLTree.Create; // Initialize the drafts AVL tree
+	Self.Favorites := TBTree.Create(5); // Initialize the favorites B-Tree with order 5
 end;
 
 procedure TUser.addContact(user: PUser);
@@ -202,6 +213,21 @@ begin
 	end;
 	MessageDlg('Recipient is not in your contact list', mtWarning, [mbOK], 0);
 end;
+
+function TUser.sendEmailToANonContact(mail: PEmail; recipient: PUser): Boolean;
+begin
+	Result := False;
+	//check if any of the pointers are nil:
+	if (mail = nil) or (recipient = nil) then Exit;
+	
+	//check if subject or body are empty
+	if (mail^.getSubject() = '') or (mail^.getBody() = '') then Exit;
+
+	//add email to the recipient's email list
+	recipient^.addEmailToList(mail);
+	Result := True;
+end;
+
 
 function TUser.getEmailList(): PEmailArray;
 begin
@@ -324,6 +350,32 @@ begin
 	Result := Self.Drafts.Postorder();
 end;
 
+procedure TUser.addToFavorites(mail: PEmail);
+begin
+	if mail <> nil then
+		Self.Favorites.Insert(mail);
+end;
+
+procedure TUser.removeFromFavorites(mailID: Integer);
+begin
+	Self.Favorites.Remove(mailID);
+end;
+
+procedure TUser.printFavorites();
+begin
+	Self.Favorites.Traverse();
+end;
+
+function TUser.getFavoritesList(): TArrayOfEmails;
+begin
+	Result := Self.Favorites.TraverseToArray();
+end;
+
+function TUser.searchInFavorites(mailID: Integer): Boolean;
+begin
+	Result := Self.Favorites.Search(mailID);
+end;
+
 procedure TUser.generateReports();
 begin
 	TDoublyLinkedList(Self.EmailList).graph(Self.Username);
@@ -331,7 +383,9 @@ begin
 	TStack(Self.Trash).graph(Self.Username);
 	TQueue(Self.Outbox).graph(Self.Username);
 	Self.Drafts.GenDot(Self.Username);
-	Self.Drafts.Preorder();
+	Self.Favorites.GenDot(Self.Username);
+	Self.Favorites.Traverse();
+	WriteLn('ID Counter: ', GetIDCounter());
 end;
 
 procedure TUser.printEmails;

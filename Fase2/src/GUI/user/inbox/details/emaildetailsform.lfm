@@ -52,7 +52,7 @@ object emailDetails: TemailDetails
     TabOrder = 1
     OnClick = deleteButtonClick
   end
-  object Button1: TButton
+  object favoriteButton: TButton
     Left = 248
     Height = 42
     Top = 496
@@ -62,6 +62,6 @@ object emailDetails: TemailDetails
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 2
-    OnClick = Button1Click
+    OnClick = favoriteButtonClick
   end
 end

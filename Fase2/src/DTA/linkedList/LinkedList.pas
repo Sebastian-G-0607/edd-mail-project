@@ -138,7 +138,6 @@ var
     actual: PNode;
 begin
     actual := Self.head;
-    WriteLn('Printing info');
     while actual <> nil do
     begin
         // Print user information

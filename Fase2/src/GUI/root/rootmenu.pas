@@ -5,7 +5,7 @@ unit rootMenu;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, fpjson, jsonparser, Globals, User; 
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, fpjson, jsonparser, Globals, User, Email; 
 
 type
 
@@ -16,6 +16,7 @@ type
     relationsButton: TButton;
     communitiesButton: TButton;
     uploadButton: TButton;
+    uploadEmailsButton: TButton;
     usersReportButton: TButton;
     rootLabel: TLabel;
     procedure communitiesButtonClick(Sender: TObject);
@@ -25,6 +26,7 @@ type
     procedure rootLabelClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure uploadButtonClick(Sender: TObject);
+    procedure uploadEmailsButtonClick(Sender: TObject);
     procedure usersReportButtonClick(Sender: TObject);
   private
 
@@ -135,6 +137,121 @@ begin
           MessageDlg('Warning', 'Some users were not added due to errors in their data (e.g., duplicate IDs or emails, invalid IDs). Please check the JSON file and try again.', mtWarning, [mbOK], 0)
         else
           MessageDlg('Success', 'All users were added successfully.', mtInformation, [mbOK], 0);
+      end;
+    end;
+  finally
+    OpenDialog.Free;
+  end;
+end;
+
+procedure TrootForm.uploadEmailsButtonClick(Sender: TObject);
+var
+  OpenDialog: TOpenDialog;
+  JSONString: TStringList;
+  Data: String;
+  JSON: TJSONData;
+  CorreosArray: TJSONArray;
+  UsuarioObj: TJSONObject;
+  i: Integer;
+  //pointer to create user
+  USender: PUser;
+  recipient: PUser;
+  errors: Boolean;
+  newEmail: PEmail;
+begin
+  errors := False;
+  OpenDialog := TOpenDialog.Create(nil);
+  try
+    OpenDialog.Filter := 'JSON files|*.json';
+    if OpenDialog.Execute then
+    begin
+      // verify extension
+      if ExtractFileExt(OpenDialog.FileName) <> '.json' then
+      begin
+        MessageDlg('Error', 'Please select a .json file.', mtError, [mbOK], 0);
+        Exit;
+      end;
+
+      // read file
+      JSONString := TStringList.Create;
+      try
+        JSONString.LoadFromFile(OpenDialog.FileName);
+        Data := JSONString.Text;
+        try
+          JSON := GetJSON(Data);
+        except
+          on E: Exception do
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
+            Exit;
+          end;
+        end;
+
+        // Verify that "correos" exists
+        if not (JSON.FindPath('correos') is TJSONArray) then
+        begin
+          MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+          errors := true;
+          Exit;
+        end;
+
+        CorreosArray := TJSONArray(JSON.FindPath('correos'));
+        for i := 0 to CorreosArray.Count - 1 do
+        begin
+          if not (CorreosArray.Items[i] is TJSONObject) then
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
+            Exit;
+          end;
+          UsuarioObj := TJSONObject(CorreosArray.Items[i]);
+          // Verifica que existan todas las propiedades requeridas
+          if not (UsuarioObj.Find('id') <> nil) or
+              not (UsuarioObj.Find('remitente') <> nil) or
+              not (UsuarioObj.Find('destinatario') <> nil) or
+              not (UsuarioObj.Find('estado') <> nil) or
+              not (UsuarioObj.Find('asunto') <> nil) or
+              not (UsuarioObj.Find('mensaje') <> nil) then
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
+            Continue;
+          end;
+          if StrToInt(UsuarioObj.Find('id').Value) <= GetIDCounter() then
+          begin
+            errors := True;
+            Continue;
+          end;
+          //create user
+          USender := usersList^.includes(UsuarioObj.Find('remitente').Value);
+          recipient := usersList^.includes(UsuarioObj.Find('destinatario').Value);
+
+          if (USender = nil) or (recipient = nil) then
+          begin
+            errors := True;
+            Continue;
+          end;
+
+          //create email
+          New(newEmail);
+          newEmail^ := TEmail.Create(UsuarioObj.Find('remitente').Value, UsuarioObj.Find('destinatario').Value, UsuarioObj.Find('asunto').Value, UsuarioObj.Find('mensaje').Value, Now);
+
+          // set the new static IDCounter to avoid duplicates
+          setIDCounter(StrToInt(UsuarioObj.Find('id').Value));
+
+          //send email
+          if not USender^.sendEmailToANonContact(newEmail, recipient) then
+            errors := True;
+        end;
+
+      finally
+        JSONString.Free;
+        JSON.Free;
+        if errors then
+          MessageDlg('Warning', 'Some emails could not be sent due to errors in their data (e.g., IDs already in use, invalid sender or recipient, etc). Please check the JSON file and try again.', mtWarning, [mbOK], 0)
+        else
+          MessageDlg('Success', 'All emails were sent successfully.', mtInformation, [mbOK], 0);
       end;
     end;
   finally

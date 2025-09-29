@@ -37,7 +37,7 @@ object favoriteEmailForm: TfavoriteEmailForm
       3
       0
       0
-      'State'
+      'ID'
       1
       0
       'Subject'

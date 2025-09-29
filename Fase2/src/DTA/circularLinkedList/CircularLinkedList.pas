@@ -189,7 +189,6 @@ var
     current: PNode;
 begin
     current := Self.head;
-    WriteLn('Printing contacts:');
     if current = nil then
     begin
         WriteLn('No contacts found.');

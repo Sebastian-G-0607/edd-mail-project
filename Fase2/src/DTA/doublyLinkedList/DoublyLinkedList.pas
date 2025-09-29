@@ -124,7 +124,6 @@ var
     current: PNode;
 begin
     current := Self.head;
-    WriteLn('Printing received emails');
     while current <> nil do
     begin
         // Print email details

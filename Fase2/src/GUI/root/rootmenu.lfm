@@ -11,7 +11,7 @@ object rootForm: TrootForm
   object rootLabel: TLabel
     Left = 504
     Height = 59
-    Top = 24
+    Top = 16
     Width = 95
     Caption = 'Root'
     Font.Height = -43
@@ -21,10 +21,10 @@ object rootForm: TrootForm
   end
   object uploadButton: TButton
     Left = 368
-    Height = 73
-    Top = 96
+    Height = 57
+    Top = 88
     Width = 368
-    Caption = 'Load File'
+    Caption = 'Load Users'
     Font.Height = -32
     Font.Name = 'Sans'
     ParentFont = False
@@ -33,8 +33,8 @@ object rootForm: TrootForm
   end
   object usersReportButton: TButton
     Left = 368
-    Height = 72
-    Top = 192
+    Height = 56
+    Top = 248
     Width = 368
     Caption = 'Users Report'
     Font.Height = -32
@@ -45,8 +45,8 @@ object rootForm: TrootForm
   end
   object relationsButton: TButton
     Left = 368
-    Height = 65
-    Top = 280
+    Height = 57
+    Top = 320
     Width = 368
     Caption = 'Relations Report'
     Font.Height = -32
@@ -57,8 +57,8 @@ object rootForm: TrootForm
   end
   object communitiesButton: TButton
     Left = 368
-    Height = 65
-    Top = 368
+    Height = 56
+    Top = 400
     Width = 368
     Caption = 'Manage communities'
     Font.Height = -32
@@ -69,8 +69,8 @@ object rootForm: TrootForm
   end
   object communitiesMessagesButton: TButton
     Left = 368
-    Height = 65
-    Top = 456
+    Height = 57
+    Top = 472
     Width = 368
     Caption = 'View community messages'
     Font.Height = -28
@@ -78,5 +78,17 @@ object rootForm: TrootForm
     ParentFont = False
     TabOrder = 4
     OnClick = communitiesMessagesButtonClick
+  end
+  object uploadEmailsButton: TButton
+    Left = 368
+    Height = 57
+    Top = 168
+    Width = 368
+    Caption = 'Load Emails'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 5
+    OnClick = uploadEmailsButtonClick
   end
 end

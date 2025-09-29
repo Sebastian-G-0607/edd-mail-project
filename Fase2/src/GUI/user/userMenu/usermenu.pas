@@ -75,6 +75,7 @@ procedure TuserMenuForm.favoritesButtonClick(Sender: TObject);
 begin
   if not Assigned(favoriteEmailForm) then
     favoriteEmailForm := TfavoriteEmailForm.Create(Self);
+  favoriteEmailForm.listFavoriteEmails;
   favoriteEmailForm.Show;
   Self.Hide;
 end;

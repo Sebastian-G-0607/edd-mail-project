@@ -12,10 +12,10 @@ type
   { TemailDetails }
 
   TemailDetails = class(TForm)
-    Button1: TButton;
+    favoriteButton: TButton;
     deleteButton: TButton;
     StringGrid1: TStringGrid;
-    procedure Button1Click(Sender: TObject);
+    procedure favoriteButtonClick(Sender: TObject);
     procedure deleteButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -62,9 +62,15 @@ begin
   Self.Close;
 end;
 
-procedure TemailDetails.Button1Click(Sender: TObject);
+procedure TemailDetails.favoriteButtonClick(Sender: TObject);
 begin
-
+  if not currentUser^.searchInFavorites(SelectedEmail^.getIntegerID()) then
+  begin
+    currentUser^.addToFavorites(SelectedEmail);
+    MessageDlg('Email added to favorites', mtInformation, [mbOK], 0);
+    Exit;
+  end;
+  MessageDlg('Email is already in favorites', mtInformation, [mbOK], 0);
 end;
 
 procedure TemailDetails.setEmailDetails(email: PEmail);

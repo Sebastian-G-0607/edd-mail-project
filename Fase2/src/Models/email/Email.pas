@@ -4,13 +4,16 @@ unit Email;
 
 interface
 
+
 uses
     SysUtils;
 
 type
-
     PEmail = ^TEmail;
+
+    TArrayOfEmails = array of PEmail;
     PEmailArray = array of PEmail;
+
     TEmail = class
     private
         ID: string;
@@ -26,8 +29,13 @@ type
         constructor Create(Sender_, Recipient_, Subject_, Body_: String);
         //constructor for scheduled emails
         constructor Create(Sender_, Recipient_, Subject_, Body_: String; Date_: TDateTime);
+
+        // get formatted email
+        function toString(): String;
+
         //getters and setters
         function getID(): string;
+        function getIntegerID(): Integer;
         function getSender(): string;
         function getRecipient(): string;
         function getState(): String;
@@ -44,10 +52,23 @@ type
         procedure setBody(Body_: String);
     end;
 
+function GetIDCounter(): Integer;
+procedure setIDCounter(value: Integer);
+
 implementation
 
 var
     IDCounter: Integer = 0;
+
+function GetIDCounter(): Integer;
+begin
+    Result := IDCounter;
+end;
+
+procedure setIDCounter(value: Integer);
+begin
+    IDCounter := value;
+end;
 
 constructor TEmail.Create(Sender_, Recipient_, Subject_, Body_: String; Date_: TDateTime);
 begin
@@ -75,9 +96,25 @@ begin
     Self.ID := IntToStr(IDCounter);
 end;
 
+function TEmail.toString(): String;
+begin
+    Result := 'ID: ' + Self.ID + '\n' +
+              'From: ' + Self.Sender + '\n' +
+              'State: ' + Self.getState() + '\n' +
+              'Subject: ' + Self.Subject + '\n' +
+              'Date: ' + DateTimeToStr(Self.Date) + '\n' +
+              'Body: ' + Self.Body + '\n';
+end;
+
+
 function TEmail.getID(): string;
 begin
     Result := Self.ID;
+end;
+
+function TEmail.getIntegerID(): Integer;
+begin
+    Result := StrToInt(Self.ID);
 end;
 
 function TEmail.getSender(): string;

@@ -1,11 +1,12 @@
 object favoriteDetailForm: TfavoriteDetailForm
-  Left = 540
+  Left = 434
   Height = 570
-  Top = 300
+  Top = 313
   Width = 1100
-  Caption = 'Email Details'
+  Caption = 'Favorite Email Details'
   ClientHeight = 570
   ClientWidth = 1100
+  OnCreate = FormCreate
   LCLVersion = '3.8.0.0'
   object StringGrid1: TStringGrid
     Left = 48
