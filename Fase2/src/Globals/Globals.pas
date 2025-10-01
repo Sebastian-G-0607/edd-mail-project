@@ -5,14 +5,13 @@ unit Globals;
 interface
 
 uses
-    LinkedList, User, SparseMatrix, ListaDeListas;
+    LinkedList, User, SparseMatrix, ListaDeListas, BST_Comunidades;
 
 var
     usersList: PLinkedList;
     currentUser: PUser;
     relationsMatrix: PSparseMatrix;
-    listaComunidades: PListaDeListas;
-
+    BSTComunidades: TBSTree;
 implementation
 
 initialization
@@ -21,8 +20,7 @@ initialization
     New(currentUser);
     New(relationsMatrix);
     relationsMatrix^ := TSparseMatrix.Create;
-    New(listaComunidades);
-    listaComunidades^ := TListaDeListas.Create;
+    BSTComunidades := TBSTree.Create;
 
 finalization
     usersList^.Free;
@@ -30,7 +28,6 @@ finalization
     Dispose(currentUser);
     relationsMatrix^.Free;
     Dispose(relationsMatrix);
-    listaComunidades^.Free;
-    Dispose(listaComunidades);
+    BSTComunidades.Free;
 end.
 

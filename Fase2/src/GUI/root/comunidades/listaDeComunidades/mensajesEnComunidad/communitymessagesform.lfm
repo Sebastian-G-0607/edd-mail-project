@@ -1,0 +1,49 @@
+object communityMessagesForm: TcommunityMessagesForm
+  Left = 529
+  Height = 570
+  Top = 328
+  Width = 1100
+  Caption = 'Messages'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object listOfMessagesLabel: TLabel
+    Left = 376
+    Height = 59
+    Top = 40
+    Width = 335
+    Caption = 'List of messages'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object messagesGrid: TStringGrid
+    Left = 64
+    Height = 372
+    Top = 136
+    Width = 976
+    AutoFillColumns = True
+    ColCount = 3
+    FixedCols = 0
+    RowCount = 1
+    TabOrder = 0
+    ColWidths = (
+      325
+      325
+      324
+    )
+    Cells = (
+      3
+      0
+      0
+      'Author'
+      1
+      0
+      'Message'
+      2
+      0
+      'Date'
+    )
+  end
+end

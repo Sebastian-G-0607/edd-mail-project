@@ -186,6 +186,30 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="sendDraftForm"/>
       </Unit>
+      <Unit>
+        <Filename Value="GUI/user/postMessage/postmessagemenu.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="postMessageForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="postMessageMenu"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/root/comunidades/listaDeComunidades/communitieslistform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="communitiesForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="communitiesListForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/root/comunidades/listaDeComunidades/mensajesEnComunidad/communitymessagesform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="communityMessagesForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="communityMessagesForm"/>
+      </Unit>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
@@ -195,7 +219,7 @@
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>
-      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile;Globals;DTA/linkedList;Models/user;DTA/circularLinkedList;Models/email;DTA/doublyLinkedList;GUI/user/inbox/details;DTA/stack;DTA/queue;DTA/sparseMatrix;GUI/login/createAccount;DTA/listOflists;GUI/root/comunidades;GUI/user/deleteContact;GUI/user/favorites;GUI/user/favorites/details;GUI/user/draft;GUI/user/draft/sendDraft;DTA/AVLTree;DTA/BTree"/>
+      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile;Globals;DTA/linkedList;Models/user;DTA/circularLinkedList;Models/email;DTA/doublyLinkedList;GUI/user/inbox/details;DTA/stack;DTA/queue;DTA/sparseMatrix;GUI/login/createAccount;DTA/listOflists;GUI/root/comunidades;GUI/user/deleteContact;GUI/user/favorites;GUI/user/favorites/details;GUI/user/draft;GUI/user/draft/sendDraft;DTA/AVLTree;DTA/BTree;DTA/BSTree;GUI/user/postMessage;GUI/root/comunidades/listaDeComunidades;GUI/root/comunidades/listaDeComunidades/mensajesEnComunidad"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Linking>

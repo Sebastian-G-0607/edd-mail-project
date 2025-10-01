@@ -39,7 +39,7 @@ var
 
 implementation
 
-uses Login, comunidadesMenu;
+uses Login, comunidadesMenu, communitiesListForm;
 
 {$R *.lfm}
 
@@ -283,7 +283,11 @@ end;
 
 procedure TrootForm.communitiesMessagesButtonClick(Sender: TObject);
 begin
-
+  if not Assigned(communitiesForm) then
+    communitiesForm := TcommunitiesForm.Create(Self);
+  communitiesForm.updateCommunitiesGrid;
+  communitiesForm.Show;
+  Self.Hide;
 end;
 
 procedure TrootForm.relationsButtonClick(Sender: TObject);

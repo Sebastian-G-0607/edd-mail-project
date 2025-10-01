@@ -1,0 +1,41 @@
+object communitiesForm: TcommunitiesForm
+  Left = 442
+  Height = 570
+  Top = 265
+  Width = 1100
+  Caption = 'Communities'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object communitiesLabel: TLabel
+    Left = 240
+    Height = 59
+    Top = 40
+    Width = 614
+    Caption = 'See messages in Communities'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object communitiesGrid: TStringGrid
+    Left = 64
+    Height = 372
+    Top = 128
+    Width = 976
+    AutoFillColumns = True
+    ColCount = 1
+    FixedCols = 0
+    RowCount = 1
+    TabOrder = 0
+    ColWidths = (
+      974
+    )
+    Cells = (
+      1
+      0
+      0
+      'Community'
+    )
+  end
+end
