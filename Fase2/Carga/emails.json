@@ -1,0 +1,20 @@
+{
+    "correos": [
+        {
+            "id": "1",
+            "remitente": "lgarcia@edd.com",
+            "destinatario": "mitzep@edd.com",
+            "estado": "enviado",
+            "asunto": "Hola",
+            "mensaje": "Este es un mensaje de prueba"
+        },
+        {
+            "id": "2",
+            "remitente": "lgarcia@edd.com",
+            "destinatario": "mitzep@edd.com",
+            "estado": "enviado",
+            "asunto": "Hola de nuevo",
+            "mensaje": "Este es otro mensaje de prueba"
+        }
+    ]
+}

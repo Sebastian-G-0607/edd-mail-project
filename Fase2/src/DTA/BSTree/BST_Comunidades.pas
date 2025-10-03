@@ -69,7 +69,7 @@ type
     procedure ToArray(var node: TBSTNode; var arr: TArrayOfBSTNodes; var index: Integer);
     procedure PrintPreOrder();
     procedure PrintPreOrder(node: TBSTNode);
-    procedure GenDot(username: String); overload;
+    procedure GenDot(); overload;
     procedure GenDot(var Node: TBSTNode; var dotStr: TextFile); overload;
   end;
 
@@ -274,7 +274,7 @@ begin
   PrintPreOrder(node.Right);
 end;
 
-procedure TBSTree.GenDot(username: String);
+procedure TBSTree.GenDot();
 var
     dotFile: TextFile;
     filePath: String;
@@ -286,7 +286,7 @@ var
     nodeInfo: String;
 
 begin
-    basePath := ExtractFilePath(Application.ExeName) + '../' + username + '-Reportes/';    // Ensure the directory exists
+    basePath := ExtractFilePath(Application.ExeName) + '../' + 'Root-Reportes/';    // Ensure the directory exists
     WriteLn('Base path: ', basePath);
 
     if not ForceDirectories(basePath) then

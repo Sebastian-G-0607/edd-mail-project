@@ -29,6 +29,8 @@ type
         constructor Create(Sender_, Recipient_, Subject_, Body_: String);
         //constructor for scheduled emails
         constructor Create(Sender_, Recipient_, Subject_, Body_: String; Date_: TDateTime);
+        //constructor for json emails
+        constructor Create(Sender_, Recipient_, Subject_, Body_: String; State_: Boolean; Date_: TDateTime);
 
         // get formatted email
         function toString(): String;
@@ -79,6 +81,19 @@ begin
     Self.Body := Body_;
     Self.Date := Date_;
     Self.State := False;
+    Inc(IDCounter);
+    Self.ID := IntToStr(IDCounter);
+end;
+
+constructor TEmail.Create(Sender_, Recipient_, Subject_, Body_: String; State_: Boolean; Date_: TDateTime);
+begin
+    Self.Sender := Sender_;
+    Self.Recipient := Recipient_;
+    Self.Subject := Subject_;
+    Self.Body := Body_;
+    Self.State := State_;
+    Self.Date := Date_;
+    Self.Scheduled := False;
     Inc(IDCounter);
     Self.ID := IntToStr(IDCounter);
 end;

@@ -156,6 +156,7 @@ var
   //pointer to create user
   USender: PUser;
   recipient: PUser;
+  emailState: Boolean;
   errors: Boolean;
   newEmail: PEmail;
 begin
@@ -223,7 +224,7 @@ begin
             errors := True;
             Continue;
           end;
-          //create user
+          //search users
           USender := usersList^.includes(UsuarioObj.Find('remitente').Value);
           recipient := usersList^.includes(UsuarioObj.Find('destinatario').Value);
 
@@ -235,7 +236,24 @@ begin
 
           //create email
           New(newEmail);
-          newEmail^ := TEmail.Create(UsuarioObj.Find('remitente').Value, UsuarioObj.Find('destinatario').Value, UsuarioObj.Find('asunto').Value, UsuarioObj.Find('mensaje').Value, Now);
+
+          if UsuarioObj.Find('estado').Value = 'LEÍDO' then
+            emailState := True
+          else if UsuarioObj.Find('estado').Value = 'NL' then
+            emailState := False
+          else
+          begin
+            errors := True;
+            Dispose(newEmail);
+            Continue;
+          end;
+
+          newEmail^ := TEmail.Create(UsuarioObj.Find('remitente').Value, 
+                                      UsuarioObj.Find('destinatario').Value,
+                                      UsuarioObj.Find('asunto').Value,
+                                      UsuarioObj.Find('mensaje').Value,
+                                      emailState,
+                                      Now);
 
           // set the new static IDCounter to avoid duplicates
           setIDCounter(StrToInt(UsuarioObj.Find('id').Value));

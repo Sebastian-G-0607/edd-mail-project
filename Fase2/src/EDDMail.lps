@@ -374,6 +374,7 @@
       </Unit>
       <Unit>
         <Filename Value="Models/email/Email.pas"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="41"/>
         <CursorPos X="24" Y="20"/>
         <UsageCount Value="91"/>
@@ -482,7 +483,6 @@
       </Unit>
       <Unit>
         <Filename Value="DTA/BSTree/BST_Comunidades.pas"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="31"/>
         <TopLine Value="38"/>
         <CursorPos X="21" Y="63"/>
