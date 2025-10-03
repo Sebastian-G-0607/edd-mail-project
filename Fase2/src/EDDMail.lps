@@ -172,7 +172,7 @@
         <EditorIndex Value="7"/>
         <TopLine Value="46"/>
         <CursorPos Y="58"/>
-        <UsageCount Value="173"/>
+        <UsageCount Value="174"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -186,7 +186,7 @@
         <EditorIndex Value="22"/>
         <TopLine Value="32"/>
         <CursorPos X="18" Y="67"/>
-        <UsageCount Value="117"/>
+        <UsageCount Value="118"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -198,7 +198,7 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="comunidadesMenu"/>
         <EditorIndex Value="27"/>
-        <UsageCount Value="108"/>
+        <UsageCount Value="109"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -211,7 +211,7 @@
         <EditorIndex Value="3"/>
         <TopLine Value="40"/>
         <CursorPos X="4" Y="58"/>
-        <UsageCount Value="106"/>
+        <UsageCount Value="107"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -224,7 +224,7 @@
         <EditorIndex Value="4"/>
         <TopLine Value="61"/>
         <CursorPos X="58" Y="85"/>
-        <UsageCount Value="106"/>
+        <UsageCount Value="107"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -237,7 +237,7 @@
         <EditorIndex Value="6"/>
         <TopLine Value="43"/>
         <CursorPos X="66" Y="56"/>
-        <UsageCount Value="106"/>
+        <UsageCount Value="107"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -250,7 +250,7 @@
         <EditorIndex Value="9"/>
         <TopLine Value="121"/>
         <CursorPos X="37" Y="150"/>
-        <UsageCount Value="84"/>
+        <UsageCount Value="85"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -264,7 +264,7 @@
         <EditorIndex Value="10"/>
         <TopLine Value="94"/>
         <CursorPos X="22" Y="111"/>
-        <UsageCount Value="84"/>
+        <UsageCount Value="85"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -278,7 +278,35 @@
         <EditorIndex Value="28"/>
         <TopLine Value="33"/>
         <CursorPos X="22" Y="51"/>
+        <UsageCount Value="25"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/root/comunidades/listaDeComunidades/communitieslistform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="communitiesForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="communitiesListForm"/>
+        <EditorIndex Value="29"/>
+        <TopLine Value="55"/>
+        <CursorPos X="42" Y="81"/>
         <UsageCount Value="24"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/root/comunidades/listaDeComunidades/mensajesEnComunidad/communitymessagesform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="communityMessagesForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="communityMessagesForm"/>
+        <EditorIndex Value="30"/>
+        <TopLine Value="41"/>
+        <CursorPos X="64" Y="68"/>
+        <UsageCount Value="23"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -326,7 +354,7 @@
         <EditorIndex Value="42"/>
         <TopLine Value="234"/>
         <CursorPos Y="256"/>
-        <UsageCount Value="97"/>
+        <UsageCount Value="98"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -334,13 +362,13 @@
         <EditorIndex Value="20"/>
         <TopLine Value="904"/>
         <CursorPos Y="922"/>
-        <UsageCount Value="93"/>
+        <UsageCount Value="94"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="GUI/user/userMenu/usermenu.lfm"/>
         <EditorIndex Value="11"/>
-        <UsageCount Value="92"/>
+        <UsageCount Value="93"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="LFM"/>
       </Unit>
@@ -348,7 +376,7 @@
         <Filename Value="Models/email/Email.pas"/>
         <EditorIndex Value="41"/>
         <CursorPos X="24" Y="20"/>
-        <UsageCount Value="90"/>
+        <UsageCount Value="91"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -356,7 +384,7 @@
         <EditorIndex Value="39"/>
         <TopLine Value="199"/>
         <CursorPos Y="206"/>
-        <UsageCount Value="90"/>
+        <UsageCount Value="91"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -364,7 +392,7 @@
         <EditorIndex Value="38"/>
         <TopLine Value="26"/>
         <CursorPos Y="39"/>
-        <UsageCount Value="88"/>
+        <UsageCount Value="89"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -373,7 +401,7 @@
         <EditorIndex Value="40"/>
         <TopLine Value="10316"/>
         <CursorPos Y="10334"/>
-        <UsageCount Value="86"/>
+        <UsageCount Value="87"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -381,7 +409,7 @@
         <EditorIndex Value="15"/>
         <TopLine Value="104"/>
         <CursorPos X="19" Y="115"/>
-        <UsageCount Value="80"/>
+        <UsageCount Value="81"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -389,7 +417,7 @@
         <EditorIndex Value="37"/>
         <TopLine Value="95"/>
         <CursorPos Y="101"/>
-        <UsageCount Value="79"/>
+        <UsageCount Value="80"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -397,7 +425,7 @@
         <EditorIndex Value="25"/>
         <TopLine Value="500"/>
         <CursorPos X="5" Y="510"/>
-        <UsageCount Value="66"/>
+        <UsageCount Value="67"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -416,7 +444,7 @@
         <Filename Value="../../../../../Data-Structures-in-Object-Pascal/bst_list/bst_list.pas"/>
         <UnitName Value="BST_List"/>
         <EditorIndex Value="26"/>
-        <UsageCount Value="53"/>
+        <UsageCount Value="54"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -425,7 +453,7 @@
         <EditorIndex Value="24"/>
         <TopLine Value="225"/>
         <CursorPos X="22" Y="239"/>
-        <UsageCount Value="53"/>
+        <UsageCount Value="54"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -433,7 +461,7 @@
         <EditorIndex Value="35"/>
         <TopLine Value="403"/>
         <CursorPos X="35" Y="423"/>
-        <UsageCount Value="35"/>
+        <UsageCount Value="36"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -441,7 +469,7 @@
         <EditorIndex Value="36"/>
         <TopLine Value="27"/>
         <CursorPos X="26" Y="49"/>
-        <UsageCount Value="35"/>
+        <UsageCount Value="36"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -449,72 +477,20 @@
         <EditorIndex Value="34"/>
         <TopLine Value="505"/>
         <CursorPos Y="522"/>
-        <UsageCount Value="28"/>
+        <UsageCount Value="29"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="DTA/BSTree/BST_Comunidades.pas"/>
-        <EditorIndex Value="31"/>
-        <TopLine Value="169"/>
-        <CursorPos X="49" Y="182"/>
-        <UsageCount Value="13"/>
-        <Loaded Value="True"/>
-      </Unit>
-      <Unit>
-        <Filename Value="GUI/root/comunidades/listaDeComunidades/communitieslistform.pas"/>
-        <IsPartOfProject Value="True"/>
-        <ComponentName Value="communitiesForm"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
-        <UnitName Value="communitiesListForm"/>
         <IsVisibleTab Value="True"/>
-        <EditorIndex Value="29"/>
-        <TopLine Value="55"/>
-        <CursorPos X="42" Y="81"/>
-        <UsageCount Value="23"/>
+        <EditorIndex Value="31"/>
+        <TopLine Value="38"/>
+        <CursorPos X="21" Y="63"/>
+        <UsageCount Value="14"/>
         <Loaded Value="True"/>
-        <LoadedDesigner Value="True"/>
-      </Unit>
-      <Unit>
-        <Filename Value="GUI/root/comunidades/listaDeComunidades/mensajesEnComunidad/communitymessagesform.pas"/>
-        <IsPartOfProject Value="True"/>
-        <ComponentName Value="communityMessagesForm"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
-        <UnitName Value="communityMessagesForm"/>
-        <EditorIndex Value="30"/>
-        <TopLine Value="41"/>
-        <CursorPos X="64" Y="68"/>
-        <UsageCount Value="22"/>
-        <Loaded Value="True"/>
-        <LoadedDesigner Value="True"/>
       </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
-      <Position>
-        <Filename Value="GUI/root/comunidades/comunidadesmenu.pas"/>
-        <Caret Line="61" Column="29" TopLine="37"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/root/comunidades/comunidadesmenu.pas"/>
-        <Caret Line="60" Column="29" TopLine="36"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/root/comunidades/comunidadesmenu.pas"/>
-        <Caret Line="59" Column="29" TopLine="35"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/root/comunidades/comunidadesmenu.pas"/>
-        <Caret Line="58" Column="29" TopLine="34"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/root/comunidades/comunidadesmenu.pas"/>
-        <Caret Line="57" Column="29" TopLine="33"/>
-      </Position>
-      <Position>
-        <Filename Value="GUI/root/comunidades/comunidadesmenu.pas"/>
-        <Caret Line="56" Column="29"/>
-      </Position>
       <Position>
         <Filename Value="GUI/root/comunidades/comunidadesmenu.pas"/>
         <Caret Line="64" Column="3" TopLine="60"/>
@@ -609,6 +585,30 @@
       <Position>
         <Filename Value="GUI/root/rootmenu.pas"/>
         <Caret Line="286" Column="3" TopLine="272"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/BSTree/BST_Comunidades.pas"/>
+        <Caret Line="182" Column="49" TopLine="169"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/BSTree/BST_Comunidades.pas"/>
+        <Caret Line="289" Column="33" TopLine="272"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/BSTree/BST_Comunidades.pas"/>
+        <Caret Line="346" Column="51" TopLine="327"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/BSTree/BST_Comunidades.pas"/>
+        <Caret Line="349" Column="62" TopLine="331"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/BSTree/BST_Comunidades.pas"/>
+        <Caret Line="55" Column="47" TopLine="37"/>
+      </Position>
+      <Position>
+        <Filename Value="DTA/BSTree/BST_Comunidades.pas"/>
+        <Caret Line="56" Column="31" TopLine="38"/>
       </Position>
     </JumpHistory>
     <RunParams>

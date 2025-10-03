@@ -5,7 +5,7 @@ unit BST_Comunidades;
 interface
 
 uses
-  Classes, SysUtils, Process;
+  Classes, SysUtils, Process, Controls, StdCtrls, Forms, Graphics, Dialogs;
 
 type
 
@@ -53,6 +53,7 @@ type
     constructor Create();
     function GetInfo(): String;
     function GetMensajes(): TArrayOfMensajes;
+    property GetNombre: String read Nombre;
   end;
 
   TArrayOfBSTNodes = array of TBSTNode;
@@ -68,6 +69,8 @@ type
     procedure ToArray(var node: TBSTNode; var arr: TArrayOfBSTNodes; var index: Integer);
     procedure PrintPreOrder();
     procedure PrintPreOrder(node: TBSTNode);
+    procedure GenDot(username: String); overload;
+    procedure GenDot(var Node: TBSTNode; var dotStr: TextFile); overload;
   end;
 
 implementation
@@ -266,9 +269,92 @@ end;
 procedure TBSTree.PrintPreOrder(node: TBSTNode);
 begin
   if node = nil then Exit;
-  WriteLn('Comunidad: ', node.GetInfo());
+  WriteLn('Comunidad: ', node.Nombre);
   PrintPreOrder(node.Left);
   PrintPreOrder(node.Right);
+end;
+
+procedure TBSTree.GenDot(username: String);
+var
+    dotFile: TextFile;
+    filePath: String;
+    svgFilePath: String;
+    AProcess: TProcess;
+    nodeStr: String;
+    basePath: String;
+    nodeName: String;
+    nodeInfo: String;
+
+begin
+    basePath := ExtractFilePath(Application.ExeName) + '../' + username + '-Reportes/';    // Ensure the directory exists
+    WriteLn('Base path: ', basePath);
+
+    if not ForceDirectories(basePath) then
+    begin
+        MessageDlg('Error', 'Could not create directory: ' + basePath, mtError, [mbOK], 0);
+        Exit;
+    end;
+
+    filePath := basePath + 'BSTree_communities.dot';
+    svgFilePath := basePath + 'BSTree_communities.svg';
+    AssignFile(dotFile, filePath);
+    Rewrite(dotFile);
+
+    WriteLn('DOT file path: ', filePath);
+    WriteLn('SVG file path: ', svgFilePath);
+    WriteLn('DOT file opened for writing.');
+
+    Writeln(dotFile, 'graph BSTree {');
+    Writeln(dotFile, '    label="BSTree";');
+    Writeln(dotFile, '    labelloc="t";');
+    Writeln(dotFile, '    node [shape=box, fillcolor=lightyellow, style=filled];');
+    GenDot(Root, dotFile);
+    Writeln(dotFile, '}');
+
+    CloseFile(dotFile);
+    WriteLn('DOT file written and closed.');
+
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'dot -Tsvg ' + filePath + ' -o ' + svgFilePath;
+        // Writeln('Executing command: ', AProcess.CommandLine);
+        AProcess.Options := [poWaitOnExit];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
+    end;
+
+    // Open the generated SVG
+    if FileExists(svgFilePath) then
+    begin
+        AProcess := TProcess.Create(nil);
+        try
+            AProcess.CommandLine := 'xdg-open ' + svgFilePath;
+            AProcess.Options := [];
+            AProcess.Execute;
+        finally
+            AProcess.Free;
+        end;
+    end
+    else
+    begin
+        WriteLn('Error: SVG file was not generated: ');
+    end;
+end;
+
+procedure TBSTree.GenDot(var Node: TBSTNode; var dotStr: TextFile);
+begin
+    if Node <> nil then
+    begin
+        WriteLn(dotStr, Format('    %s [label="%s"];', [Node.GetNombre, Node.GetInfo()]));
+        if Node.Left <> nil then
+            WriteLn(dotStr, Format('    %s -- %s;', [Node.GetNombre, Node.Left.GetNombre]));
+        if Node.Right <> nil then
+            WriteLn(dotStr, Format('    %s -- %s;', [Node.GetNombre, Node.Right.GetNombre]));
+
+        GenDot(Node.Left, dotStr);
+        GenDot(Node.Right, dotStr);
+    end;
 end;
 
 constructor TBSTNode.Create();
@@ -282,7 +368,9 @@ end;
 
 function TBSTNode.GetInfo(): String;
 begin
-  Result := Nombre;
+  Result := 'Comunidad: ' + Nombre + '\n' +
+            'Fecha de creación: ' + DateTimeToStr(FechaCreacion) + '\n' +
+            'Mensajes publicados: ' + IntToStr(Mensajes.GetSize) + '\n';
 end;
 
 function TBSTNode.GetMensajes(): TArrayOfMensajes;

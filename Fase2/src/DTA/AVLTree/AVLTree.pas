@@ -55,7 +55,7 @@ type
 
         procedure Levelorder(Node: TNode);
         procedure GenDot(username: String); overload;
-        procedure GenDot(Node: TNode; var dotStr: TextFile); overload;
+        procedure GenDot(var Node: TNode; var dotStr: TextFile); overload;
 
         function Magic(Node: TNode): Integer;
     end;
@@ -571,7 +571,7 @@ begin
     end;
 end;
 
-procedure TAVLTree.GenDot(Node: TNode; var dotStr: TextFile);
+procedure TAVLTree.GenDot(var Node: TNode; var dotStr: TextFile);
 begin
     if Node <> nil then
     begin
