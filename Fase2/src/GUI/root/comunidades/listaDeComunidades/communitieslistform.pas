@@ -67,7 +67,7 @@ begin
   // fill grid with emails
   for i := 0 to High(communitiesList) do
   begin
-    communitiesGrid.Cells[0, row] := communitiesList[i].GetInfo();
+    communitiesGrid.Cells[0, row] := communitiesList[i].GetNombre;
     Inc(row);
   end;
 end;

@@ -61,6 +61,13 @@ var
 begin
   email := emailTextBox.Text;
   user := usersList^.includes(email);
+
+  if currentUser^.isContact(email) = False then
+  begin
+    ShowMessage('The user is not in your contacts.');
+    Exit;
+  end;
+
   if user <> nil then
   begin
     currentUser^.deleteContact(user);

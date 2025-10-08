@@ -260,7 +260,10 @@ begin
 
           //send email
           if not USender^.sendEmailToANonContact(newEmail, recipient) then
+          begin
             errors := True;
+            Continue;
+          end;
         end;
 
       finally

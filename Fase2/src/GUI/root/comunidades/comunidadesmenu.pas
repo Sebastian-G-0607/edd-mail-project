@@ -79,7 +79,7 @@ end;
 
 procedure TcomunidadesForm.reporteButtonClick(Sender: TObject);
 begin
-  BSTComunidades.GenDot(currentUser^.getUsername());
+  BSTComunidades.GenDot();
 end;
 
 end.
