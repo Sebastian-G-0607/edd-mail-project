@@ -71,7 +71,8 @@ begin
     if currentUser^.sendEmail(enteredEmail, enteredUser) then
     begin
       MessageDlg('Email sent successfully', mtInformation, [mbOK], 0);
-      relationsMatrix^.insert(currentUser^.getUsername(), enteredUser^.getUsername());
+      EmailsBlockchain.AgregarBloque(enteredEmail);
+      // relationsMatrix^.insert(currentUser^.getUsername(), enteredUser^.getUsername());
       //clear inputs
       receiverTextBox.Text := '';
       subjectTextBox.Text := '';

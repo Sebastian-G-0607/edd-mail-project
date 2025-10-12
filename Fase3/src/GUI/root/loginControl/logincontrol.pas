@@ -12,12 +12,14 @@ type
   { TLoginControlForm }
 
   TLoginControlForm = class(TForm)
+    reportButton: TButton;
     loginGrid: TStringGrid;
     exportJSONButton: TButton;
     loginLabel: TLabel;
     procedure exportJSONButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure reportButtonClick(Sender: TObject);
     procedure updateGrid();
   private
 
@@ -54,6 +56,12 @@ begin
   CloseAction := caHide;
   if Assigned(rootForm) then
     rootForm.Show;
+end;
+
+procedure TLoginControlForm.reportButtonClick(Sender: TObject);
+begin
+  loginTrack.GenDot();
+  ShowMessage('Reporte generado en la carpeta Root-Reportes');
 end;
 
 procedure TLoginControlForm.updateGrid();

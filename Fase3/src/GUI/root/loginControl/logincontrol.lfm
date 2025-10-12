@@ -58,4 +58,16 @@ object LoginControlForm: TLoginControlForm
       'Logout Timestamp'
     )
   end
+  object reportButton: TButton
+    Left = 64
+    Height = 49
+    Top = 96
+    Width = 200
+    Caption = 'Report'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+    OnClick = reportButtonClick
+  end
 end

@@ -1,0 +1,22 @@
+{
+    "Usuarios": [
+        {
+            "Usuario": "lgarcia",
+            "Contactos": [
+                "mitzep",
+                "gkroah-hartman",
+                "mshuttleworth",
+                "smejia"
+            ]
+        },
+        {
+            "Usuario": "mitzep",
+            "Contactos": [
+                "ksandler",
+                "ltorvalds",
+                "rstallman",
+                "alovelace"
+            ]
+        }
+    ]
+}

@@ -14,20 +14,22 @@ type
   TrootForm = class(TForm)
     communitiesMessagesButton: TButton;
     loginControlButton: TButton;
-    relationsButton: TButton;
+    blockchainButton: TButton;
     communitiesButton: TButton;
     uploadButton: TButton;
     uploadEmailsButton: TButton;
+    uploadContactsButton: TButton;
     usersReportButton: TButton;
     rootLabel: TLabel;
     procedure communitiesButtonClick(Sender: TObject);
     procedure communitiesMessagesButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure loginControlButtonClick(Sender: TObject);
-    procedure relationsButtonClick(Sender: TObject);
+    procedure blockchainButtonClick(Sender: TObject);
     procedure rootLabelClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure uploadButtonClick(Sender: TObject);
+    procedure uploadContactsButtonClick(Sender: TObject);
     procedure uploadEmailsButtonClick(Sender: TObject);
     procedure usersReportButtonClick(Sender: TObject);
   private
@@ -137,6 +139,129 @@ begin
         JSON.Free;
         if errors then
           MessageDlg('Warning', 'Some users were not added due to errors in their data (e.g., duplicate IDs or emails, invalid IDs). Please check the JSON file and try again.', mtWarning, [mbOK], 0)
+        else
+          MessageDlg('Success', 'All users were added successfully.', mtInformation, [mbOK], 0);
+      end;
+    end;
+  finally
+    OpenDialog.Free;
+  end;
+end;
+
+procedure TrootForm.uploadContactsButtonClick(Sender: TObject);
+var
+  OpenDialog: TOpenDialog;
+  JSONString: TStringList;
+  Data: String;
+  JSON: TJSONData;
+  UsuariosArray: TJSONArray;
+  ContactosArray: TJSONArray;
+  UsuarioObj: TJSONObject;
+  ContactoObj: TJSONObject;
+  CurrentUsername, CurrentContact: String;
+  i, j: Integer;
+  //pointer to create user
+  currentUser: PUser;
+  Contact: PUser;
+  errors: Boolean;
+begin
+  errors := False;
+  OpenDialog := TOpenDialog.Create(nil);
+  try
+    OpenDialog.Filter := 'JSON files|*.json';
+    if OpenDialog.Execute then
+    begin
+      // verify extension
+      if ExtractFileExt(OpenDialog.FileName) <> '.json' then
+      begin
+        MessageDlg('Error', 'Please select a .json file.', mtError, [mbOK], 0);
+        Exit;
+      end;
+
+      // read file
+      JSONString := TStringList.Create;
+      try
+        JSONString.LoadFromFile(OpenDialog.FileName);
+        Data := JSONString.Text;
+        try
+          JSON := GetJSON(Data);
+        except
+          on E: Exception do
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
+            Exit;
+          end;
+        end;
+
+        // Verify that "Usuarios" exists
+        if not (JSON.FindPath('Usuarios') is TJSONArray) then
+        begin
+          MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+          errors := true;
+          Exit;
+        end;
+
+        UsuariosArray := TJSONArray(JSON.FindPath('Usuarios'));
+        for i := 0 to UsuariosArray.Count - 1 do
+        begin
+          if not (UsuariosArray.Items[i] is TJSONObject) then
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
+            Exit;
+          end;
+
+          UsuarioObj := TJSONObject(UsuariosArray.Items[i]);
+          // Verifica que existan todas las propiedades requeridas
+          if not (UsuarioObj.Find('Usuario') <> nil) or
+              not (UsuarioObj.Find('Contactos') <> nil) then
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
+            Continue;
+          end;
+
+          CurrentUsername := UsuarioObj.Find('Usuario').Value;
+          currentUser := usersList^.includesUsername(CurrentUsername);
+
+          if currentUser = nil then
+          begin
+            errors := True;
+            Continue;
+          end;
+
+          // Verify that "Contactos" is an array
+          ContactosArray := TJSONArray(UsuarioObj.FindPath('Contactos'));
+          if not (ContactosArray is TJSONArray) then
+          begin
+            MessageDlg('Error', 'The file has an error, please check and try again', mtError, [mbOK], 0);
+            errors := true;
+            Continue;
+          end;
+
+          for j := 0 to ContactosArray.Count - 1 do
+          begin
+            CurrentContact := ContactosArray.Items[j].Value;
+            Contact := usersList^.includesUsername(CurrentContact);
+            if (Contact = nil) then
+            begin
+              errors := True;
+              Continue;
+            end;
+
+            //add contact to user
+            if not currentUser^.addContactFromJSON(Contact) then
+              errors := True;
+
+          end;
+        end;
+
+      finally
+        JSONString.Free;
+        JSON.Free;
+        if errors then
+          MessageDlg('Warning', 'Some contacts could not be added due to errors in their data (e.g., duplicate IDs or emails, invalid IDs). Please check the JSON file and try again.', mtWarning, [mbOK], 0)
         else
           MessageDlg('Success', 'All users were added successfully.', mtInformation, [mbOK], 0);
       end;
@@ -266,6 +391,9 @@ begin
             errors := True;
             Continue;
           end;
+
+          EmailsBlockchain.AgregarBloque(newEmail);
+
         end;
 
       finally
@@ -322,9 +450,9 @@ begin
   Self.Hide;
 end;
 
-procedure TrootForm.relationsButtonClick(Sender: TObject);
+procedure TrootForm.blockchainButtonClick(Sender: TObject);
 begin
-  relationsMatrix^.genDot();
+  EmailsBlockchain.GenerarDOT;
 end;
 
 procedure TrootForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);

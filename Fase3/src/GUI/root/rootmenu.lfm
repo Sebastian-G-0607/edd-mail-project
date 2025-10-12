@@ -11,7 +11,7 @@ object rootForm: TrootForm
   object rootLabel: TLabel
     Left = 504
     Height = 59
-    Top = 16
+    Top = 0
     Width = 95
     Caption = 'Root'
     Font.Height = -43
@@ -21,8 +21,8 @@ object rootForm: TrootForm
   end
   object uploadButton: TButton
     Left = 368
-    Height = 57
-    Top = 88
+    Height = 49
+    Top = 56
     Width = 368
     Caption = 'Load Users'
     Font.Height = -32
@@ -33,8 +33,8 @@ object rootForm: TrootForm
   end
   object usersReportButton: TButton
     Left = 368
-    Height = 56
-    Top = 216
+    Height = 48
+    Top = 248
     Width = 368
     Caption = 'Users Report'
     Font.Height = -32
@@ -43,22 +43,22 @@ object rootForm: TrootForm
     TabOrder = 1
     OnClick = usersReportButtonClick
   end
-  object relationsButton: TButton
+  object blockchainButton: TButton
     Left = 368
-    Height = 57
-    Top = 280
+    Height = 48
+    Top = 304
     Width = 368
-    Caption = 'Relations Report'
+    Caption = 'Blockchain Report'
     Font.Height = -32
     Font.Name = 'Sans'
     ParentFont = False
     TabOrder = 2
-    OnClick = relationsButtonClick
+    OnClick = blockchainButtonClick
   end
   object communitiesButton: TButton
     Left = 368
-    Height = 56
-    Top = 344
+    Height = 48
+    Top = 368
     Width = 368
     Caption = 'Manage communities'
     Font.Height = -32
@@ -69,8 +69,8 @@ object rootForm: TrootForm
   end
   object communitiesMessagesButton: TButton
     Left = 368
-    Height = 57
-    Top = 408
+    Height = 48
+    Top = 432
     Width = 368
     Caption = 'View community messages'
     Font.Height = -28
@@ -81,8 +81,8 @@ object rootForm: TrootForm
   end
   object uploadEmailsButton: TButton
     Left = 368
-    Height = 57
-    Top = 152
+    Height = 49
+    Top = 120
     Width = 368
     Caption = 'Load Emails'
     Font.Height = -32
@@ -93,8 +93,8 @@ object rootForm: TrootForm
   end
   object loginControlButton: TButton
     Left = 368
-    Height = 57
-    Top = 472
+    Height = 48
+    Top = 496
     Width = 368
     Caption = 'Login Control'
     Font.Height = -28
@@ -102,5 +102,17 @@ object rootForm: TrootForm
     ParentFont = False
     TabOrder = 6
     OnClick = loginControlButtonClick
+  end
+  object uploadContactsButton: TButton
+    Left = 368
+    Height = 49
+    Top = 184
+    Width = 368
+    Caption = 'Load Contacts'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 7
+    OnClick = uploadContactsButtonClick
   end
 end

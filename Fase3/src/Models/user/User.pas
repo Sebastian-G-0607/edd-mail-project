@@ -28,12 +28,14 @@ type
 		// user constructor
         constructor Create(Name_, Username_, Email_, Password_, Number_: String);
         constructor Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
-		procedure addContact(user: PUser);
 
 		// utilities
 		function isContact(mail: String): Boolean;
 		function sendEmail(mail: PEmail; recipient: PUser): Boolean;
 		function sendEmailToANonContact(mail: PEmail; recipient: PUser): Boolean;
+		function checkPassword(pass: String): Boolean;
+		procedure addContact(user: PUser);
+		function addContactFromJSON(user: PUser): Boolean;
 
 		// contact list methods (Circular linked list)
 		function getFirstContact(): PUser;
@@ -162,6 +164,33 @@ begin
 	
 end;
 
+function TUser.addContactFromJSON(user: PUser): Boolean;
+var
+	temporalEmail: String;
+	temporalUser: PUser;
+begin
+	temporalEmail := user^.getEmail();
+	temporalUser := TCircularLinkedList(Self.ContactList).includes(temporalEmail);
+	// Check if the email is not the same as the user's email
+	if temporalEmail <> Self.Email then
+	begin
+		if temporalUser = nil then
+		begin
+			TCircularLinkedList(Self.ContactList).add(user);
+			Exit(True);
+		end
+		else
+		begin
+			Exit(False);
+		end;
+	end
+	else
+	begin
+		Exit(False);
+	end;
+	
+end;
+
 procedure TUser.deleteContact(user: PUser);
 begin
 	TCircularLinkedList(Self.ContactList).remove(user);
@@ -228,6 +257,10 @@ begin
 	Result := True;
 end;
 
+function TUser.checkPassword(pass: String): Boolean;
+begin
+	Result := (Self.Password = pass);
+end;
 
 function TUser.getEmailList(): PEmailArray;
 begin

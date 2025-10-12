@@ -5,7 +5,7 @@ unit Blockchain;
 interface
 
 uses
-    Classes, SysUtils, fpjson, jsonparser, sha1, Email;
+    Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Process, fpjson, jsonparser, sha1, Email;
 
 type
 
@@ -95,41 +95,76 @@ end;
 { TBlockchain }
 
 
-/// generar DOT
+// generar DOT
 function TBlockchain.GenerarDOT: string;
 var
+    dotFile: TextFile;
+    filePath: String;
+    svgFilePath: String;
+    AProcess: TProcess;
+    basePath: String;
     I: Integer;
     Bloque: TBlock;
-    DOT: TStringList;
     HashShort, PrevHashShort: string;
 begin
-    DOT := TStringList.Create;
-    try
-        DOT.Add('digraph Blockchain {');
-        DOT.Add('  node [shape=box, style=filled, color=lightblue];');
+    basePath := ExtractFilePath(Application.ExeName) + '../Root-Reportes/';    // Ensure the directory exists
+    WriteLn('Base path: ', basePath);
 
-        // Definir nodos
-        for I := 0 to FChain.Count - 1 do
-        begin
+    if not ForceDirectories(basePath) then
+    begin
+        MessageDlg('Error', 'Could not create directory: ' + basePath, mtError, [mbOK], 0);
+        Exit;
+    end;
+
+    filePath := basePath + 'Blockchain.dot';
+    svgFilePath := basePath + 'Blockchain.svg';
+    AssignFile(dotFile, filePath);
+    Rewrite(dotFile);
+
+    // beginning of dot file
+    Writeln(dotFile, 'digraph Blockchain {');
+    Writeln(dotFile, '    node [shape=box, style=filled, color=lightblue, fontsize=10, margin=0.2, width=3];');
+    Writeln(dotFile, '    labelloc = "t";');
+    Writeln(dotFile, '    label = "Blockchain (Emails)";');
+
+    // Definir nodos
+    for I := 0 to FChain.Count - 1 do
+    begin
         Bloque := TBlock(FChain[I]);
         HashShort := Copy(Bloque.Hash, 1, 15) + '...';
         PrevHashShort := Copy(Bloque.PreviousHash, 1, 15) + '...';
 
-        DOT.Add(Format(
-            '  Block%d [label="Index: %d\nTimestamp: %s\nId Correo: %d\nAsunto: %s\nNonce: %d\nHash: %s\nPrevHash: %s"];',
-            [Bloque.Index, Bloque.Index, FloatToStr(Bloque.Timestamp),
+        Writeln(dotFile, Format(
+            '  Block%d [label="Index: %d\nTimestamp: %s\nId Correo: %s\nAsunto: %s\nNonce: %d\nHash: %s\nPrevHash: %s"];',
+            [Bloque.Index, Bloque.Index, DateTimeToStr(Bloque.Timestamp),
             Bloque.Data^.getID, Bloque.Data^.getSubject, Bloque.Nonce, HashShort, PrevHashShort]
         ));
-        end;
+    end;
 
-        // Enlaces entre bloques
-        for I := 1 to FChain.Count - 1 do
-        DOT.Add(Format('  Block%d -> Block%d;', [I-1, I]));
+    // Enlaces entre bloques
+    for I := 1 to FChain.Count - 1 do
+        Writeln(dotFile, Format('  Block%d -> Block%d;', [I-1, I]));
 
-        DOT.Add('}');
-        Result := DOT.Text;
+    Writeln(dotFile, '}'); // end of dot file
+    CloseFile(dotFile);
+
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'dot -Tsvg ' + filePath + ' -o ' + svgFilePath;
+        AProcess.Options := [poWaitOnExit];
+        AProcess.Execute;
     finally
-        DOT.Free;
+        AProcess.Free;
+    end;
+
+    // Open the generated SVG
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'xdg-open ' + svgFilePath;
+        AProcess.Options := [];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
     end;
 end;
 
@@ -141,7 +176,7 @@ begin
     New(GenesisCorreo);
     FChain := TList.Create;
     GenesisCorreo^ := TEmail.Create('root', 'root', 'Genesis Block', 'This is the genesis block');
-    GenesisBlock := TBlock.Create(0, GenesisCorreo, '0');
+    GenesisBlock := TBlock.Create(0, GenesisCorreo, '0000');
     FChain.Add(GenesisBlock);
 end;
 

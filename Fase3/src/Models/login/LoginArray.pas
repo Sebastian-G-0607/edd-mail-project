@@ -37,6 +37,7 @@ type
         procedure AddLogin(const ALogin: TLoginObject);
         procedure PrintLogins;
         procedure ExportJson();
+        procedure GenDot();
         property GetLength: Integer read GetCount;
         property GetHeight: Integer read GetHighestIndex;
         function GetLogins: TLoginsArray;
@@ -142,6 +143,73 @@ begin
     except
         on e: Exception do
             Writeln('Error exporting logins to JSON: ', e.Message);
+    end;
+end;
+
+procedure TLoginArray.GenDot();
+var
+    dotFile: TextFile;
+    filePath: String;
+    svgFilePath: String;
+    AProcess: TProcess;
+    basePath: String;
+    I: Integer;
+begin
+    basePath := ExtractFilePath(Application.ExeName) + '../Root-Reportes/';    // Ensure the directory exists
+    WriteLn('Base path: ', basePath);
+
+    if not ForceDirectories(basePath) then
+    begin
+        MessageDlg('Error', 'Could not create directory: ' + basePath, mtError, [mbOK], 0);
+        Exit;
+    end;
+
+    filePath := basePath + 'Login-history.dot';
+    svgFilePath := basePath + 'Login-history.svg';
+    AssignFile(dotFile, filePath);
+    Rewrite(dotFile);
+
+    // beginning of dot file
+    Writeln(dotFile, 'digraph LoginHistory {');
+    Writeln(dotFile, '    node [shape=plaintext];');
+    Writeln(dotFile, '    tabla [');
+    Writeln(dotFile, '        label = <');
+    Writeln(dotFile, '            <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="lightblue">');
+    Writeln(dotFile, '                <TR><TD><B>Index</B></TD><TD><B>Username</B></TD><TD><B>Login Time</B></TD><TD><B>Logout Time</B></TD></TR>');
+
+    // Definir nodos
+    for I := 0 to High(FLogins) do
+    begin
+        Writeln(dotFile, Format('                <TR><TD>%d</TD><TD>%s</TD><TD>%s</TD><TD>%s</TD></TR>',
+            [I,
+            FLogins[I].Username,
+            DateTimeToStr(FLogins[I].Login),
+            DateTimeToStr(FLogins[I].Logout)]));
+    end;
+
+    Writeln(dotFile, '            </TABLE>');
+    Writeln(dotFile, '        >');
+    Writeln(dotFile, '    ];');
+    Writeln(dotFile, '}'); // end of dot file
+    CloseFile(dotFile);
+
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'dot -Tsvg ' + filePath + ' -o ' + svgFilePath;
+        AProcess.Options := [poWaitOnExit];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
+    end;
+
+    // Open the generated SVG
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'xdg-open ' + svgFilePath;
+        AProcess.Options := [];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
     end;
 end;
 

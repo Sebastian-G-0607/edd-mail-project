@@ -60,8 +60,7 @@ begin
   emailUser := usersList^.includes(enteredEmail);
   if emailUser <> nil then
   begin
-      comparedUser := usersList^.checkPassword(password);
-      if comparedUser = emailUser then
+      if emailUser^.checkPassword(password) then
       begin
         currentUser := emailUser; // Set the global currentUser variable
         if (emailUser^.getPassword()) = 'root123' then
