@@ -1,0 +1,65 @@
+object comunidadesForm: TcomunidadesForm
+  Left = 508
+  Height = 570
+  Top = 313
+  Width = 1100
+  Caption = 'Comunidades'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object Label1: TLabel
+    Left = 408
+    Height = 59
+    Top = 24
+    Width = 279
+    Caption = 'Comunidades'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object nombreLabel: TLabel
+    Left = 176
+    Height = 37
+    Top = 216
+    Width = 112
+    Caption = 'Nombre:'
+    Font.Height = -27
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object nombreTextBox: TEdit
+    Left = 336
+    Height = 44
+    Top = 216
+    Width = 608
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+  end
+  object crearButton: TButton
+    Left = 464
+    Height = 49
+    Top = 328
+    Width = 144
+    Caption = 'Crear'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+    OnClick = crearButtonClick
+  end
+  object reporteButton: TButton
+    Left = 752
+    Height = 48
+    Top = 496
+    Width = 315
+    Caption = 'Reporte de comunidades'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+    OnClick = reporteButtonClick
+  end
+end

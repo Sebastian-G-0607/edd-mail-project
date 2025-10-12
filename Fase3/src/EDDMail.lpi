@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General>
+      <SessionStorage Value="InProjectDir"/>
+      <Title Value="EDDMail"/>
+      <Scaled Value="True"/>
+      <ResourceType Value="res"/>
+      <UseXPManifest Value="True"/>
+      <XPManifest>
+        <DpiAware Value="True"/>
+      </XPManifest>
+      <Icon Value="0"/>
+    </General>
+    <BuildModes>
+      <Item Name="Default" Default="True"/>
+    </BuildModes>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+    <RunParams>
+      <FormatVersion Value="2"/>
+    </RunParams>
+    <RequiredPackages>
+      <Item>
+        <PackageName Value="DateTimeCtrlsDsgn"/>
+      </Item>
+      <Item>
+        <PackageName Value="DateTimeCtrls"/>
+      </Item>
+      <Item>
+        <PackageName Value="LCL"/>
+      </Item>
+    </RequiredPackages>
+    <Units>
+      <Unit>
+        <Filename Value="EDDMail.lpr"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/login/login.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="loginForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="Login"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/root/rootmenu.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="rootForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="rootMenu"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/userMenu/usermenu.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="userMenuForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="userMenu"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/inbox/inboxform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="inboxMenuForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="inboxForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/sendEmail/sendemailform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="sendEmailMenu"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="sendEmailForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/trash/trashform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="trashMenuForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="trashForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/scheduleEmail/scheduleform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="scheduleMenu"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="scheduleForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/scheduledEmails/scheduledform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="scheduledMenu"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="scheduledForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/addContact/addcontactform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="addContactsForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/contacts/contactsform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="contactsMenu"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="contactsForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/updateProfile/updateprofileform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="updateMenu"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="updateProfileForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/inbox/details/emaildetailsform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="emailDetails"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="emailDetailsForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/login/createAccount/createaccount.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="createAccountForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="CreateAccount"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/root/comunidades/comunidadesmenu.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="comunidadesForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="comunidadesMenu"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/deleteContact/deletecontactform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="deleteContactsForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/favorites/favoriteemailsform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="favoriteEmailForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/favorites/details/favoritedetailsform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="favoriteDetailForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/draft/draftform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="draftsForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/draft/sendDraft/senddraftform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="sendDraftsForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="sendDraftForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/user/postMessage/postmessagemenu.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="postMessageForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="postMessageMenu"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/root/comunidades/listaDeComunidades/communitieslistform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="communitiesForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="communitiesListForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/root/comunidades/listaDeComunidades/mensajesEnComunidad/communitymessagesform.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="communityMessagesForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="communityMessagesForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="GUI/root/loginControl/logincontrol.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="LoginControlForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="LoginControl"/>
+      </Unit>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <Target>
+      <Filename Value="EDDMail"/>
+    </Target>
+    <SearchPaths>
+      <IncludeFiles Value="$(ProjOutDir)"/>
+      <OtherUnitFiles Value="GUI/login;GUI/root;GUI/user/userMenu;GUI/user/inbox;GUI/user/sendEmail;GUI/user/trash;GUI/user/scheduleEmail;GUI/user/scheduledEmails;GUI/user/addContact;GUI/user/contacts;GUI/user/updateProfile;Globals;DTA/linkedList;Models/user;DTA/circularLinkedList;Models/email;DTA/doublyLinkedList;GUI/user/inbox/details;DTA/stack;DTA/queue;DTA/sparseMatrix;GUI/login/createAccount;DTA/listOflists;GUI/root/comunidades;GUI/user/deleteContact;GUI/user/favorites;GUI/user/favorites/details;GUI/user/draft;GUI/user/draft/sendDraft;DTA/AVLTree;DTA/BTree;DTA/BSTree;GUI/user/postMessage;GUI/root/comunidades/listaDeComunidades;GUI/root/comunidades/listaDeComunidades/mensajesEnComunidad;Models/login;GUI/root/loginControl;DTA/Blockchain;DTA/Merkle"/>
+      <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
+    </SearchPaths>
+    <Linking>
+      <Debugging>
+        <DebugInfoType Value="dsDwarf3"/>
+      </Debugging>
+      <Options>
+        <Win32>
+          <GraphicApplication Value="True"/>
+        </Win32>
+      </Options>
+    </Linking>
+  </CompilerOptions>
+  <Debugging>
+    <Exceptions>
+      <Item>
+        <Name Value="EAbort"/>
+      </Item>
+      <Item>
+        <Name Value="ECodetoolError"/>
+      </Item>
+      <Item>
+        <Name Value="EFOpenError"/>
+      </Item>
+    </Exceptions>
+  </Debugging>
+</CONFIG>

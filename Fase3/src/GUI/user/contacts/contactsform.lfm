@@ -1,0 +1,87 @@
+object contactsMenu: TcontactsMenu
+  Left = 507
+  Height = 570
+  Top = 257
+  Width = 1100
+  Caption = 'Contacts'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object contactsLabel: TLabel
+    Left = 432
+    Height = 59
+    Top = 40
+    Width = 244
+    Caption = 'My contacts'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object Splitter1: TSplitter
+    Left = 0
+    Height = 570
+    Top = 0
+    Width = 5
+  end
+  object leftButton: TButton
+    Left = 72
+    Height = 49
+    Top = 112
+    Width = 131
+    Caption = '🡄'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+    OnClick = leftButtonClick
+  end
+  object rightButton: TButton
+    Left = 901
+    Height = 49
+    Top = 112
+    Width = 131
+    Caption = '🡆'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+    OnClick = rightButtonClick
+  end
+  object contactGrid: TStringGrid
+    Left = 72
+    Height = 312
+    Top = 208
+    Width = 960
+    AutoFillColumns = True
+    ColCount = 2
+    DefaultRowHeight = 78
+    FixedCols = 0
+    FixedRows = 0
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    RowCount = 4
+    ScrollBars = ssNone
+    TabOrder = 3
+    ColWidths = (
+      479
+      479
+    )
+    Cells = (
+      4
+      0
+      0
+      'Name'
+      0
+      1
+      'Username'
+      0
+      2
+      'Email'
+      0
+      3
+      'Phone number'
+    )
+  end
+end

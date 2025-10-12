@@ -1,0 +1,106 @@
+object rootForm: TrootForm
+  Left = 514
+  Height = 570
+  Top = 260
+  Width = 1100
+  Caption = 'Root'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object rootLabel: TLabel
+    Left = 504
+    Height = 59
+    Top = 16
+    Width = 95
+    Caption = 'Root'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+    OnClick = rootLabelClick
+  end
+  object uploadButton: TButton
+    Left = 368
+    Height = 57
+    Top = 88
+    Width = 368
+    Caption = 'Load Users'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+    OnClick = uploadButtonClick
+  end
+  object usersReportButton: TButton
+    Left = 368
+    Height = 56
+    Top = 216
+    Width = 368
+    Caption = 'Users Report'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+    OnClick = usersReportButtonClick
+  end
+  object relationsButton: TButton
+    Left = 368
+    Height = 57
+    Top = 280
+    Width = 368
+    Caption = 'Relations Report'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+    OnClick = relationsButtonClick
+  end
+  object communitiesButton: TButton
+    Left = 368
+    Height = 56
+    Top = 344
+    Width = 368
+    Caption = 'Manage communities'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 3
+    OnClick = communitiesButtonClick
+  end
+  object communitiesMessagesButton: TButton
+    Left = 368
+    Height = 57
+    Top = 408
+    Width = 368
+    Caption = 'View community messages'
+    Font.Height = -28
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 4
+    OnClick = communitiesMessagesButtonClick
+  end
+  object uploadEmailsButton: TButton
+    Left = 368
+    Height = 57
+    Top = 152
+    Width = 368
+    Caption = 'Load Emails'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 5
+    OnClick = uploadEmailsButtonClick
+  end
+  object loginControlButton: TButton
+    Left = 368
+    Height = 57
+    Top = 472
+    Width = 368
+    Caption = 'Login Control'
+    Font.Height = -28
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 6
+    OnClick = loginControlButtonClick
+  end
+end

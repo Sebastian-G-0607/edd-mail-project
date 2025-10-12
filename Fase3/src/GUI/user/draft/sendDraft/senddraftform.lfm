@@ -1,0 +1,105 @@
+object sendDraftsForm: TsendDraftsForm
+  Left = 461
+  Height = 570
+  Top = 316
+  Width = 1100
+  Caption = 'Send Draft'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object sendDraftLabel: TLabel
+    Left = 440
+    Height = 59
+    Top = 40
+    Width = 215
+    Caption = 'Send Draft'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object receiverLabel: TLabel
+    Left = 96
+    Height = 51
+    Top = 136
+    Width = 60
+    Caption = 'To :'
+    Font.Height = -37
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object receiverTextBox: TEdit
+    Left = 304
+    Height = 44
+    Top = 143
+    Width = 696
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+  end
+  object subjectButton: TLabel
+    Left = 96
+    Height = 51
+    Top = 224
+    Width = 148
+    Caption = 'Subject :'
+    Font.Height = -37
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object subjectTextBox: TEdit
+    Left = 304
+    Height = 44
+    Top = 231
+    Width = 696
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+  end
+  object messageLabel: TLabel
+    Left = 96
+    Height = 51
+    Top = 312
+    Width = 176
+    Caption = 'Message :'
+    Font.Height = -37
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object messageMemo: TMemo
+    Left = 304
+    Height = 120
+    Top = 320
+    Width = 694
+    DoubleBuffered = False
+    ParentDoubleBuffered = False
+    ScrollBars = ssBoth
+    TabOrder = 2
+  end
+  object sendButton: TButton
+    Left = 360
+    Height = 49
+    Top = 480
+    Width = 163
+    Caption = 'Send'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 3
+    OnClick = sendButtonClick
+  end
+  object deleteButton: TButton
+    Left = 576
+    Height = 49
+    Top = 480
+    Width = 163
+    Caption = 'Delete'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 4
+    OnClick = deleteButtonClick
+  end
+end

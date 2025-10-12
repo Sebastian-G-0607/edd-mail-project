@@ -1,0 +1,73 @@
+object postMessageForm: TpostMessageForm
+  Left = 530
+  Height = 570
+  Top = 266
+  Width = 1100
+  Caption = 'Post Message in Community'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object postMessageLabel: TLabel
+    Left = 408
+    Height = 59
+    Top = 48
+    Width = 279
+    Caption = 'Post Message'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object communityLabel: TLabel
+    Left = 144
+    Height = 45
+    Top = 189
+    Width = 184
+    Caption = 'Community:'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object communityTextBox: TEdit
+    Left = 384
+    Height = 51
+    Top = 184
+    Width = 568
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+  end
+  object messageLabel: TLabel
+    Left = 144
+    Height = 45
+    Top = 301
+    Width = 142
+    Caption = 'Message:'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object messageTextBox: TEdit
+    Left = 384
+    Height = 51
+    Top = 296
+    Width = 568
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+  end
+  object postButton: TButton
+    Left = 432
+    Height = 52
+    Top = 440
+    Width = 188
+    Caption = 'Post'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+    OnClick = postButtonClick
+  end
+end

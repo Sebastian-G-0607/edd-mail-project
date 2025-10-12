@@ -1,0 +1,187 @@
+object userMenuForm: TuserMenuForm
+  Left = 296
+  Height = 570
+  Top = 234
+  Width = 1100
+  Caption = 'Menu'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object helloLabel: TLabel
+    Left = 440
+    Height = 59
+    Top = 8
+    Width = 115
+    Caption = 'Hello '
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object usenameLabel: TLabel
+    Left = 560
+    Height = 1
+    Top = 8
+    Width = 1
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+    OnClick = usenameLabelClick
+  end
+  object inboxButton: TButton
+    Left = 168
+    Height = 40
+    Top = 72
+    Width = 344
+    Caption = 'Inbox'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+    OnClick = inboxButtonClick
+  end
+  object sendEmailButton: TButton
+    Left = 592
+    Height = 40
+    Top = 72
+    Width = 344
+    Caption = 'Send email'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+    OnClick = sendEmailButtonClick
+  end
+  object trashButton: TButton
+    Left = 168
+    Height = 41
+    Top = 136
+    Width = 344
+    Caption = 'Trash'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+    OnClick = trashButtonClick
+  end
+  object programButton: TButton
+    Left = 168
+    Height = 42
+    Top = 208
+    Width = 344
+    Caption = 'Schedule an email'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 3
+    OnClick = programButtonClick
+  end
+  object programmedButton: TButton
+    Left = 592
+    Height = 42
+    Top = 208
+    Width = 344
+    Caption = 'Scheduled emails'
+    Font.Height = -31
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 4
+    OnClick = programmedButtonClick
+  end
+  object addContactButton: TButton
+    Left = 168
+    Height = 42
+    Top = 280
+    Width = 344
+    Caption = 'Add a Contact'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 5
+    OnClick = addContactButtonClick
+  end
+  object contactsButton: TButton
+    Left = 592
+    Height = 42
+    Top = 280
+    Width = 344
+    Caption = 'My Contacts'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 6
+    OnClick = contactsButtonClick
+  end
+  object reportsButton: TButton
+    Left = 592
+    Height = 43
+    Top = 424
+    Width = 344
+    Caption = 'Reports'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 7
+    OnClick = reportsButtonClick
+  end
+  object updateButton: TButton
+    Left = 592
+    Height = 41
+    Top = 352
+    Width = 344
+    Caption = 'Update my profile'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 8
+    OnClick = updateButtonClick
+  end
+  object favoritesButton: TButton
+    Left = 592
+    Height = 42
+    Top = 135
+    Width = 344
+    Caption = 'Favorites'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 9
+    OnClick = favoritesButtonClick
+  end
+  object postCommunityButton: TButton
+    Left = 376
+    Height = 41
+    Top = 496
+    Width = 344
+    Caption = 'Post in community'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 10
+    OnClick = postCommunityButtonClick
+  end
+  object draftsButton: TButton
+    Left = 168
+    Height = 41
+    Top = 424
+    Width = 344
+    Caption = 'Drafts'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 11
+    OnClick = draftsButtonClick
+  end
+  object deleteContactButton: TButton
+    Left = 168
+    Height = 41
+    Top = 352
+    Width = 344
+    Caption = 'Delete a contact'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 12
+    OnClick = deleteContactButtonClick
+  end
+end

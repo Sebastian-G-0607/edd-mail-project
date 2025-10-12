@@ -1,0 +1,49 @@
+object favoriteEmailForm: TfavoriteEmailForm
+  Left = 661
+  Height = 570
+  Top = 203
+  Width = 1100
+  Caption = 'Favorites'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object favoriteLabel: TLabel
+    Left = 400
+    Height = 59
+    Top = 40
+    Width = 305
+    Caption = 'Favorite Emails'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object emailsGrid: TStringGrid
+    Left = 64
+    Height = 372
+    Top = 128
+    Width = 976
+    AutoFillColumns = True
+    ColCount = 3
+    FixedCols = 0
+    RowCount = 1
+    TabOrder = 0
+    ColWidths = (
+      325
+      325
+      324
+    )
+    Cells = (
+      3
+      0
+      0
+      'ID'
+      1
+      0
+      'Subject'
+      2
+      0
+      'Sender'
+    )
+  end
+end

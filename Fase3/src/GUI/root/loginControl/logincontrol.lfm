@@ -1,0 +1,61 @@
+object LoginControlForm: TLoginControlForm
+  Left = 525
+  Height = 570
+  Top = 265
+  Width = 1100
+  Caption = 'Login Control'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object loginLabel: TLabel
+    Left = 416
+    Height = 59
+    Top = 40
+    Width = 274
+    Caption = 'Login Control'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object exportJSONButton: TButton
+    Left = 840
+    Height = 49
+    Top = 96
+    Width = 200
+    Caption = 'Export JSON'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+    OnClick = exportJSONButtonClick
+  end
+  object loginGrid: TStringGrid
+    Left = 64
+    Height = 324
+    Top = 192
+    Width = 976
+    AutoFillColumns = True
+    ColCount = 3
+    FixedCols = 0
+    RowCount = 1
+    TabOrder = 1
+    ColWidths = (
+      325
+      325
+      324
+    )
+    Cells = (
+      3
+      0
+      0
+      'User'
+      1
+      0
+      'Login Timestamp'
+      2
+      0
+      'Logout Timestamp'
+    )
+  end
+end

@@ -1,0 +1,53 @@
+object addContactsForm: TaddContactsForm
+  Left = 545
+  Height = 570
+  Top = 204
+  Width = 1100
+  Caption = 'Add contacts'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object addContactMenu: TLabel
+    Left = 416
+    Height = 59
+    Top = 64
+    Width = 276
+    Caption = 'Add a contact'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object emailLabel: TLabel
+    Left = 120
+    Height = 51
+    Top = 184
+    Width = 127
+    Caption = 'Email : '
+    Font.Height = -37
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object emailTextBox: TEdit
+    Left = 272
+    Height = 47
+    Top = 188
+    Width = 720
+    Font.Height = -21
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 0
+  end
+  object addButton: TButton
+    Left = 376
+    Height = 65
+    Top = 416
+    Width = 352
+    Caption = 'Add to your contacts'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+    OnClick = addButtonClick
+  end
+end
