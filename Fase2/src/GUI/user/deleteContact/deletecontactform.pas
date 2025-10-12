@@ -60,9 +60,9 @@ var
   user: PUser;
 begin
   email := emailTextBox.Text;
-  user := usersList^.includes(email);
+  user := usersList^.includesUsername(email);
 
-  if currentUser^.isContact(email) = False then
+  if currentUser^.isContactByUsername(email) = False then
   begin
     ShowMessage('The user is not in your contacts.');
     Exit;

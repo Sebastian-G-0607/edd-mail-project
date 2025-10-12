@@ -25,6 +25,7 @@ type
     public
         constructor Create;
         function includes(email: String): PUser;
+        function includesUsername(_username: String): PUser;
         function includesID(id: Integer): Boolean;
         function checkPassword(pass: String): PUser;
         function append(user: PUser): Boolean;
@@ -160,6 +161,24 @@ begin
     while actual <> nil do
     begin
         if (actual^.user^.getEmail() = email) then
+        begin
+            Result := actual^.user;
+            Exit;
+        end;
+        actual := actual^.next;
+    end;
+    Result := nil;
+    Exit;
+end;
+
+function TLinkedList.includesUsername(_username: String): PUser;
+var
+    actual: PNode;
+begin
+    actual := Self.head;
+    while actual <> nil do
+    begin
+        if (actual^.user^.getUsername() = _username) then
         begin
             Result := actual^.user;
             Exit;

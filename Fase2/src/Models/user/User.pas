@@ -32,6 +32,7 @@ type
 
 		// utilities
 		function isContact(mail: String): Boolean;
+		function isContactByUsername(_username: String): Boolean;
 		function sendEmail(mail: PEmail; recipient: PUser): Boolean;
 		function sendEmailToANonContact(mail: PEmail; recipient: PUser): Boolean;
 
@@ -242,6 +243,16 @@ end;
 function TUser.isContact(mail: String): Boolean;
 begin
 	if (TCircularLinkedList(Self.ContactList).includes(mail) <> nil) then
+		begin
+			Result := True;
+			Exit;
+		end;
+	Result := False;
+end;
+
+function TUser.isContactByUsername(_username: String): Boolean;
+begin
+	if (TCircularLinkedList(Self.ContactList).includesUsername(_username) <> nil) then
 		begin
 			Result := True;
 			Exit;

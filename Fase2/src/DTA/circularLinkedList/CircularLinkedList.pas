@@ -27,6 +27,7 @@ type
         procedure add(user: PUser);
         procedure remove(user: PUser);
         function includes(email: string): PUser;
+        function includesUsername(username: string): PUser;
         function getFirst(): PUser;
         function getNext(current: PUser): PUser;
         function getPrevious(current: PUser): PUser;
@@ -173,6 +174,27 @@ begin
         repeat
             //if found
             if current^.user^.getEmail() = email then
+            begin
+                Result := current^.user;
+                Exit;
+            end;
+            current := current^.next;
+        until current = Self.head;
+    end;
+    //if does not exist
+    Result := nil;
+end;
+
+function TCircularLinkedList.includesUsername(username: string): PUser;
+var
+    current: PNode;
+begin
+    current := Self.head;
+    if current <> nil then
+    begin
+        repeat
+            //if found
+            if current^.user^.getUsername() = username then
             begin
                 Result := current^.user;
                 Exit;
