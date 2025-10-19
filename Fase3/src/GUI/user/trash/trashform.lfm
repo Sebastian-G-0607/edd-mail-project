@@ -1,7 +1,7 @@
 object trashMenuForm: TtrashMenuForm
-  Left = 441
+  Left = 11
   Height = 570
-  Top = 269
+  Top = 184
   Width = 1100
   Caption = 'Trash'
   ClientHeight = 570

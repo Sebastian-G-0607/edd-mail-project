@@ -5,7 +5,7 @@ unit User;
 interface
 
 uses
-	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Email, AVLTree, BTree, Draft;
+	Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Email, AVLTree, BTree, Draft, MerkleTree;
 
 type
     PUser = ^TUser;
@@ -23,6 +23,8 @@ type
 		Outbox: Pointer; // cast it: TQueue(Outbox).enqueue(@SomeEmail);
 		Drafts: TAVLTree; // AVL tree to store drafts
 		Favorites: TBTree; // B-Tree to store favorite emails
+		Privates: TArrayOfEmails;
+		Merkle_Privates: TMerkle;
 
 	public
 		// user constructor
@@ -36,6 +38,7 @@ type
 		function checkPassword(pass: String): Boolean;
 		procedure addContact(user: PUser);
 		function addContactFromJSON(user: PUser): Boolean;
+		procedure addToMerkle(AEmail: PEmail);
 
 		// contact list methods (Circular linked list)
 		function getFirstContact(): PUser;
@@ -52,6 +55,7 @@ type
 
 		// trash methods (Stack)
 		function getTrash(): PEmailArray;
+		procedure addToTrash(mail: PEmail);
 		procedure popTrash;
 		procedure emptyTrash;
 
@@ -64,6 +68,7 @@ type
 		// drafts methods (AVL Tree)
 		procedure addDraft(draft: TDraft);
 		procedure removeDraft(draftID: Integer);
+		function getDraft(draftID: Integer): TDraft;
 		function preorderDrafts(): TArrayOfDrafts;
 		function inorderDrafts(): TArrayOfDrafts;
 		function postorderDrafts(): TArrayOfDrafts;
@@ -74,6 +79,11 @@ type
 		function searchInFavorites(mailID: Integer): Boolean;
 		procedure printFavorites();
 		function getFavoritesList(): TArrayOfEmails;
+		
+		// privates methods (Merkle Tree and Array of Emails)
+		function addToPrivates(mail: PEmail): Boolean;
+		function isInPrivates(mail: PEmail): Boolean;
+		function getPrivates(): TArrayOfEmails;
 
 		// reports methods
 		procedure generateReports();
@@ -115,6 +125,8 @@ begin
 	Self.Outbox := TQueue.Create; // Initialize the outbox queue
 	Self.Drafts := TAVLTree.Create; // Initialize the drafts AVL tree
 	Self.Favorites := TBTree.Create(5); // Initialize the favorites B-Tree with order 5
+	Self.Merkle_Privates := TMerkle.Create; // Initialize the Merkle Tree for private emails
+	SetLength(Self.Privates, 0);
 end;
 
 constructor TUser.Create(ID_: Integer; Name_, Username_, Email_, Password_, Number_: String);
@@ -132,6 +144,8 @@ begin
 	Self.Outbox := TQueue.Create; // Initialize the outbox queue
 	Self.Drafts := TAVLTree.Create; // Initialize the drafts AVL tree
 	Self.Favorites := TBTree.Create(5); // Initialize the favorites B-Tree with order 5
+	Self.Merkle_Privates := TMerkle.Create; // Initialize the Merkle Tree for private emails
+	SetLength(Self.Privates, 0);
 end;
 
 procedure TUser.addContact(user: PUser);
@@ -189,6 +203,11 @@ begin
 		Exit(False);
 	end;
 	
+end;
+
+procedure TUser.addToMerkle(AEmail: PEmail);
+begin
+	Self.Merkle_Privates.Insert(AEmail);
 end;
 
 procedure TUser.deleteContact(user: PUser);
@@ -270,6 +289,11 @@ end;
 function TUser.getTrash(): PEmailArray;
 begin
 	Result := TStack(Self.Trash).toArray();
+end;
+
+procedure TUser.addToTrash(mail: PEmail);
+begin
+	TStack(Self.Trash).push(mail);
 end;
 
 function TUser.isContact(mail: String): Boolean;
@@ -368,6 +392,11 @@ begin
 	Self.Drafts.Delete(draftID);
 end;
 
+function TUser.getDraft(draftID: Integer): TDraft;
+begin
+	Result := Self.Drafts.GetDraft(draftID);
+end;
+
 function TUser.preorderDrafts(): TArrayOfDrafts;
 begin
 	Result := Self.Drafts.Preorder();
@@ -381,6 +410,37 @@ end;
 function TUser.postorderDrafts(): TArrayOfDrafts;
 begin
 	Result := Self.Drafts.Postorder();
+end;
+
+function TUser.addToPrivates(mail: PEmail): Boolean;
+begin
+	Result := False;
+	if mail <> nil then
+	begin
+		if isInPrivates(mail) then Exit;
+		SetLength(Self.Privates, Length(Self.Privates) + 1);
+		Self.Privates[High(Self.Privates)] := mail;
+		Result := True;
+	end;
+end;
+
+function TUser.isInPrivates(mail: PEmail): Boolean;
+var
+	i: Integer;
+begin
+	for i := 0 to High(Self.Privates) do
+	begin
+		if Self.Privates[i] = mail then
+		begin
+			Exit(True);
+		end;
+	end;
+	Exit(False);
+end;
+
+function TUser.getPrivates(): TArrayOfEmails;
+begin
+	Result := Self.Privates;
 end;
 
 procedure TUser.addToFavorites(mail: PEmail);
@@ -418,7 +478,7 @@ begin
 	Self.Drafts.GenDot(Self.Username);
 	Self.Favorites.GenDot(Self.Username);
 	Self.Favorites.Traverse();
-	WriteLn('ID Counter: ', GetIDCounter());
+	Self.Merkle_Privates.GenDot(Self.Username);
 end;
 
 procedure TUser.printEmails;

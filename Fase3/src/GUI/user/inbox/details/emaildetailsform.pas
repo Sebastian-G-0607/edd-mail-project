@@ -5,20 +5,24 @@ unit emailDetailsForm;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Grids, StdCtrls, Email, Globals;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Grids, StdCtrls, Email, Globals, LZW, Process;
 
 type
 
   { TemailDetails }
 
   TemailDetails = class(TForm)
+    downloadButton: TButton;
+    PrivateButton: TButton;
     favoriteButton: TButton;
     deleteButton: TButton;
     StringGrid1: TStringGrid;
+    procedure downloadButtonClick(Sender: TObject);
     procedure favoriteButtonClick(Sender: TObject);
     procedure deleteButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure PrivateButtonClick(Sender: TObject);
     procedure setEmailDetails(email: PEmail);
   private
     SelectedEmail: PEmail;
@@ -53,6 +57,12 @@ begin
     TinboxMenuForm(Owner).updateEmailGrid();
 end;
 
+procedure TemailDetails.PrivateButtonClick(Sender: TObject);
+begin
+  currentUser^.addToMerkle(SelectedEmail);
+  MessageDlg('Email added to privates', mtInformation, [mbOK], 0);
+end;
+
 procedure TemailDetails.deleteButtonClick(Sender: TObject);
 begin
   currentUser^.deleteEmail(SelectedEmail);
@@ -71,6 +81,24 @@ begin
     Exit;
   end;
   MessageDlg('Email is already in favorites', mtInformation, [mbOK], 0);
+end;
+
+procedure TemailDetails.downloadButtonClick(Sender: TObject);
+var
+  LZWCompressor: TLZWCompressor;
+  basePath, filePath: String;
+begin
+  basePath := ExtractFilePath(Application.ExeName) + '../' + currentUser^.getUsername() + '-Reportes/'; 
+  filePath := basePath + 'email_' + SelectedEmail^.getID + '.bin';
+
+  LZWCompressor := TLZWCompressor.Create;
+
+  try
+    LZWCompressor.SaveToFile(SelectedEmail^.getBody(), filePath);
+  finally
+    LZWCompressor.Free;
+    MessageDlg('Email body saved to ' + filePath, mtInformation, [mbOK], 0);
+  end;
 end;
 
 procedure TemailDetails.setEmailDetails(email: PEmail);

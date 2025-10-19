@@ -33,6 +33,8 @@ type
         procedure Delete(AValue: Integer); overload;
         procedure Delete(AValue: Integer; var tmp: TNode); overload;
 
+        function GetDraft(AValue: Integer): TDraft;
+
         function HeightOf(Node: TNode): Integer;
         function Max(A, B: Integer): Integer;
 
@@ -271,6 +273,26 @@ begin
                 tmp := DRL(tmp);
         end;
     end;
+end;
+
+function TAVLTree.GetDraft(AValue: Integer): TDraft;
+var
+    currentNode: TNode;
+begin
+    currentNode := Root;
+    while currentNode <> nil do
+    begin
+        if AValue = currentNode.Draft.getID() then
+        begin
+            Result := currentNode.Draft;
+            Exit;
+        end
+        else if AValue < currentNode.Draft.getID() then
+            currentNode := currentNode.Left
+        else
+            currentNode := currentNode.Right;
+    end;
+    Result := nil;
 end;
 
 function TAVLTree.FindRightmostLeftChild(Node: TNode): TNode;

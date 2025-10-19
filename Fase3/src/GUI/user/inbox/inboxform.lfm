@@ -76,5 +76,6 @@ object inboxMenuForm: TinboxMenuForm
     Font.Height = -32
     Font.Name = 'Sans'
     ParentFont = False
+    OnClick = unreadNumberLabelClick
   end
 end

@@ -5,229 +5,314 @@ unit MerkleTree;
 interface
 
 uses
-    SysUtils, Math;
+    Classes, SysUtils, Math, Email, fpjson, jsonparser, sha1, Process, Controls, StdCtrls, Forms, Graphics, Dialogs;
 
 type
-    TDataNode = class           // node for data block - leafs
+    TMerkleNode = class
     public
-        Value: Integer;
-        constructor Create(AValue: Integer);
-    end;
+        Hash: String;
+        Left, Right: TMerkleNode;
+        PrivateEmail: PEmail;
 
-    THashNode = class           // node for hashes
-    public
-        Hash: Integer;
-        Left: THashNode;
-        Right: THashNode;
-        Down: TDataNode;        // second to last level nodes have a down pointer to data block
-        constructor Create(AHash: Integer);
+        constructor CreateLeaf(APrivate: PEmail); overload;
+        constructor CreateInternal(ALeft, ARight: TMerkleNode); overload;
+    private
+        function CalculateHash(const LeftHash, RightHash: String): String;
     end;
 
     TMerkle = class
     private
-        FTopHash: THashNode;                // root of the tree
-        FDataBlock: array of TDataNode;     // array of data block nodes
-        FDot: string;
-        FMax: Integer;                      // max size of data nodes
-        FIndex: Integer;                    // current index in data block
+        Leaves: TList;   // lista de nodos hoja
+        Root: TMerkleNode;
 
-        procedure CreateTree(tmp: THashNode; exp: Integer);
-        procedure GenHash(tmp: THashNode; n: Integer);
-        procedure Preorder(tmp: THashNode);
-        procedure DotGen(tmp: THashNode);
+        procedure BuildTree;
+        procedure GenerateDotRecursive(Node: TMerkleNode; var SL: TStringList; var IdCounter: Integer);
     public
-        constructor Create(AMax: Integer);
+        constructor Create;
         destructor Destroy; override;
-        procedure Add(value: Integer);
-        procedure Auth;
-        procedure Show;
-        property Dot: string read FDot write FDot;
-        property TopHash: THashNode read FTopHash;
+
+        procedure Insert(AEmail: PEmail);
+        function GenerateDot: String;
+        procedure GenDot(username: String);  // Optional: to generate DOT file and SVG
     end;
 
 implementation
 
-{ TDataNode }
-
-constructor TDataNode.Create(AValue: Integer);
+function GetHash(email: PEmail): String;
+var
+    JSON: TJSONObject;
+    Data: String;
+    Remitente, Asunto, Fecha, Mensaje: String;
+    Digest: TSHA1Digest;
+    i: Integer;
 begin
-    Value := AValue;
-    Next := nil;
+    // 1. Crear un JSON con los atributos del Favorito
+    JSON := TJSONObject.Create;
+
+    Remitente := email^.getSender;
+    Asunto := email^.getSubject;
+    Fecha := DateTimeToStr(email^.getDate);
+    Mensaje := email^.getBody;
+
+    try
+        JSON.Add('Remitente', Remitente);
+        JSON.Add('Asunto', Asunto);
+        JSON.Add('Fecha', Fecha);
+        JSON.Add('Mensaje', Mensaje);
+        Data := JSON.AsJSON; // Convertir JSON a cadena
+    finally
+        JSON.Free;
+    end;
+
+    // 2. Calcular el hash SHA-1 de la cadena JSON
+    Digest := SHA1String(Data);
+
+    // 3. Convertir el hash binario a formato hexadecimal
+    Result := '';
+    for i := 0 to High(Digest) do
+        Result := Result + LowerCase(IntToHex(Digest[i], 2));
 end;
 
-{ THashNode }
 
-constructor THashNode.Create(AHash: Integer);
+{Implementación MerkleNode}
+constructor TMerkleNode.CreateLeaf(APrivate: PEmail);
 begin
-    Hash := AHash;
+    // Crea un nodo hoja que representa un Favorito
+    PrivateEmail := APrivate;       // Guarda el Favorito en el nodo
+    Hash := GetHash(PrivateEmail);  // Calcula el hash del Favorito
     Left := nil;
     Right := nil;
-    Down := nil;
 end;
 
-{ TMerkle }
-
-constructor TMerkle.Create(AMax: Integer);
+constructor TMerkleNode.CreateInternal(ALeft, ARight: TMerkleNode);
 begin
-    FTopHash := nil;
-    FMax := AMax;
-    FIndex := 0;
-    SetLength(FDataBlock, FMax);
-    FDot := '';
+    // Crea un nodo interno a partir de dos nodos hijos
+    PrivateEmail := nil;              // Nodo interno no tiene Favorito
+    Left := ALeft;
+    Right := ARight;
+
+    // Calcular hash del nodo interno combinando los hashes de los hijos
+    if Assigned(ARight) then
+        Hash := CalculateHash(ALeft.Hash, ARight.Hash)
+    else
+        Hash := CalculateHash(ALeft.Hash, ALeft.Hash); // Si solo hay hijo izquierdo, se duplica
+end;
+
+function TMerkleNode.CalculateHash(const LeftHash, RightHash: String): String;
+var
+    Combined: String;
+    Digest: TSHA1Digest;
+    i: Integer;
+begin
+    // 1. Concatenar los hashes de los hijos
+    Combined := LeftHash + RightHash;
+
+    // 2. Calcular SHA-1 del hash combinado
+    Digest := SHA1String(Combined);
+
+    // 3. Convertir hash binario a hexadecimal
+    Result := '';
+    for i := 0 to High(Digest) do
+        Result := Result + LowerCase(IntToHex(Digest[i], 2));
+end;
+
+
+{Implementación MerkleTree}
+constructor TMerkle.Create;
+begin
+    Leaves := TList.Create; // Lista para almacenar nodos hoja
+    Root := nil;            // Inicialmente no hay raíz
 end;
 
 destructor TMerkle.Destroy;
-var
-    i: Integer;
-
-    procedure FreeHashNode(node: THashNode);
-    begin
-        if node = nil then Exit;
-        FreeHashNode(node.Left);
-        FreeHashNode(node.Right);
-        node.Free;
-    end;
-
 begin
-    for i := 0 to Length(FDataBlock) - 1 do
-        if Assigned(FDataBlock[i]) then
-            FDataBlock[i].Free;
-
-    FreeHashNode(FTopHash);
+    Leaves.Free;            // Liberar memoria de hojas
     inherited Destroy;
 end;
 
-procedure TMerkle.Add(value: Integer);
+procedure TMerkle.Insert(AEmail: PEmail);
+var
+    Leaf: TMerkleNode;
 begin
-    if FIndex >= Length(FDataBlock) then            // prevent overflow
-        SetLength(FDataBlock, FIndex + 1);          // dynamically increase size if needed
-    FDataBlock[FIndex] := TDataNode.Create(value);  // add new data node
-    Inc(FIndex);                                    // increment index
+    // 1. Crear un nodo hoja con ese Favorito
+    Leaf := TMerkleNode.CreateLeaf(AEmail);
+
+    // 3. Agregar la hoja a la lista
+    Leaves.Add(Leaf);
+
+    // 4. Reconstruir todo el árbol Merkle
+    BuildTree;
 end;
 
-procedure TMerkle.CreateTree(tmp: THashNode; exp: Integer);
+procedure TMerkle.BuildTree;
+var
+    CurrentLevel, NextLevel: TList;
+    i: Integer;
+    Left, Right, Parent: TMerkleNode;
 begin
-    if exp > 0 then
+    // Si no hay hojas, el árbol queda vacío
+    if Leaves.Count = 0 then
     begin
-        tmp.Left := THashNode.Create(0);
-        tmp.Right := THashNode.Create(0);
-        CreateTree(tmp.Left, exp - 1);
-        CreateTree(tmp.Right, exp - 1);
+        Root := nil;
+        Exit;
+    end;
+
+    CurrentLevel := TList.Create;
+    try
+        CurrentLevel.Assign(Leaves); // Nivel inicial = hojas
+
+        // Construir niveles superiores hasta la raíz
+        while CurrentLevel.Count > 1 do
+        begin
+            NextLevel := TList.Create;
+            for i := 0 to CurrentLevel.Count - 1 do
+            begin
+                if i mod 2 = 0 then
+                begin
+                    Left := TMerkleNode(CurrentLevel[i]);
+                    if i + 1 < CurrentLevel.Count then
+                        Right := TMerkleNode(CurrentLevel[i+1])
+                    else
+                        Right := nil;
+                    Parent := TMerkleNode.CreateInternal(Left, Right); // Nodo padre
+                    NextLevel.Add(Parent);
+                end;
+            end;
+            CurrentLevel.Free;
+            CurrentLevel := NextLevel;
+        end;
+
+        Root := TMerkleNode(CurrentLevel[0]); // Nodo raíz final
+    finally
+        CurrentLevel.Free;
     end;
 end;
 
-procedure TMerkle.GenHash(tmp: THashNode; n: Integer);
+procedure TMerkle.GenerateDotRecursive(Node: TMerkleNode; var SL: TStringList; var IdCounter: Integer);
+var
+    NodeId, LeftId, RightId: Integer;
+    LabelText: String;
 begin
-    if tmp = nil then Exit;
+    if Node = nil then Exit;
 
-    GenHash(tmp.Left, n);
-    GenHash(tmp.Right, n);
+    NodeId := IdCounter;
+    Inc(IdCounter);
 
-    if (tmp.Left = nil) and (tmp.Right = nil) then
+    // Crear etiqueta para el nodo (Favorito o nodo interno)
+    if Assigned(Node.PrivateEmail) then
+        LabelText := Format('"De: %s\nAsunto: %s\nFecha: %s\nHash: %s..."',
+        [Node.PrivateEmail^.getSender, Node.PrivateEmail^.getSubject, DateTimeToStr(Node.PrivateEmail^.getDate), Copy(Node.Hash, 1, 8)])
+    else
+        LabelText := Format('"Hash: %s..."', [Copy(Node.Hash, 1, 8)]);
+
+    SL.Add(Format('  node%d [label=%s];', [NodeId, LabelText]));
+
+    // Generar recursivamente nodos hijos
+    if Assigned(Node.Left) then
     begin
-        tmp.Down := FDataBlock[n - FIndex];
-        Dec(FIndex);
-        tmp.Hash := tmp.Down.Value * 10;
+        LeftId := IdCounter;
+        GenerateDotRecursive(Node.Left, SL, IdCounter);
+        SL.Add(Format('  node%d -> node%d;', [NodeId, LeftId]));
+    end;
+
+    if Assigned(Node.Right) then
+    begin
+        RightId := IdCounter;
+        GenerateDotRecursive(Node.Right, SL, IdCounter);
+        SL.Add(Format('  node%d -> node%d;', [NodeId, RightId]));
+    end;
+end;
+
+function TMerkle.GenerateDot: String;
+var
+    SL: TStringList;
+    Counter: Integer;
+begin
+    SL := TStringList.Create;
+    try
+        SL.Add('digraph MerkleTree {');
+        SL.Add('  node [shape=record, fillcolor=lightgreen, style=filled];');
+        SL.Add('  graph [rankdir=TB];');
+        SL.Add('  subgraph cluster_0 {');
+        SL.Add('    label="Favoritos";');
+
+        // Si el árbol está vacío
+        if Root = nil then
+        SL.Add('    empty [label="Árbol vacío"];')
+        else
+        begin
+        Counter := 0;
+        GenerateDotRecursive(Root, SL, Counter); // Generar nodos recursivamente
+        end;
+
+        SL.Add('  }');
+        SL.Add('}');
+        Result := SL.Text; // Devolver string DOT completo
+    finally
+        SL.Free;
+    end;
+end;
+
+procedure TMerkle.GenDot(username: String);
+var
+    dotFile: TextFile;
+    filePath: String;
+    svgFilePath: String;
+    AProcess: TProcess;
+    nodeStr: String;
+    basePath: String;
+    nodeName: String;
+    nodeInfo: String;
+
+begin
+    basePath := ExtractFilePath(Application.ExeName) + '../' + username + '-Reportes/';    // Ensure the directory exists
+    WriteLn('Base path: ', basePath);
+
+    if not ForceDirectories(basePath) then
+    begin
+        MessageDlg('Error', 'Could not create directory: ' + basePath, mtError, [mbOK], 0);
+        Exit;
+    end;
+
+    filePath := basePath + 'MerkleTree_privates.dot';
+    svgFilePath := basePath + 'MerkleTree_privates.svg';
+    AssignFile(dotFile, filePath);
+    Rewrite(dotFile);
+
+    WriteLn('DOT file path: ', filePath);
+    WriteLn('SVG file path: ', svgFilePath);
+    WriteLn('DOT file opened for writing.');
+
+    Writeln(dotFile, GenerateDot);
+    CloseFile(dotFile);
+    WriteLn('DOT file written and closed.');
+
+    AProcess := TProcess.Create(nil);
+    try
+        AProcess.CommandLine := 'dot -Tsvg ' + filePath + ' -o ' + svgFilePath;
+        // Writeln('Executing command: ', AProcess.CommandLine);
+        AProcess.Options := [poWaitOnExit];
+        AProcess.Execute;
+    finally
+        AProcess.Free;
+    end;
+
+    // Open the generated SVG
+    if FileExists(svgFilePath) then
+    begin
+        AProcess := TProcess.Create(nil);
+        try
+            AProcess.CommandLine := 'xdg-open ' + svgFilePath;
+            AProcess.Options := [];
+            AProcess.Execute;
+        finally
+            AProcess.Free;
+        end;
     end
     else
-        tmp.Hash := (tmp.Left.Hash + tmp.Right.Hash) * 10;
-end;
-
-procedure TMerkle.Preorder(tmp: THashNode);
-begin
-    if tmp = nil then Exit;
-
-    Write(tmp.Hash, ' ');
-    Preorder(tmp.Left);
-    Preorder(tmp.Right);
-end;
-
-procedure TMerkle.Auth;
-var
-    exp, i: Integer;
-    total: Integer;
-begin
-    exp := 1;
-    while Power(2, exp) < (FIndex + 1) do
-        Inc(exp);                               // fills the tree until its exponent is power of 2
-
-    total := Trunc(Power(2, exp));              // Power returns a Double, Trunc to convert to Integer
-
-    for i := FIndex to total - 1 do             // fill remaining data blocks with dummy values
     begin
-        FDataBlock[i] := TDataNode.Create(i * 100);
-        Inc(FIndex);
-    end;
-
-    Writeln(#10'DATABLOCK: ');                  // show data block
-    for i := 0 to FIndex - 1 do
-        Write(FDataBlock[i].Value, ' ');
-    Writeln;
-
-    FTopHash := THashNode.Create(0);            // create root
-    CreateTree(FTopHash, exp);                  // create the rest of the child nodes
-    GenHash(FTopHash, FIndex);
-
-    Writeln(#10'PRE-ORDER MERKLE TREE: ');
-    Preorder(FTopHash);
-    Writeln;
-    Writeln;
-end;
-
-
-procedure TMerkle.Show;
-var
-    i: Integer;
-begin
-    for i := 0 to FIndex - 1 do
-        Write(FDataBlock[i].Value, ' ');
-    Writeln;
-end;
-
-procedure TMerkle.DotGen(tmp: THashNode);
-begin
-    if tmp = nil then Exit;
-
-    FDot += Format('%d [label="%d"];', [tmp.Hash, tmp.Hash]);
-
-    if tmp.Left <> nil then
-        FDot += Format('%d--%d;', [tmp.Hash, tmp.Left.Hash]);
-
-    if tmp.Right <> nil then
-        FDot += Format('%d--%d;', [tmp.Hash, tmp.Right.Hash]);
-
-    DotGen(tmp.Left);
-    DotGen(tmp.Right);
-
-    if (tmp.Left = nil) and (tmp.Right = nil) and (tmp.Down <> nil) then
-    begin
-        FDot += Format('%d [label="%d" shape=rect];', [tmp.Down.Value, tmp.Down.Value]);
-        FDot += Format('%d--%d;', [tmp.Hash, tmp.Down.Value]);
+        WriteLn('Error: SVG file was not generated: ');
     end;
 end;
 
 end.
-{ Main }
-
-// var
-//     m: TMerkle;
-
-// begin
-//     m := TMerkle.Create(8);
-//     try
-//         m.Add(4);
-//         m.Add(5);
-//         m.Add(6);
-//         m.Add(7);
-//         m.Add(8);
-
-//         m.Auth;
-
-//         //m.FDot := 'graph{';
-//         m.DotGen(m.TopHash);
-//         m.FDot += '}';
-
-//         //Writeln(m.Dot);
-//     finally
-//         m.Free;
-//    // end;

@@ -1,0 +1,90 @@
+object privatesForm: TprivatesForm
+  Left = 635
+  Height = 570
+  Top = 264
+  Width = 1100
+  Caption = 'Privates'
+  ClientHeight = 570
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object privatesLabel: TLabel
+    Left = 408
+    Height = 59
+    Top = 32
+    Width = 283
+    Caption = 'Private Emails'
+    Font.Height = -43
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object emailsGrid: TStringGrid
+    Left = 64
+    Height = 324
+    Top = 192
+    Width = 976
+    AutoFillColumns = True
+    ColCount = 3
+    FixedCols = 0
+    RowCount = 1
+    TabOrder = 0
+    ColWidths = (
+      325
+      325
+      324
+    )
+    Cells = (
+      3
+      0
+      0
+      'Id'
+      1
+      0
+      'Subject'
+      2
+      0
+      'Sender'
+    )
+  end
+  object unreadLabel: TLabel
+    Left = 760
+    Height = 45
+    Top = 111
+    Width = 218
+    Caption = 'Private emails:'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object numberLabel: TLabel
+    Left = 1008
+    Height = 1
+    Top = 112
+    Width = 1
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object searchButton: TButton
+    Left = 56
+    Height = 41
+    Top = 112
+    Width = 125
+    Caption = 'Search'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 1
+    OnClick = searchButtonClick
+  end
+  object searchTextBox: TEdit
+    Left = 208
+    Height = 44
+    Top = 112
+    Width = 488
+    Font.Height = -19
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 2
+  end
+end

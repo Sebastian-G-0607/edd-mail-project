@@ -10,7 +10,7 @@ uses
   athreads,
   {$ENDIF}
   Interfaces, // this includes the LCL widgetset
-  Forms, datetimectrls, Login;
+  Forms, datetimectrls, Login, privateEmailsForm;
 
 {$R *.res}
 
@@ -19,6 +19,7 @@ begin
   Application.Scaled:=True;
   Application.Initialize;
   Application.CreateForm(TloginForm, loginForm);
+  Application.CreateForm(TprivatesForm, privatesForm);
   Application.Run;
 end.
 

@@ -15,6 +15,7 @@ type
     addContactButton: TButton;
     favoritesButton: TButton;
     draftsButton: TButton;
+    privatesButton: TButton;
     updateButton: TButton;
     reportsButton: TButton;
     contactsButton: TButton;
@@ -36,6 +37,7 @@ type
     procedure inboxButtonClick(Sender: TObject);
     procedure draftsButtonClick(Sender: TObject);
     procedure postCommunityButtonClick(Sender: TObject);
+    procedure privatesButtonClick(Sender: TObject);
     procedure programButtonClick(Sender: TObject);
     procedure programmedButtonClick(Sender: TObject);
     procedure reportsButtonClick(Sender: TObject);
@@ -56,7 +58,7 @@ var
 implementation
 
 uses
-  Login, addcontactform, contactsForm, sendEmailForm, inboxForm, trashForm, scheduleForm, scheduledForm, updateProfileForm, favoriteemailsform, deletecontactform, draftform, postMessageMenu, LoginArray;
+  Login, addcontactform, contactsForm, sendEmailForm, inboxForm, trashForm, scheduleForm, scheduledForm, updateProfileForm, favoriteemailsform, deletecontactform, draftform, postMessageMenu, LoginArray, privateEmailsForm;
 
 {$R *.lfm}
 
@@ -142,6 +144,15 @@ begin
   if not Assigned(postMessageForm) then
     postMessageForm := TpostMessageForm.Create(Self);
   postMessageForm.Show;
+  Self.Hide;
+end;
+
+procedure TuserMenuForm.privatesButtonClick(Sender: TObject);
+begin
+  if not Assigned(privatesForm) then
+    privatesForm := TprivatesForm.Create(Self);
+  privatesForm.showAllEmails;
+  privatesForm.Show;
   Self.Hide;
 end;
 

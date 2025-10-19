@@ -40,7 +40,7 @@ var
 implementation
 
 uses
-  draftform;
+  draftform, Draft;
 
 {$R *.lfm}
 
@@ -108,9 +108,20 @@ begin
 end;
 
 procedure TsendDraftsForm.deleteButtonClick(Sender: TObject);
+var
+  tempEmail: PEmail;
+  tempDraft: TDraft;
+
 begin
+  tempDraft := currentUser^.getDraft(idDraft);
+
+  New(tempEmail);
+  tempEmail^ := TEmail.Create(tempDraft.getSender(), tempDraft.getRecipient(), tempDraft.getSubject(), tempDraft.getBody());
+  currentUser^.addToTrash(tempEmail);
+
   currentUser^.removeDraft(idDraft);
-  MessageDlg('Draft deleted successfully', mtInformation, [mbOK], 0);
+
+  MessageDlg('Draft deleted successfully. You can find it in the trash.', mtInformation, [mbOK], 0);
   if Assigned(draftsForm) then
     draftsForm.preorderList();
   //close form

@@ -19,6 +19,7 @@ type
     unreadNumberLabel: TLabel;
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure unreadNumberLabelClick(Sender: TObject);
     procedure updateEmailGrid();
     procedure orderInboxButtonClick(Sender: TObject);
     procedure unreadEmailsClick(Sender: TObject);
@@ -61,6 +62,11 @@ begin
   CloseAction := caHide;
   if Assigned(userMenuForm) then
     userMenuForm.Show;
+end;
+
+procedure TinboxMenuForm.unreadNumberLabelClick(Sender: TObject);
+begin
+
 end;
 
 procedure TinboxMenuForm.updateEmailGrid();

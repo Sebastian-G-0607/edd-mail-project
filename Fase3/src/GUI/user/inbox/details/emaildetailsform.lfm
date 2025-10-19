@@ -53,7 +53,7 @@ object emailDetails: TemailDetails
     OnClick = deleteButtonClick
   end
   object favoriteButton: TButton
-    Left = 248
+    Left = 256
     Height = 42
     Top = 496
     Width = 208
@@ -63,5 +63,29 @@ object emailDetails: TemailDetails
     ParentFont = False
     TabOrder = 2
     OnClick = favoriteButtonClick
+  end
+  object PrivateButton: TButton
+    Left = 480
+    Height = 41
+    Top = 497
+    Width = 187
+    Caption = 'Mark as Private'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 3
+    OnClick = PrivateButtonClick
+  end
+  object downloadButton: TButton
+    Left = 832
+    Height = 41
+    Top = 496
+    Width = 224
+    Caption = 'Download Compressed File'
+    Font.Height = -16
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 4
+    OnClick = downloadButtonClick
   end
 end
