@@ -104,7 +104,7 @@ object rootForm: TrootForm
     OnClick = loginControlButtonClick
   end
   object uploadContactsButton: TButton
-    Left = 368
+    Left = 184
     Height = 49
     Top = 184
     Width = 368
@@ -114,5 +114,17 @@ object rootForm: TrootForm
     ParentFont = False
     TabOrder = 7
     OnClick = uploadContactsButtonClick
+  end
+  object contactsReportButton: TButton
+    Left = 576
+    Height = 48
+    Top = 184
+    Width = 280
+    Caption = 'Contacts Report'
+    Font.Height = -32
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 8
+    OnClick = contactsReportButtonClick
   end
 end

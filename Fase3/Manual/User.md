@@ -173,3 +173,45 @@ Aquí se muestra la ventana para borrar un contacto de la lista del usuario. Añ
 
 ![Imagen 29](./img/29.png)
 
+
+## 30. Control de login (loginControl)
+
+Interfaz en donde se puede ver el historial de logins realizados en el sistema, mostrando detalles como el usuario que inició sesión, la hora y fecha del login, y posiblemente la dirección IP desde donde se realizó el acceso.
+
+![Imagen 30](./img/30.png)
+
+## 31. Correos privados
+ 
+Interfaz que permite a los usuarios gestionar y visualizar sus correos privados, ofreciendo opciones para organizar, buscar y leer estos mensajes de manera segura.
+
+![Imagen 31](./img/31.png)
+
+## 32. Nueva interfaz para usuario Root
+
+Nueva interfaz gráfica para el usuario root, mejorando la experiencia de administración del sistema con nuevas funcionalidades como el de cargar contactos y visualizar las relaciones.
+
+![Imagen 32](./img/32.png)
+
+## 33. Nueva interfaz para Usuarios
+
+Nueva interfaz gráfica para usuarios normales, optimizando la navegación y gestión de correos, contactos y otras funcionalidades del sistema.
+
+![Imagen 33](./img/33.png)
+
+## 34. Grafo de contactos
+
+En este reporte, se puede visualizar un grafo que representa las conexiones entre los usuarios y sus contactos, facilitando la comprensión de las relaciones y la estructura de la red de contactos dentro del sistema.
+
+![Imagen 34](./img/34.png)
+
+## 35. Reporte de correos enviados (Blockchain)
+
+Este reporte muestra una representación gráfica de la cadena de bloques (blockchain) que almacena los correos enviados por el usuario. Cada bloque contiene información sobre un correo específico, incluyendo detalles como el remitente, destinatario, asunto y contenido. La visualización permite entender cómo se organizan y aseguran los correos en la cadena de bloques, destacando la integridad y seguridad de los datos almacenados.
+
+![Imagen 35](./img/35.png)
+
+## 36. Reporte de Merkle Tree
+
+Representa los correos privados de cada usuario en una estructura de árbol de Merkle, donde cada hoja del árbol corresponde a un correo privado. Este reporte permite visualizar cómo se organizan y verifican los correos privados dentro del árbol, destacando la integridad y seguridad de los datos mediante el uso de hashes criptográficos.
+
+![Imagen 36](./img/36.png)

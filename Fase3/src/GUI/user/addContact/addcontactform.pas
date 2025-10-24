@@ -50,6 +50,7 @@ begin
   begin
     // User found, proceed with adding contact
     currentUser^.addContact(enteredUser);
+    ContactsConnections.CreateConnection(currentUser^.getEmail, enteredUser^.getEmail); // add connection to graph
     // Clear the email input field
     emailTextBox.Text := '';
   end

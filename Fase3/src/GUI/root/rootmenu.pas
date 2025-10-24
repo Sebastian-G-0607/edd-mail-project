@@ -12,6 +12,7 @@ type
   { TrootForm }
 
   TrootForm = class(TForm)
+    contactsReportButton: TButton;
     communitiesMessagesButton: TButton;
     loginControlButton: TButton;
     blockchainButton: TButton;
@@ -21,6 +22,7 @@ type
     uploadContactsButton: TButton;
     usersReportButton: TButton;
     rootLabel: TLabel;
+    procedure contactsReportButtonClick(Sender: TObject);
     procedure communitiesButtonClick(Sender: TObject);
     procedure communitiesMessagesButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
@@ -132,6 +134,8 @@ begin
 
           if not usersList^.append(newUser) then // <-- Add the new user to the list
             errors := True;
+
+          ContactsConnections.CreateNode(newUser);    // add user to graph
         end;
 
       finally
@@ -254,6 +258,8 @@ begin
             if not currentUser^.addContactFromJSON(Contact) then
               errors := True;
 
+            //add connection to graph
+            ContactsConnections.CreateConnection(currentUser^.getEmail, Contact^.getEmail);
           end;
         end;
 
@@ -441,12 +447,18 @@ begin
   Self.Hide;
 end;
 
+procedure TrootForm.contactsReportButtonClick(Sender: TObject);
+begin
+  ContactsConnections.TraverseGraph;
+  WriteLn(ContactsConnections.GenDot);
+end;
+
 procedure TrootForm.communitiesMessagesButtonClick(Sender: TObject);
 begin
-  if not Assigned(LoginControlForm) then
-    LoginControlForm := TLoginControlForm.Create(Self);
-  LoginControlForm.Show;
-  LoginControlForm.updateGrid;
+  if not Assigned(communitiesForm) then
+    communitiesForm := TcommunitiesForm.Create(Self);
+  communitiesForm.updateCommunitiesGrid;  
+  communitiesForm.Show;
   Self.Hide;
 end;
 

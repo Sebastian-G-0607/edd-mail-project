@@ -60,6 +60,7 @@ end;
 procedure TemailDetails.PrivateButtonClick(Sender: TObject);
 begin
   currentUser^.addToMerkle(SelectedEmail);
+  currentUser^.addToPrivates(SelectedEmail);
   MessageDlg('Email added to privates', mtInformation, [mbOK], 0);
 end;
 

@@ -5,7 +5,7 @@ unit Globals;
 interface
 
 uses
-    LinkedList, User, SparseMatrix, ListaDeListas, BST_Comunidades, LoginArray, Blockchain;
+    LinkedList, User, SparseMatrix, ListaDeListas, BST_Comunidades, LoginArray, Blockchain, UndirectedGraph;
 
 var
     usersList: PLinkedList;
@@ -15,6 +15,7 @@ var
     loginTrack: TLoginArray;
     loginTime: TDateTime;
     EmailsBlockchain: TBlockChain;
+    ContactsConnections: Graph;
 
 implementation
 
@@ -28,6 +29,7 @@ initialization
     loginTrack := TLoginArray.Create;
     loginTime := 0;
     EmailsBlockchain := TBlockChain.Create;
+    ContactsConnections := Graph.Create;
 
 finalization
     usersList^.Free;
@@ -38,5 +40,6 @@ finalization
     BSTComunidades.Free;
     loginTrack.Free;
     EmailsBlockchain.Free;
+    ContactsConnections.Free;
 end.
 
