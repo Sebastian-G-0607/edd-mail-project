@@ -22,6 +22,7 @@ type
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure searchButtonClick(Sender: TObject);
     procedure showAllEmails;
+    procedure emailsGridClick(Sender: TObject);
   private
 
   public
@@ -35,7 +36,7 @@ var
 implementation
 
 uses
-  Globals, userMenu;
+  Globals, userMenu, favoritedetailsform;
 
 {$R *.lfm}
 
@@ -79,6 +80,7 @@ begin
   // Hacer que el tamaño del formulario no se pueda modificar
   Self.BorderStyle := bsSingle;
   Self.OnClose := @FormClose;
+  emailsGrid.OnClick := @emailsGridClick;
 end;
 
 procedure TprivatesForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -111,6 +113,22 @@ begin
     emailsGrid.Cells[1, row] := privateEmailsList[i]^.getSender();
     emailsGrid.Cells[2, row] := privateEmailsList[i]^.getBody();
     Inc(row);
+  end;
+end;
+
+procedure TprivatesForm.emailsGridClick(Sender: TObject);
+var
+  row: Integer;
+  tempFavorite: PEmail;
+begin
+  row := emailsGrid.Row;
+  if (row > 0) and (row - 1 <= High(privateEmailsList)) then
+  begin
+    if not Assigned(favoriteDetailForm) then
+      favoriteDetailForm := TfavoriteDetailForm.Create(Self);
+    favoriteDetailForm.setFavoriteDetails(privateEmailsList[row - 1]);
+    favoriteDetailForm.Show;
+    favoriteDetailForm.BringToFront;
   end;
 end;
 
