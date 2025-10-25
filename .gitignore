@@ -4,8 +4,11 @@ lib/
 #every backup/ directory
 backup/
 
+Root-Reportes/
+
 #every .dot, .png, .svg
 *.dot
 *.png
 *.svg
 *.res
+*.json
